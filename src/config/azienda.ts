@@ -31,6 +31,8 @@ export const azienda = {
     instagram: 'https://www.instagram.com/gianniniinfissi/',
   },
   schedaGoogle: 'https://share.google/ujUPozqn7rsnKSgVS',
+  /** Identificativo del luogo su Google: serve per i link alle recensioni. */
+  googlePlaceId: 'ChIJOYNb1CqLJRMRJfZ5cZABq5A',
   mappa: 'https://www.google.com/maps/search/?api=1&query=Giannini+Infissi+Via+Avenza+00148+Roma',
   recensioni: { voto: '5,0', numero: 78, rilevate: '23 dicembre 2026' },
   sitoUfficiale: 'gianniniinfissi.it',
@@ -42,5 +44,11 @@ export const superficie = `circa ${azienda.sede.superficieMq} m²`;
 export const squadra = `${azienda.squadra} persone`;
 /** «dal lunedì al venerdì, 7:30–17:00», per l'uso dentro una frase */
 export const orariInFrase = azienda.orari.testo.charAt(0).toLowerCase() + azienda.orari.testo.slice(1);
+
+/** Pagine Google delle recensioni: per leggerle e per lasciarne una. */
+export const linkRecensioni = {
+  leggi: `https://search.google.com/local/reviews?placeid=${azienda.googlePlaceId}`,
+  scrivi: `https://search.google.com/local/writereview?placeid=${azienda.googlePlaceId}`,
+};
 
 export const indirizzoCompleto = `${azienda.indirizzo.via}, ${azienda.indirizzo.cap} ${azienda.indirizzo.citta} (${azienda.indirizzo.provincia})`;

@@ -113,4 +113,6 @@ Dal profilo Instagram https://www.instagram.com/gianniniinfissi/ (scaricate il 2
 
 Non usate, perché materiale grafico o pubblicitario di altri produttori: schemi delle serrature Cisa e Cipierre, volantino del defender Disec, cilindro Kaba, spaccato di porta blindata, sezione del profilo Salamander, foto di una porta Alias, rendering dei profili Ponzio, immagini degli spot televisivi.
 
+`src/assets/img/google-recensioni.svg` (scritta Google con cinque stelle, nella sezione recensioni della home) è stato fornito dallo sviluppatore; la scritta, bianca nell'originale, è stata resa nera per il fondo chiaro.
+
 `src/assets/img/mappa-via-avenza.png` non viene dal sito: è generata da `scripts/mappa.mjs` con dati © OpenStreetMap contributors.

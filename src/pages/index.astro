@@ -7,13 +7,14 @@ import SchedaRealizzazione from '../components/SchedaRealizzazione.astro';
 import Partner from '../components/Partner.astro';
 import Invito from '../components/Invito.astro';
 import DatiAzienda from '../components/DatiAzienda.astro';
-import { azienda, squadra } from '../config/azienda';
+import { azienda, linkRecensioni, squadra } from '../config/azienda';
 import { getFamiglie, getProdotti, getRealizzazioni, urlFamiglia, urlProdotto } from '../lib/contenuti';
 import { SIZES } from '../lib/immagini';
 import { telHref } from '../lib/contatto';
 import { u } from '../lib/url';
 import apertura from '../assets/img/scorrevole-alluminio-nero-terrazzo.jpg';
 import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
+import logoGoogle from '../assets/img/google-recensioni.svg';
 
 const famiglie = await getFamiglie();
 const prodotti = await getProdotti();
@@ -40,8 +41,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
           <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
         </div>
         <p class="apertura__nota">
-          <span class="stelle" aria-hidden="true">★★★★★</span>
-          {azienda.recensioni.voto} su {azienda.recensioni.numero} recensioni Google
+          {azienda.recensioni.voto} su 5 con {azienda.recensioni.numero} recensioni Google
         </p>
       </div>
       <Image
@@ -136,16 +136,23 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     <div class="contenitore recensioni">
       <div>
         <h2 id="recensioni-titolo">Cosa dicono i clienti</h2>
-        <p class="recensioni__voto">
-          <span class="recensioni__numero">{azienda.recensioni.voto}</span>
-          <span>
-            <span class="stelle" aria-hidden="true">★★★★★</span><br />
-            su 5, con {azienda.recensioni.numero} recensioni su Google
-          </span>
-        </p>
-        <p class="recensioni__nota">Valutazione rilevata il {azienda.recensioni.rilevate}.</p>
+        <div class="recensioni__google">
+          {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
+          <img src={logoGoogle.src} alt={`Google: ${azienda.recensioni.voto} stelle su 5`} width="148" height="72" loading="lazy" decoding="async" />
+          <p>
+            <strong>{azienda.recensioni.numero} recensioni</strong>
+            <span class="recensioni__nota">Dato rilevato il {azienda.recensioni.rilevate}</span>
+          </p>
+        </div>
       </div>
-      <a class="bottone bottone--secondario" href={azienda.schedaGoogle} rel="noopener">Leggi le recensioni su Google</a>
+      <div class="azioni">
+        <a class="bottone bottone--secondario" href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
+          Leggi le recensioni<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
+        </a>
+        <a class="bottone bottone--secondario" href={linkRecensioni.scrivi} target="_blank" rel="noopener noreferrer">
+          Lascia una recensione<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -184,10 +191,6 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
   .apertura__nota {
     font-size: var(--testo-s);
     color: var(--grigio-testo);
-  }
-  .stelle {
-    color: var(--accento);
-    letter-spacing: 0.1em;
   }
   @media (min-width: 64rem) {
     .apertura__riga {
@@ -316,22 +319,30 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     justify-content: space-between;
     gap: var(--s-3) var(--s-4);
   }
-  .recensioni__voto {
+  .recensioni__google {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-2);
+    gap: var(--s-2) var(--s-3);
     margin-top: var(--s-3);
   }
-  .recensioni__numero {
+  .recensioni__google img {
+    width: 9.25rem;
+    height: auto;
+  }
+  .recensioni__google strong {
+    display: block;
     color: var(--nero);
-    font-size: var(--titolo-1);
+    font-size: var(--titolo-3);
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.2;
   }
   .recensioni__nota {
-    margin-top: var(--s-1);
     font-size: var(--testo-xs);
     color: var(--grigio-testo);
+  }
+  .recensioni .bottone {
+    position: relative;
   }
 
   .sezione--partner {

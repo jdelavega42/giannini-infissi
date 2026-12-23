@@ -32,6 +32,8 @@ Tutti i dati aziendali si cambiano in un solo file, `src/config/azienda.ts`.
 - [ ] **Marca e modello dei profili in PVC.** Pagina Infissi in PVC.
 - [ ] **Zone servite** attorno a Roma. Home, Contatti, pagine prodotto.
 - [ ] **Finanziamenti e detrazioni.** Stato attuale e condizioni da comunicare. Oggi il sito non ne parla; la vecchia pagina sui finanziamenti non è stata migrata. Possibile sezione in Contatti o pagina dedicata.
+- [ ] **Numero di recensioni.** La home mostra «78 recensioni» con la data del rilevamento (23 dicembre 2026): è un dato scritto in `src/config/azienda.ts`, da aggiornare a mano. Per averlo aggiornato da solo a ogni pubblicazione servono una chiave dell'API Google Places del cliente e una pubblicazione periodica. L'immagine mostra cinque stelle piene: va cambiata se la valutazione scende sotto 5.
+- [ ] **Link alle recensioni.** «Leggi le recensioni» e «Lascia una recensione» usano l'identificativo Google ricavato dalla scheda condivisa. Da provare con un account Google, e da sostituire con il link breve ufficiale del Profilo dell'attività se il cliente lo fornisce.
 - [ ] **Recensioni autorizzate.** La home mostra solo la valutazione complessiva (5,0 su 78, rilevata il 23 dicembre 2026) con link alla scheda. Servono i testi che il cliente autorizza a riportare. Il dato è in `src/config/azienda.ts` e va aggiornato prima del lancio.
 - [ ] **Realizzazioni: zona, anno e prodotto installato.** I campi esistono ma sono vuoti per tutte le 19 schede. File in `src/content/realizzazioni/`.
 - [ ] **Realizzazioni in PVC.** Non ce ne sono: la pagina Infissi in PVC non ha la sezione «Realizzazioni collegate».
