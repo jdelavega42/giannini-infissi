@@ -1,0 +1,92 @@
+---
+// Dati societari completi (art. 2250 c.c.). Il footer di ogni pagina riporta gli essenziali,
+// compresa la partita IVA, che per legge deve comparire nella home page.
+import Base from '../layouts/Base.astro';
+import LinkContatto from '../components/LinkContatto.astro';
+import { azienda, indirizzoCompleto } from '../config/azienda';
+import { telHref } from '../lib/contatto';
+
+const dati = [
+  { voce: 'Ragione sociale', valore: azienda.ragioneSociale },
+  { voce: 'Sede legale', valore: indirizzoCompleto },
+  { voce: 'Partita IVA', valore: azienda.partitaIva },
+  { voce: 'REA', valore: azienda.rea },
+  { voce: 'Capitale sociale', valore: azienda.capitaleSociale },
+];
+---
+
+<Base
+  title="Dati societari"
+  description={`Dati societari di ${azienda.ragioneSociale}: sede legale in ${indirizzoCompleto}, partita IVA, REA, capitale sociale e PEC.`}
+  briciole={[{ label: 'Dati societari', href: '/dati-societari/' }]}
+>
+  <article class="contenitore pagina">
+    <h1>Dati societari</h1>
+    <dl>
+      {
+        dati.map((d) => (
+          <div>
+            <dt>{d.voce}</dt>
+            <dd>{d.valore}</dd>
+          </div>
+        ))
+      }
+      <div>
+        <dt>PEC</dt>
+        <dd><a href={`mailto:${azienda.pec}`}>{azienda.pec}</a></dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd><LinkContatto tipo="informazioni">{azienda.email}</LinkContatto></dd>
+      </div>
+      <div>
+        <dt>Telefono</dt>
+        <dd><a href={telHref}>{azienda.telefono.visibile}</a></dd>
+      </div>
+    </dl>
+  </article>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: var(--s-4) var(--s-5);
+  }
+  h1 {
+    margin-bottom: var(--s-4);
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  }
+  dl {
+    max-width: 44rem;
+    margin: 0;
+    border-top: 1px solid var(--grigio-bordo);
+  }
+  dl > div {
+    display: grid;
+    gap: 0.25rem var(--s-3);
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  @media (min-width: 30rem) {
+    dl > div {
+      grid-template-columns: 12rem 1fr;
+      align-items: baseline;
+    }
+  }
+  dt {
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  dd {
+    margin: 0;
+    color: var(--nero);
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

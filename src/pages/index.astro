@@ -15,6 +15,7 @@ import { u } from '../lib/url';
 import apertura from '../assets/img/scorrevole-alluminio-nero-terrazzo.jpg';
 import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
 import logoGoogle from '../assets/img/google-recensioni.svg';
+import stelleGoogle from '../assets/img/stelle-google.svg';
 
 const famiglie = await getFamiglie();
 const prodotti = await getProdotti();
@@ -41,7 +42,10 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
           <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
         </div>
         <p class="apertura__nota">
-          {azienda.recensioni.voto} su 5 con {azienda.recensioni.numero} recensioni Google
+          <a href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
+            <img src={stelleGoogle.src} alt={`${azienda.recensioni.voto} stelle su 5`} width="110" height="19" />
+            Recensioni Google<span class="solo-lettori"> (si apre in una nuova scheda)</span>
+          </a>
         </p>
       </div>
       <Image
@@ -134,18 +138,10 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
 
   <section class="sezione sezione--grigia" aria-labelledby="recensioni-titolo">
     <div class="contenitore recensioni">
-      <div>
-        <h2 id="recensioni-titolo">Cosa dicono i clienti</h2>
-        <div class="recensioni__google">
-          {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
-          <img src={logoGoogle.src} alt={`Google: ${azienda.recensioni.voto} stelle su 5`} width="148" height="72" loading="lazy" decoding="async" />
-          <p>
-            <strong>{azienda.recensioni.numero} recensioni</strong>
-            <span class="recensioni__nota">Dato rilevato il {azienda.recensioni.rilevate}</span>
-          </p>
-        </div>
-      </div>
-      <div class="azioni">
+      <h2 id="recensioni-titolo">Cosa dicono i clienti</h2>
+      {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
+      <img src={logoGoogle.src} alt={`Google: ${azienda.recensioni.voto} stelle su 5`} width="185" height="90" loading="lazy" decoding="async" />
+      <div class="recensioni__azioni">
         <a class="bottone bottone--secondario" href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
           Leggi le recensioni<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
         </a>
@@ -188,9 +184,20 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     object-fit: cover;
     background: var(--grigio-chiaro);
   }
-  .apertura__nota {
-    font-size: var(--testo-s);
+  .apertura__nota a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
     color: var(--grigio-testo);
+    font-size: var(--testo-s);
+  }
+  .apertura__nota a:hover {
+    color: var(--nero);
+  }
+  .apertura__nota img {
+    width: 6.25rem;
+    height: auto;
   }
   @media (min-width: 64rem) {
     .apertura__riga {
@@ -313,33 +320,22 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
   }
 
   .recensioni {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3) var(--s-4);
+    display: grid;
+    justify-items: center;
+    gap: var(--s-3);
+    text-align: center;
   }
-  .recensioni__google {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-2) var(--s-3);
-    margin-top: var(--s-3);
-  }
-  .recensioni__google img {
-    width: 9.25rem;
+  .recensioni > img {
+    width: 11.5rem;
     height: auto;
   }
-  .recensioni__google strong {
-    display: block;
-    color: var(--nero);
-    font-size: var(--titolo-3);
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .recensioni__nota {
-    font-size: var(--testo-xs);
-    color: var(--grigio-testo);
+  /* Affiancati quando c'è spazio; quando vanno a capo ognuno prende tutta la larghezza. */
+  .recensioni__azioni {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--s-2);
+    width: 100%;
+    max-width: 34rem;
   }
   .recensioni .bottone {
     position: relative;
