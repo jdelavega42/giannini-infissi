@@ -52,6 +52,13 @@ import mappa from '../assets/img/mappa-via-avenza.png';
             <dt>Orari</dt>
             <dd>{azienda.orari.testo}<br />{azienda.orari.chiusura}</dd>
           </div>
+          <div>
+            <dt>Social</dt>
+            <dd class="social">
+              <a href={azienda.social.instagram} rel="noopener">Instagram</a>
+              <a href={azienda.social.facebook} rel="noopener">Facebook</a>
+            </dd>
+          </div>
         </dl>
 
         <h2 class="titolo-piccolo">Cosa scrivere nella richiesta</h2>
@@ -144,6 +151,11 @@ import mappa from '../assets/img/mappa-via-avenza.png';
   }
   address {
     font-style: normal;
+  }
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
   }
   .titolo-piccolo {
     margin: var(--s-4) 0 var(--s-2);

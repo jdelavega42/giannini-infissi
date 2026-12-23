@@ -79,6 +79,20 @@ Scaricate da `wp-content/uploads` nella dimensione originale e rinominate. Sono 
 | `2018/07/gianninifont2.png` | `logo-giannini.svg`, `logo-giannini-simbolo.svg` (vettorizzati dal PNG) | Intestazione e dati strutturati; il simbolo è la favicon |
 | `2018/11/*.png`, `*.jpg` (16 loghi) | `src/assets/partner/` | Home, azienda |
 
+Dal profilo Instagram https://www.instagram.com/gianniniinfissi/ (scaricate il 23 dicembre 2026, 1440 px di larghezza):
+
+| Post | File nel progetto | Usata in |
+| --- | --- | --- |
+| 29 ottobre 2024 (`/p/DBtXRf2oQd-/`) | `cancelletto-sicurezza-doghe-bianco.jpg`, `cancelletto-sicurezza-doghe-dettaglio.jpg` | Realizzazioni, grate di sicurezza |
+| 13 novembre 2023 (`/p/CzljbOjIx8E/`) | `parete-vetrata-ferro-nero.jpg` | Realizzazioni, infissi |
+| 15 novembre 2023 (`/p/CzqrLChIGqB/`) | `recinzione-doghe-verde.jpg`, `recinzione-doghe-verde-pannello.jpg` | Realizzazioni, ringhiere e cancelli |
+| 27 luglio 2022 (`/p/CghjYP-jzOH/`) | `scorrevole-alluminio-nero-terrazzo.jpg`, `finestra-alluminio-nero-vista.jpg` | Realizzazioni, infissi |
+| 27 aprile 2022 (`/p/Cc3B7wtjX4C/`) | `porta-scorrevole-vetrata-riquadri.jpg`, `porta-scorrevole-vetrata-riquadri-lato.jpg` | Realizzazioni, infissi |
+| 30 aprile 2021 (`/p/COTJnlcjHk3/`) | `parete-vetrata-telaio-grigio.jpg` | Realizzazioni, infissi |
+| 7 aprile 2021 (`/p/CNXMYvGj_Bs/`) | `persiane-quattro-ante-pensilina.jpg` | Realizzazioni, infissi |
+| 23 marzo 2021 (`/p/CMwqGeljW2h/`) | `scala-esterna-ferro-bianca.jpg`, `scala-esterna-ferro-bianca-gradini.jpg` | Realizzazioni, ringhiere e cancelli |
+| 28 febbraio 2021 (`/p/CL1a_zUj09i/`) | `scorrevole-terrazzo-bianco.jpg`, `vetrata-fissa-terrazzo-bianco.jpg` | Realizzazioni, infissi |
+
 Non usate, perché materiale grafico o pubblicitario di altri produttori: schemi delle serrature Cisa e Cipierre, volantino del defender Disec, cilindro Kaba, spaccato di porta blindata, sezione del profilo Salamander, foto di una porta Alias, rendering dei profili Ponzio, immagini degli spot televisivi.
 
 `src/assets/img/mappa-via-avenza.png` non viene dal sito: è generata da `scripts/mappa.mjs` con dati © OpenStreetMap contributors.

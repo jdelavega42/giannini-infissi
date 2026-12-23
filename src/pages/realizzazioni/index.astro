@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
+import { azienda } from '../../config/azienda';
 import { categorie, idCategorie } from '../../config/catalogo';
 import { getRealizzazioni } from '../../lib/contenuti';
 
@@ -19,6 +20,7 @@ const gruppi = idCategorie
   <header class="contenitore testata-pagina">
     <h1>Realizzazioni</h1>
     <p class="sommario">Una selezione di serramenti e lavori in ferro, divisi per tipo.</p>
+    <p><a class="freccia" href={azienda.social.instagram} rel="noopener">Gli ultimi lavori sono su Instagram</a></p>
   </header>
 
   <div class="contenitore">
