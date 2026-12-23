@@ -76,7 +76,7 @@ Scaricate da `wp-content/uploads` nella dimensione originale e rinominate. Sono 
 | `2018/09/infissi-pvc-0.jpg` | `finestra-pvc-bianca.jpg` | Infissi in PVC |
 | `2018/11/pvc-salamander.jpg` | `finestra-pvc-effetto-legno.jpg` | Infissi in PVC |
 | `2018/07/areaponzio.jpg` | `showroom-area-ponzio.jpg` | Home, azienda, finestre |
-| `2018/07/gianninifont2.png` | `logo-giannini.png` | Intestazione |
+| `2018/07/gianninifont2.png` | `logo-giannini.svg`, `logo-giannini-simbolo.svg` (vettorizzati dal PNG) | Intestazione e dati strutturati; il simbolo è la favicon |
 | `2018/11/*.png`, `*.jpg` (16 loghi) | `src/assets/partner/` | Home, azienda |
 
 Non usate, perché materiale grafico o pubblicitario di altri produttori: schemi delle serrature Cisa e Cipierre, volantino del defender Disec, cilindro Kaba, spaccato di porta blindata, sezione del profilo Salamander, foto di una porta Alias, rendering dei profili Ponzio, immagini degli spot televisivi.

@@ -38,7 +38,7 @@ Tutti i dati aziendali si cambiano in un solo file, `src/config/azienda.ts`.
 
 ## Immagini
 
-- [ ] **Logo vettoriale** (SVG, AI o PDF). Oggi si usa il PNG `gianninifont2.png` da 704×285. Intestazione, favicon, dati strutturati.
+- [ ] **Logo vettoriale originale** (SVG, AI o PDF). Gli SVG in uso (`logo-giannini.svg` e `logo-giannini-simbolo.svg`) sono ricalcati dal PNG `gianninifont2.png` da 704×285: fedeli, ma non sono il disegno originale. Intestazione, favicon, dati strutturati.
 - [ ] **Fotografie ad alta risoluzione** di lavori, officina e squadra. Molte foto attuali sono piccole (anche 300–500 px di lato) e sul sito nuovo, più grande, sgranano.
 - [ ] **Foto di lavori propri.** Alcune immagini del portfolio attuale sembrano foto di catalogo e non di lavori eseguiti: zanzariere, veranda, parapetti in vetro, vetrata d'ingresso usata in apertura della home, finestre in PVC. Vanno confermate una per una o sostituite. In attesa, le schede non dichiarano luogo né anno.
 - [ ] **Foto dell'officina e delle persone.** Non ce ne sono; servirebbero per Home e Azienda.

@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/img/logo-giannini.png';
+import logo from '../assets/img/logo-giannini.svg';
 import Icona from './Icona.astro';
 import LinkContatto from './LinkContatto.astro';
 import { azienda } from '../config/azienda';
@@ -15,7 +14,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
 <header class="testata">
   <div class="contenitore testata__riga">
     <a class="testata__logo" href={u('/')} aria-label={`${azienda.marchio}, pagina iniziale`}>
-      <Image src={logo} alt="" width={119} height={48} densities={[1, 2]} loading="eager" />
+      <img src={logo.src} alt="" width="119" height="48" />
     </a>
 
     <nav id="menu-principale" class="testata__nav" aria-label="Principale">
