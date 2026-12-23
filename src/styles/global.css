@@ -333,13 +333,11 @@ ol[role='list'] {
 }
 /* Le foto delle schede si sollevano appena al passaggio del mouse. */
 .scheda img,
-.lavoro img,
 .famiglia img {
   transition: transform 0.3s ease-out;
 }
 @media (hover: hover) {
   .scheda:hover img,
-  .lavoro:hover img,
   .famiglia:hover img {
     transform: translateY(-0.25rem);
   }

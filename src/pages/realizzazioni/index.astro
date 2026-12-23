@@ -7,9 +7,9 @@ import { categorie, idCategorie } from '../../config/catalogo';
 import { getRealizzazioni } from '../../lib/contenuti';
 
 const lavori = await getRealizzazioni();
-const gruppi = idCategorie
-  .map((id) => ({ id, nome: categorie[id], lavori: lavori.filter((l) => l.data.categoria === id) }))
-  .filter((g) => g.lavori.length > 0);
+const filtri = idCategorie
+  .map((id) => ({ id, nome: categorie[id], quanti: lavori.filter((l) => l.data.categoria === id).length }))
+  .filter((f) => f.quanti > 0);
 ---
 
 <Base
@@ -19,32 +19,35 @@ const gruppi = idCategorie
 >
   <header class="contenitore testata-pagina">
     <h1>Realizzazioni</h1>
-    <p class="sommario">Una selezione di serramenti e lavori in ferro, divisi per tipo.</p>
+    <p class="sommario">Una selezione di serramenti e lavori in ferro.</p>
     <p><a class="freccia" href={azienda.social.instagram} rel="noopener">Gli ultimi lavori sono su Instagram</a></p>
   </header>
 
   <div class="contenitore">
-    <!-- Senza JavaScript i link saltano alla sezione; con lo script diventano un filtro. -->
-    <nav class="filtro" aria-label="Filtra per categoria" data-filtro>
-      <ul role="list">
-        <li><a href="#elenco" data-categoria="tutte">Tutte</a></li>
-        {gruppi.map((g) => <li><a href={`#${g.id}`} data-categoria={g.id}>{g.nome}</a></li>)}
-      </ul>
-    </nav>
+    <!-- Il filtro funziona con JavaScript: senza, resta nascosto e si vedono tutti i lavori. -->
+    <div class="filtro" role="group" aria-label="Filtra per categoria" data-filtro hidden>
+      <button type="button" data-categoria="tutte" aria-pressed="true">Tutte <span>{lavori.length}</span></button>
+      {
+        filtri.map((f) => (
+          <button type="button" data-categoria={f.id} aria-pressed="false">
+            {f.nome} <span>{f.quanti}</span>
+          </button>
+        ))
+      }
+    </div>
     <p class="solo-lettori" role="status" data-filtro-stato></p>
   </div>
 
-  <div id="elenco" class="contenitore elenco">
-    {
-      gruppi.map((g) => (
-        <section id={g.id} aria-labelledby={`${g.id}-titolo`} data-gruppo={g.id} tabindex="-1">
-          <h2 id={`${g.id}-titolo`}>{g.nome}</h2>
-          <div class="griglia">
-            {g.lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
-          </div>
-        </section>
-      ))
-    }
+  <div class="contenitore elenco">
+    <ul class="portfolio" role="list" data-portfolio>
+      {
+        lavori.map((l) => (
+          <li data-categoria={l.data.categoria}>
+            <SchedaRealizzazione lavoro={l} livello="h2" naturale />
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
   <Invito />
@@ -53,81 +56,119 @@ const gruppi = idCategorie
 <script>
   const filtro = document.querySelector<HTMLElement>('[data-filtro]');
   const stato = document.querySelector<HTMLElement>('[data-filtro-stato]');
-  const gruppi = [...document.querySelectorAll<HTMLElement>('[data-gruppo]')];
+  const elenco = document.querySelector<HTMLElement>('[data-portfolio]');
 
-  if (filtro && gruppi.length) {
-    const voci = [...filtro.querySelectorAll<HTMLAnchorElement>('a[data-categoria]')];
+  if (filtro && elenco) {
+    const pulsanti = [...filtro.querySelectorAll<HTMLButtonElement>('button[data-categoria]')];
+    const voci = [...elenco.querySelectorAll<HTMLElement>('li[data-categoria]')];
+    const valida = (c: string) => c === 'tutte' || pulsanti.some((p) => p.dataset.categoria === c);
 
     const applica = (categoria: string, annuncia = true) => {
-      const valida = categoria === 'tutte' || gruppi.some((g) => g.dataset.gruppo === categoria);
-      const scelta = valida ? categoria : 'tutte';
-      gruppi.forEach((g) => (g.hidden = scelta !== 'tutte' && g.dataset.gruppo !== scelta));
-      voci.forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.categoria === scelta)));
-      if (stato && annuncia) {
-        const nome = voci.find((v) => v.dataset.categoria === scelta)?.textContent ?? '';
-        stato.textContent = scelta === 'tutte' ? 'Mostrate tutte le realizzazioni' : `Mostrate le realizzazioni: ${nome}`;
+      const scelta = valida(categoria) ? categoria : 'tutte';
+      let visibili = 0;
+      voci.forEach((v) => {
+        v.hidden = scelta !== 'tutte' && v.dataset.categoria !== scelta;
+        if (!v.hidden) visibili++;
+      });
+      pulsanti.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.categoria === scelta)));
+      if (annuncia) {
+        // Riavvia la piccola animazione di comparsa dei lavori filtrati.
+        elenco.classList.remove('filtrato');
+        void elenco.offsetWidth;
+        elenco.classList.add('filtrato');
+        if (stato) stato.textContent = `${visibili} realizzazioni mostrate`;
       }
     };
 
-    voci.forEach((v) => {
-      v.setAttribute('role', 'button');
-      v.addEventListener('click', (e) => {
-        e.preventDefault();
-        const categoria = v.dataset.categoria ?? 'tutte';
+    pulsanti.forEach((p) =>
+      p.addEventListener('click', () => {
+        const categoria = p.dataset.categoria ?? 'tutte';
         applica(categoria);
         history.replaceState(null, '', categoria === 'tutte' ? location.pathname : `#${categoria}`);
-      });
-      v.addEventListener('keydown', (e) => {
-        if (e.key === ' ') {
-          e.preventDefault();
-          v.click();
-        }
-      });
-    });
+      }),
+    );
 
+    filtro.hidden = false;
+    // Un indirizzo come /realizzazioni/#porte-blindate apre la pagina già filtrata.
     applica(location.hash.slice(1) || 'tutte', false);
   }
 </script>
 
 <style>
-  .filtro ul {
+  .filtro {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-1);
   }
-  .filtro a {
+  /* Prima che lo script lo attivi il filtro è invisibile ma occupa già il suo spazio,
+     così quando compare non sposta le foto. */
+  .filtro[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+  .filtro button {
     display: inline-flex;
     align-items: center;
+    gap: 0.5em;
     min-height: 2.75rem;
-    padding: 0.4rem 1rem;
+    padding: 0.4rem 1.1rem;
     border: 1px solid var(--grigio-bordo);
+    border-radius: 999px;
+    background: var(--bianco);
     color: var(--nero);
+    font: inherit;
     font-size: var(--testo-s);
     font-weight: 500;
-    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
-  .filtro a:hover {
+  .filtro button span {
+    color: var(--grigio-testo);
+    font-size: var(--testo-xs);
+    font-weight: 400;
+  }
+  .filtro button:hover {
     border-color: var(--nero);
   }
-  .filtro a[aria-pressed='true'] {
+  .filtro button[aria-pressed='true'] {
     background: var(--nero);
     border-color: var(--nero);
     color: var(--bianco);
   }
+  .filtro button[aria-pressed='true'] span {
+    color: #c9c9c6;
+  }
+
   .elenco {
     padding-block: var(--s-4) var(--s-5);
   }
-  .elenco section + section {
-    margin-top: var(--s-5);
+  /* Mosaico: colonne in cui ogni foto tiene le sue proporzioni. */
+  .portfolio {
+    columns: 2;
+    column-gap: var(--s-2);
   }
-  .elenco section[hidden] + section:not([hidden]),
-  .elenco section:focus {
-    outline: none;
+  .portfolio li {
+    break-inside: avoid;
+    margin-bottom: var(--s-2);
   }
-  .elenco h2 {
-    margin-bottom: var(--s-3);
-    padding-bottom: var(--s-2);
-    border-bottom: 1px solid var(--grigio-bordo);
-    font-size: var(--titolo-3);
+  .portfolio li[hidden] {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .portfolio {
+      columns: 3;
+      column-gap: var(--s-3);
+    }
+    .portfolio li {
+      margin-bottom: var(--s-3);
+    }
+  }
+  .portfolio.filtrato li {
+    animation: appare 0.3s ease-out both;
+  }
+  @keyframes appare {
+    from {
+      transform: translateY(0.75rem) scale(0.98);
+    }
   }
 </style>

@@ -1,59 +1,101 @@
 ---
+// Scheda di una realizzazione, in stile portfolio: la foto occupa tutta la scheda,
+// categoria e titolo stanno sopra, su una sfumatura scura che garantisce il contrasto.
 import { Image } from 'astro:assets';
-import { urlRealizzazione, type Realizzazione } from '../lib/contenuti';
-import { SIZES } from '../lib/immagini';
 import { categorie } from '../config/catalogo';
+import { urlRealizzazione, type Realizzazione } from '../lib/contenuti';
+import { SIZES, larghezze } from '../lib/immagini';
 import { u } from '../lib/url';
 
 interface Props {
   lavoro: Realizzazione;
   livello?: 'h2' | 'h3';
+  /** Foto nelle sue proporzioni (per la griglia a mosaico) invece che ritagliata in verticale. */
+  naturale?: boolean;
 }
-const { lavoro, livello: Titolo = 'h3' } = Astro.props;
+const { lavoro, livello: Titolo = 'h3', naturale = false } = Astro.props;
 const d = lavoro.data;
+const foto = d.galleria[0].src;
 ---
 
-<article class="lavoro">
-  <Image src={d.galleria[0].src} alt="" widths={[320, 480, 640]} sizes={SIZES.lavoro} width={640} height={640} fit="cover" quality={70} />
-  <p class="lavoro__categoria">{categorie[d.categoria]}</p>
-  <Titolo class="lavoro__titolo"><a href={u(urlRealizzazione(lavoro))}>{d.titolo}</a></Titolo>
+<article class:list={['lavoro', { 'lavoro--naturale': naturale }]}>
+  <a href={u(urlRealizzazione(lavoro))}>
+    {
+      naturale ? (
+        <Image src={foto} alt="" widths={larghezze(foto, [240, 360, 480, 640])} sizes={SIZES.mosaico} quality={60} />
+      ) : (
+        <Image src={foto} alt="" widths={[320, 480, 640]} sizes={SIZES.lavoro} width={640} height={800} fit="cover" quality={70} />
+      )
+    }
+    <span class="lavoro__testo">
+      <span class="lavoro__categoria">{categorie[d.categoria]}</span>
+      <Titolo class="lavoro__titolo">{d.titolo}</Titolo>
+    </span>
+  </a>
 </article>
 
 <style>
-  .lavoro {
+  a {
     position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--grafite);
+    color: var(--bianco);
+    text-decoration: none;
   }
   img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    background: var(--grigio-chiaro);
+    transition: transform 0.5s ease-out;
+  }
+  .lavoro--naturale img {
+    aspect-ratio: auto;
+    height: auto;
+  }
+  .lavoro__testo {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: block;
+    padding: 3rem 1rem 0.9rem;
+    background: linear-gradient(to top, rgb(17 17 17 / 0.92), rgb(17 17 17 / 0.7) 50%, transparent);
   }
   .lavoro__categoria {
-    margin-top: var(--s-2);
-    font-size: var(--testo-xs);
-    letter-spacing: 0.08em;
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--grigio-testo);
+    color: #e4e4e1;
   }
   .lavoro__titolo {
-    margin-top: 0.25rem;
-    font-size: 1.125rem;
+    margin-top: 0.2rem;
+    color: var(--bianco);
+    font-size: 1.0625rem;
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.25;
+    letter-spacing: 0;
   }
-  a {
-    color: var(--nero);
-    text-decoration: none;
+  @media (max-width: 39.99rem) {
+    /* Nel mosaico a due colonne le foto orizzontali sarebbero troppo basse per il testo:
+       hanno un'altezza minima e vengono ritagliate. */
+    .lavoro--naturale img {
+      min-height: 13.5rem;
+    }
+    .lavoro__testo {
+      padding: 2.25rem 0.75rem 0.7rem;
+    }
+    .lavoro__titolo {
+      font-size: 0.9375rem;
+    }
   }
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  @media (hover: hover) {
+    a:hover img {
+      transform: scale(1.05);
+    }
   }
-  .lavoro:hover a,
   a:focus-visible {
-    color: var(--accento);
-    text-decoration: underline;
+    outline-offset: -4px;
+    outline-color: var(--bianco);
+    box-shadow: inset 0 0 0 4px var(--accento);
   }
 </style>
