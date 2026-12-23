@@ -2,17 +2,17 @@
   {
     "pagina": "home",
     "modo": "mobile",
-    "prestazioni": 100,
+    "prestazioni": 99,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "1.0 s",
+    "fcp": "0.9 s",
     "lcp": "1.3 s",
-    "tbt": "20 ms",
+    "tbt": "130 ms",
     "cls": "0",
     "pesoKB": 250,
     "richieste": 16,
-    "altezzaPagina": 6811
+    "altezzaPagina": 6683
   },
   {
     "pagina": "home",
@@ -21,13 +21,13 @@
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.3 s",
+    "fcp": "0.2 s",
     "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 202,
-    "richieste": 33,
-    "altezzaPagina": 4559
+    "pesoKB": 210,
+    "richieste": 24,
+    "altezzaPagina": 4503
   },
   {
     "pagina": "porte-blindate",
@@ -38,7 +38,7 @@
     "seo": 63,
     "fcp": "0.9 s",
     "lcp": "1.2 s",
-    "tbt": "0 ms",
+    "tbt": "10 ms",
     "cls": "0",
     "pesoKB": 78,
     "richieste": 8,
