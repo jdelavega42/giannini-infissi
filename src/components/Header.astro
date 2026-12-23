@@ -1,5 +1,6 @@
 ---
 import logo from '../assets/img/logo-giannini.svg';
+import simbolo from '../assets/img/logo-giannini-simbolo.svg';
 import Icona from './Icona.astro';
 import LinkContatto from './LinkContatto.astro';
 import { azienda } from '../config/azienda';
@@ -14,7 +15,11 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
 <header class="testata">
   <div class="contenitore testata__riga">
     <a class="testata__logo" href={u('/')} aria-label={`${azienda.marchio}, pagina iniziale`}>
-      <img src={logo.src} alt="" width="119" height="48" />
+      <!-- Su mobile solo il simbolo, dalla stessa soglia della barra inferiore; sopra, il logo completo. -->
+      <picture>
+        <source media="(max-width: 47.99rem)" srcset={simbolo.src} width="38" height="48" />
+        <img src={logo.src} alt="" width="119" height="48" />
+      </picture>
     </a>
 
     <nav id="menu-principale" class="testata__nav" aria-label="Principale">
@@ -107,6 +112,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
     display: flex;
     align-items: center;
     min-height: 2.75rem;
+    min-width: 2.75rem;
     flex: none;
   }
   .testata__logo img {
