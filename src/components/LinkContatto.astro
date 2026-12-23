@@ -1,0 +1,14 @@
+---
+// Unico componente per i contatti via email: costruisce il mailto: con oggetto e corpo precompilati.
+import { mailtoHref } from '../lib/contatto';
+
+interface Props {
+  tipo?: 'preventivo' | 'informazioni';
+  /** Nome del prodotto: finisce nell'oggetto («Richiesta preventivo: porte blindate»). */
+  prodotto?: string;
+  class?: string;
+}
+const { tipo = 'preventivo', prodotto, class: classe } = Astro.props;
+---
+
+<a href={mailtoHref(tipo, prodotto)} class={classe} data-contatto="email"><slot>{tipo === 'preventivo' ? 'Richiedi preventivo' : 'Scrivici'}</slot></a>

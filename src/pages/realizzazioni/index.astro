@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
+import Invito from '../../components/Invito.astro';
+import { categorie, idCategorie } from '../../config/catalogo';
+
+const lavori = (await getCollection('realizzazioni')).sort((a, b) => a.data.ordine - b.data.ordine);
+const gruppi = idCategorie
+  .map((id) => ({ id, nome: categorie[id], lavori: lavori.filter((l) => l.data.categoria === id) }))
+  .filter((g) => g.lavori.length > 0);
+---
+
+<Base
+  title="Realizzazioni: infissi, porte blindate e lavori in ferro a Roma"
+  description="Una selezione di lavori Giannini Infissi: infissi in alluminio, grate di sicurezza, porte blindate, cancelli, ringhiere, vetrine e portoni condominiali."
+  briciole={[{ label: 'Realizzazioni', href: '/realizzazioni/' }]}
+>
+  <header class="contenitore testata-pagina">
+    <h1>Realizzazioni</h1>
+    <p class="sommario">Una selezione di serramenti e lavori in ferro, divisi per tipo.</p>
+  </header>
+
+  <div class="contenitore">
+    <!-- Senza JavaScript i link saltano alla sezione; con lo script diventano un filtro. -->
+    <nav class="filtro" aria-label="Filtra per categoria" data-filtro>
+      <ul role="list">
+        <li><a href="#elenco" data-categoria="tutte">Tutte</a></li>
+        {gruppi.map((g) => <li><a href={`#${g.id}`} data-categoria={g.id}>{g.nome}</a></li>)}
+      </ul>
+    </nav>
+    <p class="solo-lettori" role="status" data-filtro-stato></p>
+  </div>
+
+  <div id="elenco" class="contenitore elenco">
+    {
+      gruppi.map((g) => (
+        <section id={g.id} aria-labelledby={`${g.id}-titolo`} data-gruppo={g.id} tabindex="-1">
+          <h2 id={`${g.id}-titolo`}>{g.nome}</h2>
+          <div class="griglia">
+            {g.lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <Invito />
+</Base>
+
+<script>
+  const filtro = document.querySelector<HTMLElement>('[data-filtro]');
+  const stato = document.querySelector<HTMLElement>('[data-filtro-stato]');
+  const gruppi = [...document.querySelectorAll<HTMLElement>('[data-gruppo]')];
+
+  if (filtro && gruppi.length) {
+    const voci = [...filtro.querySelectorAll<HTMLAnchorElement>('a[data-categoria]')];
+
+    const applica = (categoria: string, annuncia = true) => {
+      const valida = categoria === 'tutte' || gruppi.some((g) => g.dataset.gruppo === categoria);
+      const scelta = valida ? categoria : 'tutte';
+      gruppi.forEach((g) => (g.hidden = scelta !== 'tutte' && g.dataset.gruppo !== scelta));
+      voci.forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.categoria === scelta)));
+      if (stato && annuncia) {
+        const nome = voci.find((v) => v.dataset.categoria === scelta)?.textContent ?? '';
+        stato.textContent = scelta === 'tutte' ? 'Mostrate tutte le realizzazioni' : `Mostrate le realizzazioni: ${nome}`;
+      }
+    };
+
+    voci.forEach((v) => {
+      v.setAttribute('role', 'button');
+      v.addEventListener('click', (e) => {
+        e.preventDefault();
+        const categoria = v.dataset.categoria ?? 'tutte';
+        applica(categoria);
+        history.replaceState(null, '', categoria === 'tutte' ? location.pathname : `#${categoria}`);
+      });
+      v.addEventListener('keydown', (e) => {
+        if (e.key === ' ') {
+          e.preventDefault();
+          v.click();
+        }
+      });
+    });
+
+    applica(location.hash.slice(1) || 'tutte', false);
+  }
+</script>
+
+<style>
+  .filtro ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+  }
+  .filtro a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--grigio-bordo);
+    color: var(--nero);
+    font-size: var(--testo-s);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .filtro a:hover {
+    border-color: var(--nero);
+  }
+  .filtro a[aria-pressed='true'] {
+    background: var(--nero);
+    border-color: var(--nero);
+    color: var(--bianco);
+  }
+  .elenco {
+    padding-block: var(--s-4) var(--s-5);
+  }
+  .elenco section + section {
+    margin-top: var(--s-5);
+  }
+  .elenco section[hidden] + section:not([hidden]),
+  .elenco section:focus {
+    outline: none;
+  }
+  .elenco h2 {
+    margin-bottom: var(--s-3);
+    padding-bottom: var(--s-2);
+    border-bottom: 1px solid var(--grigio-bordo);
+    font-size: var(--titolo-3);
+  }
+</style>

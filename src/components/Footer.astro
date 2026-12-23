@@ -1,0 +1,129 @@
+---
+import LinkContatto from './LinkContatto.astro';
+import { azienda, indirizzoCompleto } from '../config/azienda';
+import { ANTEPRIMA } from '../config/ambiente';
+import { menu } from '../config/catalogo';
+import { telHref } from '../lib/contatto';
+import { u } from '../lib/url';
+
+// L'anno del copyright è quello della build.
+const anno = new Date().getFullYear();
+---
+
+<footer class="piede">
+  <div class="contenitore piede__griglia">
+    <div>
+      <p class="piede__marchio">{azienda.marchio}</p>
+      <p>Infissi, porte blindate e lavori in ferro su misura a Roma. Produzione propria dal {azienda.annoFondazione}.</p>
+    </div>
+
+    <div>
+      <h2>Contatti</h2>
+      <address>
+        <p>{indirizzoCompleto}</p>
+        <p><a href={telHref}>Tel. {azienda.telefono.visibile}</a></p>
+        <p><LinkContatto tipo="informazioni">{azienda.email}</LinkContatto></p>
+      </address>
+      <h2>Orari</h2>
+      <p>{azienda.orari.testo}</p>
+      <p>{azienda.orari.chiusura}</p>
+    </div>
+
+    <nav id="menu-piede" aria-label="Menu del footer" tabindex="-1">
+      <h2>Menu</h2>
+      <ul role="list">
+        {menu.map((voce) => <li><a href={u(voce.href)}>{voce.label}</a></li>)}
+        <li><a href={u('/privacy/')}>Informativa privacy</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Seguici</h2>
+      <ul role="list">
+        <li><a href={azienda.social.facebook} rel="noopener">Facebook</a></li>
+        <li><a href={azienda.social.instagram} rel="noopener">Instagram</a></li>
+        <li><a href={azienda.schedaGoogle} rel="noopener">Scheda Google</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenitore piede__legale">
+    <p>
+      {azienda.ragioneSociale} · {indirizzoCompleto} · P.IVA {azienda.partitaIva} · REA {azienda.rea} · Capitale sociale {azienda.capitaleSociale} · PEC {azienda.pec}
+    </p>
+    <p>© {anno} {azienda.ragioneSociale}</p>
+    {
+      ANTEPRIMA && (
+        <p class="piede__anteprima">
+          Anteprima del nuovo sito. Il sito ufficiale è <a href={`https://www.${azienda.sitoUfficiale}/`}>{azienda.sitoUfficiale}</a>
+        </p>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  .piede {
+    background: var(--nero);
+    color: #c9c9c6;
+    font-size: var(--testo-s);
+    padding-block: var(--s-5) var(--s-4);
+  }
+  .piede__griglia {
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .piede__marchio {
+    margin-bottom: var(--s-2);
+    color: var(--bianco);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    margin-bottom: var(--s-1);
+    color: var(--bianco);
+    font-size: var(--testo-xs);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  address + h2 {
+    margin-top: var(--s-3);
+  }
+  address {
+    font-style: normal;
+  }
+  .piede :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--bianco);
+    text-decoration-color: #777;
+  }
+  .piede :global(a:hover) {
+    color: var(--bianco);
+    text-decoration-color: var(--bianco);
+  }
+  .piede :global(a:focus-visible) {
+    outline-color: var(--bianco);
+  }
+  #menu-piede:focus {
+    outline: none;
+  }
+  .piede__legale {
+    margin-top: var(--s-4);
+    padding-top: var(--s-3);
+    border-top: 1px solid #3a3a3a;
+    font-size: var(--testo-xs);
+    line-height: 1.7;
+  }
+  .piede__legale p + p {
+    margin-top: var(--s-1);
+  }
+  .piede .piede__anteprima a {
+    min-height: 0;
+    display: inline;
+  }
+</style>

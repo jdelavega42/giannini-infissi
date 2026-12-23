@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Invito from '../../components/Invito.astro';
+import { u } from '../../lib/url';
+
+const guide = (await getCollection('guide')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+---
+
+<Base
+  title="Guide: scegliere e mantenere infissi e porte blindate"
+  description="Guide pratiche di Giannini Infissi: alluminio o PVC, come scegliere una porta blindata, manutenzione dei serramenti. Consigli da un’officina di Roma."
+  briciole={[{ label: 'Guide', href: '/guide/' }]}
+>
+  <header class="contenitore testata-pagina">
+    <h1>Guide</h1>
+    <p class="sommario">Risposte chiare alle domande che ci sentiamo fare più spesso, prima e dopo un acquisto.</p>
+  </header>
+
+  <div class="contenitore elenco">
+    <ul role="list">
+      {
+        guide.map((g) => (
+          <li>
+            <article>
+              <h2><a href={u(`/guide/${g.id}/`)}>{g.data.titolo}</a></h2>
+              <p>{g.data.sintesi}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <Invito titolo="Una domanda che qui non trovate?" testo="Chiamateci o scriveteci: vi rispondiamo volentieri, senza impegno." />
+</Base>
+
+<style>
+  .elenco {
+    padding-bottom: var(--s-5);
+  }
+  ul {
+    max-width: 52rem;
+    border-top: 1px solid var(--grigio-bordo);
+  }
+  li {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  h2 {
+    font-size: var(--titolo-3);
+  }
+  h2 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--nero);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--accento);
+    text-decoration: underline;
+  }
+  p {
+    color: var(--grigio-testo);
+    max-width: var(--larghezza-testo);
+  }
+</style>

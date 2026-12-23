@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SchedaProdotto from '../../components/SchedaProdotto.astro';
+import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
+import Invito from '../../components/Invito.astro';
+import { famiglie, type Famiglia } from '../../config/catalogo';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return famiglie.map((famiglia) => ({ params: { famiglia: famiglia.id }, props: { famiglia } }));
+}
+interface Props {
+  famiglia: Famiglia;
+}
+const { famiglia } = Astro.props;
+const prodotti = (await getCollection('prodotti', (p) => p.data.famiglia === famiglia.id)).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+const lavori = (await getCollection('realizzazioni', (l) => famiglia.categorie.includes(l.data.categoria)))
+  .sort((a, b) => a.data.ordine - b.data.ordine)
+  .slice(0, 4);
+---
+
+<Base
+  title={famiglia.title}
+  description={famiglia.descrizione}
+  immagine={prodotti[0]?.data.copertina}
+  briciole={[{ label: famiglia.nome, href: `/${famiglia.id}/` }]}
+  prodotto={famiglia.nome}
+>
+  <header class="contenitore testata-pagina">
+    <h1>{famiglia.h1}</h1>
+    {famiglia.intro.map((p) => <p class="sommario">{p}</p>)}
+  </header>
+
+  <section class="sezione" aria-labelledby="prodotti-titolo">
+    <div class="contenitore">
+      <h2 id="prodotti-titolo" class="solo-lettori">Prodotti</h2>
+      <div class="griglia griglia--3">
+        {prodotti.map((p) => <SchedaProdotto prodotto={p} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    lavori.length > 0 && (
+      <section class="sezione sezione--grigia" aria-labelledby="lavori-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <h2 id="lavori-titolo">Realizzazioni</h2>
+            <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
+          </div>
+          <div class="griglia">
+            {lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Invito prodotto={famiglia.nome} />
+</Base>
+
+<style>
+  .sezione:first-of-type {
+    padding-top: var(--s-3);
+  }
+</style>

@@ -1,0 +1,23 @@
+{
+  "name": "giannini-infissi",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:link": "node scripts/verifica-build.mjs",
+    "misura": "node scripts/misura.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@fontsource/heebo": "^5.3.1"
+  }
+}

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { categorie } from '../config/catalogo';
+import { u } from '../lib/url';
+
+interface Props {
+  lavoro: CollectionEntry<'realizzazioni'>;
+  livello?: 'h2' | 'h3';
+}
+const { lavoro, livello: Titolo = 'h3' } = Astro.props;
+const d = lavoro.data;
+---
+
+<article class="lavoro">
+  <Image src={d.galleria[0].src} alt="" widths={[320, 480, 640]} sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 46vw, 92vw" width={640} height={640} fit="cover" quality={70} />
+  <p class="lavoro__categoria">{categorie[d.categoria]}</p>
+  <Titolo class="lavoro__titolo"><a href={u(`/realizzazioni/${lavoro.id}/`)}>{d.titolo}</a></Titolo>
+</article>
+
+<style>
+  .lavoro {
+    position: relative;
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--grigio-chiaro);
+  }
+  .lavoro__categoria {
+    margin-top: var(--s-2);
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  .lavoro__titolo {
+    margin-top: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  a {
+    color: var(--nero);
+    text-decoration: none;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .lavoro:hover a,
+  a:focus-visible {
+    color: var(--accento);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// Invito finale al contatto: preventivo via email e telefono, sempre leggibili anche come testo.
+import Icona from './Icona.astro';
+import LinkContatto from './LinkContatto.astro';
+import { azienda } from '../config/azienda';
+import { telHref } from '../lib/contatto';
+
+interface Props {
+  titolo?: string;
+  testo?: string;
+  prodotto?: string;
+}
+const {
+  titolo = 'Parliamo del vostro lavoro',
+  testo = 'Raccontateci cosa vi serve, la zona e le misure indicative: vi rispondiamo con un preventivo.',
+  prodotto,
+} = Astro.props;
+---
+
+<section class="invito" aria-labelledby="invito-titolo">
+  <div class="contenitore invito__riga">
+    <div>
+      <h2 id="invito-titolo">{titolo}</h2>
+      <p class="invito__testo">{testo}</p>
+    </div>
+    <div>
+      <div class="azioni">
+        <LinkContatto prodotto={prodotto} class="bottone"><Icona nome="busta" /> Richiedi preventivo</LinkContatto>
+        <a class="bottone bottone--chiaro" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
+      </div>
+      <p class="invito__nota">
+        Telefono {azienda.telefono.visibile} · Email {azienda.email}<br />{azienda.orari.testo}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .invito {
+    background: var(--grafite);
+    color: #e4e4e1;
+    padding-block: var(--s-5);
+  }
+  .invito__riga {
+    display: grid;
+    gap: var(--s-4);
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .invito__riga {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  h2 {
+    color: var(--bianco);
+  }
+  .invito__testo {
+    margin-top: var(--s-2);
+    max-width: 36rem;
+    font-size: var(--testo-l);
+  }
+  .invito__nota {
+    margin-top: var(--s-2);
+    font-size: var(--testo-s);
+    color: #c9c9c6;
+  }
+  .invito :global(a:focus-visible) {
+    outline-color: var(--bianco);
+  }
+</style>

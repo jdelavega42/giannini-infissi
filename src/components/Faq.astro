@@ -1,0 +1,49 @@
+---
+interface Props {
+  domande: { domanda: string; risposta: string }[];
+}
+const { domande } = Astro.props;
+const dati = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: domande.map((d) => ({
+    '@type': 'Question',
+    name: d.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: d.risposta },
+  })),
+};
+---
+
+<dl class="faq">
+  {
+    domande.map((d) => (
+      <div>
+        <dt>{d.domanda}</dt>
+        <dd>{d.risposta}</dd>
+      </div>
+    ))
+  }
+</dl>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(dati)} />
+
+<style>
+  .faq {
+    margin: 0;
+    max-width: 52rem;
+    border-top: 1px solid var(--grigio-bordo);
+  }
+  .faq > div {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  dt {
+    color: var(--nero);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  dd {
+    margin: var(--s-1) 0 0;
+    max-width: var(--larghezza-testo);
+  }
+</style>

@@ -1,0 +1,51 @@
+# Da chiedere al cliente
+
+Dati mancanti o da confermare. Nelle pagine non compare alcun segnaposto: ciò che manca è stato omesso. Per ogni voce è indicato dove andrà inserito il dato.
+
+## Dati aziendali
+
+Tutti i dati aziendali si cambiano in un solo file, `src/config/azienda.ts`.
+
+- [ ] **Numero civico della sede.** Il sito attuale scrive «Via Avenza 24»; sede legale e scheda Google riportano «Via Avenza» senza civico; la pagina rivenditori Ponzio «Via Avenza SNC». Nell'anteprima: «Via Avenza, 00148 Roma (RM)». Compare in footer, Contatti, Azienda, Privacy, dati strutturati, link a Google Maps.
+- [ ] **Nome.** La ragione sociale è «Giannini S.r.l.», ma oggi il nome compare in altre tre forme: «Giannini srl» (title del sito), «Giannini infissi srl» (footer e informativa), «Gianniniinfissi • Area Ponzio» (scheda Google). L'anteprima usa «Giannini Infissi» come marchio e «Giannini S.r.l.» nei dati societari. Una volta confermati, nome e indirizzo vanno resi identici su sito, scheda Google e pagina rivenditori Ponzio.
+- [ ] **Capitale sociale.** € 10.330 è un dato del 2024: va confermato. Va indicato anche se è «interamente versato» (per ora la dicitura non è scritta). Footer.
+- [ ] **Orari.** Il sito indica 07:30–17, sabato e domenica chiuso. Un elenco di terzi riporta una pausa (07:30–13:00 e 14:00–17:00). Servono orari esatti, pausa pranzo e orari dello showroom, se diversi. Footer, Contatti, dati strutturati.
+- [ ] **Email su dominio aziendale** al posto di `gianninisrl94@libero.it`. Tutti i pulsanti «Scrivici» e «Richiedi preventivo».
+- [ ] **Numero WhatsApp**, se esiste. Barra mobile e Contatti.
+- [ ] **Numero di persone in squadra** (il sito attuale dice 5) e **superficie** (circa 300 m²): dati del 2018, da confermare. Home e Azienda.
+
+## Contenuti da approvare
+
+- [ ] **Testi delle pagine prodotto.** Riscritti a partire dai testi attuali. Da rileggere soprattutto le tabelle tecniche di Porte blindate, Grate di sicurezza e Persiane in ferro.
+- [ ] **Guida «Infissi in alluminio o in PVC: come scegliere»** (`/guide/alluminio-o-pvc/`): testo tecnico generale scritto per l'anteprima, da far rileggere.
+- [ ] **Guida «Come scegliere una porta blindata»** (`/guide/come-scegliere-porta-blindata/`): da far rileggere. Cita le classi della norma UNI EN 1627 in generale, senza attribuirle ai prodotti Giannini.
+- [ ] **Guida «Manutenzione dei serramenti»** (`/guide/manutenzione-serramenti/`): da far rileggere.
+- [ ] **Scorrevoli alzanti.** La pagina Scorrevoli cita l'alzante scorrevole tra le versioni (il catalogo attuale include il sistema Ponzio SL 1600 TT). Da confermare che sia a listino.
+- [ ] **Vetrine e portoni condominiali.** Il sito attuale ha solo due foto e nessun testo: la pagina è scritta su basi generali. Servono conferma dei materiali (alluminio, profili in acciaio) e qualche dettaglio in più.
+- [ ] **Ringhiere e cancelli.** Confermare che motorizzazione e parapetti in vetro rientrino tra i lavori offerti.
+- [ ] **Indicazioni stradali.** In Contatti c'è solo «traversa di Via della Magliana, vicino all'autostrada Roma–Fiumicino». Aggiungere parcheggio, mezzi pubblici, citofono.
+
+## Dati che mancano del tutto (oggi omessi)
+
+- [ ] **Certificazioni, garanzie, classi antieffrazione** dichiarabili per porte blindate, grate e persiane. Andranno nelle tabelle tecniche delle pagine Sicurezza e in una sezione dedicata in Azienda.
+- [ ] **Valori di isolamento** (trasmittanza, abbattimento acustico) dei sistemi effettivamente proposti. Tabelle di Finestre in alluminio, Scorrevoli e PVC.
+- [ ] **Marca e modello dei profili in PVC.** Pagina Infissi in PVC.
+- [ ] **Zone servite** attorno a Roma. Home, Contatti, pagine prodotto.
+- [ ] **Finanziamenti e detrazioni.** Stato attuale e condizioni da comunicare. Oggi il sito non ne parla; la vecchia pagina sui finanziamenti non è stata migrata. Possibile sezione in Contatti o pagina dedicata.
+- [ ] **Recensioni autorizzate.** La home mostra solo la valutazione complessiva (5,0 su 78, rilevata il 23 dicembre 2026) con link alla scheda. Servono i testi che il cliente autorizza a riportare. Il dato è in `src/config/azienda.ts` e va aggiornato prima del lancio.
+- [ ] **Realizzazioni: zona, anno e prodotto installato.** I campi esistono ma sono vuoti per tutte le 19 schede. File in `src/content/realizzazioni/`.
+- [ ] **Realizzazioni in PVC.** Non ce ne sono: la pagina Infissi in PVC non ha la sezione «Realizzazioni collegate».
+
+## Immagini
+
+- [ ] **Logo vettoriale** (SVG, AI o PDF). Oggi si usa il PNG `gianninifont2.png` da 704×285. Intestazione, favicon, dati strutturati.
+- [ ] **Fotografie ad alta risoluzione** di lavori, officina e squadra. Molte foto attuali sono piccole (anche 300–500 px di lato) e sul sito nuovo, più grande, sgranano.
+- [ ] **Foto di lavori propri.** Alcune immagini del portfolio attuale sembrano foto di catalogo e non di lavori eseguiti: zanzariere, veranda, parapetti in vetro, vetrata d'ingresso usata in apertura della home, finestre in PVC. Vanno confermate una per una o sostituite. In attesa, le schede non dichiarano luogo né anno.
+- [ ] **Foto dell'officina e delle persone.** Non ce ne sono; servirebbero per Home e Azienda.
+- [ ] **Loghi dei partner.** Confermare l'elenco dei 16 marchi (Ponzio, Area Ponzio, Romana Ponzio, Cisa, Mottura, Cipierre, Disec, Kaba, Secco Sistemi, Farglass, Converting & Ferro, Ind.i.a., MAS, Tropex Design, Würth, ProFamily) e che siano tutti rapporti ancora attivi.
+
+## Per la produzione
+
+- [ ] Quale proprietà Google Analytics 4 conservare (`G-9MQ44XPMVF` o `G-JF3Y092VPN`), se si vogliono statistiche. Comporta banner di consenso e informativa.
+- [ ] Informativa privacy e cookie policy definitive, scritte da un consulente. La pagina `/privacy/` attuale vale solo per l'anteprima.
+- [ ] Chi aggiornerà il sito dopo il lancio.

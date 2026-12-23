@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
+import LinkContatto from '../components/LinkContatto.astro';
+import DatiAzienda from '../components/DatiAzienda.astro';
+import { azienda, indirizzoCompleto } from '../config/azienda';
+import { telHref } from '../lib/contatto';
+import mappa from '../assets/img/mappa-via-avenza.png';
+---
+
+<Base
+  title="Contatti e preventivo: Via Avenza, Roma"
+  description="Chiamate lo 06 6539935 o scrivete a Giannini Infissi per un preventivo. Officina e showroom in Via Avenza, 00148 Roma. Aperti dal lunedì al venerdì, 7:30–17:00."
+  briciole={[{ label: 'Contatti', href: '/contatti/' }]}
+>
+  <DatiAzienda slot="head" />
+
+  <header class="contenitore testata-pagina">
+    <h1>Contatti e preventivo</h1>
+    <p class="sommario">
+      Per un preventivo bastano poche informazioni: che lavoro vi serve, in che zona e le misure indicative. Chiamateci o
+      scriveteci, oppure passate in showroom.
+    </p>
+    <div class="azioni">
+      <LinkContatto class="bottone"><Icona nome="busta" /> Richiedi preventivo via email</LinkContatto>
+      <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
+    </div>
+  </header>
+
+  <section class="sezione">
+    <div class="contenitore colonne">
+      <div>
+        <h2 class="solo-lettori">Recapiti</h2>
+        <dl class="recapiti">
+          <div>
+            <dt>Telefono</dt>
+            <dd><a href={telHref}>{azienda.telefono.visibile}</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><LinkContatto tipo="informazioni">{azienda.email}</LinkContatto></dd>
+          </div>
+          <div>
+            <dt>Officina e showroom</dt>
+            <dd>
+              <address>{azienda.ragioneSociale}<br />{indirizzoCompleto}</address>
+            </dd>
+          </div>
+          <div>
+            <dt>Orari</dt>
+            <dd>{azienda.orari.testo}<br />{azienda.orari.chiusura}</dd>
+          </div>
+        </dl>
+
+        <h2 class="titolo-piccolo">Cosa scrivere nella richiesta</h2>
+        <ul class="elenco">
+          <li>il tipo di lavoro (per esempio: tre finestre in alluminio, una porta blindata, una grata);</li>
+          <li>la zona: quartiere di Roma o comune;</li>
+          <li>le misure indicative, anche approssimative;</li>
+          <li>un numero di telefono a cui richiamarvi.</li>
+        </ul>
+        <p class="nota">
+          Il pulsante «Richiedi preventivo» apre il vostro programma di posta con questi punti già impostati. Se non si apre,
+          scrivete direttamente a {azienda.email}.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="titolo-piccolo titolo-piccolo--primo">Come raggiungerci</h2>
+        <p>
+          Via Avenza è una traversa di Via della Magliana, nel quadrante sud-ovest di Roma (Municipio XI), a poca distanza
+          dall’autostrada Roma–Fiumicino.
+        </p>
+        <figure>
+          <Image
+            src={mappa}
+            alt="Mappa della zona: Via Avenza, traversa di Via della Magliana, tra la ferrovia Roma–Fiumicino a nord e l’autostrada Roma–Fiumicino a sud"
+            widths={[400, 640, 800, 1200]}
+            sizes="(min-width: 64rem) 36rem, 92vw"
+            quality={70}
+          />
+          <figcaption>
+            Mappa © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>
+          </figcaption>
+        </figure>
+        <a class="bottone bottone--secondario" href={azienda.mappa} rel="noopener"><Icona nome="mappa" /> Apri in Google Maps</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .testata-pagina .azioni {
+    margin-top: var(--s-3);
+  }
+  .sezione {
+    padding-top: var(--s-3);
+  }
+  .colonne {
+    display: grid;
+    gap: var(--s-4) var(--s-5);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .colonne {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .recapiti {
+    margin: 0;
+    border-top: 1px solid var(--grigio-bordo);
+  }
+  .recapiti > div {
+    display: grid;
+    gap: 0.25rem var(--s-3);
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  @media (min-width: 30rem) {
+    .recapiti > div {
+      grid-template-columns: 11rem 1fr;
+      align-items: baseline;
+    }
+  }
+  dt {
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  dd {
+    margin: 0;
+    color: var(--nero);
+    font-size: 1.125rem;
+  }
+  dd :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+  }
+  .titolo-piccolo {
+    margin: var(--s-4) 0 var(--s-2);
+    font-size: var(--titolo-3);
+  }
+  @media (min-width: 64rem) {
+    .titolo-piccolo--primo {
+      margin-top: 0;
+    }
+  }
+  .elenco {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .elenco li + li {
+    margin-top: 0.3em;
+  }
+  .nota {
+    margin-top: var(--s-2);
+    font-size: var(--testo-s);
+    color: var(--grigio-testo);
+  }
+  figure {
+    margin: var(--s-3) 0;
+  }
+  figure img {
+    width: 100%;
+    border: 1px solid var(--grigio-bordo);
+  }
+  figcaption {
+    margin-top: 0.35rem;
+    font-size: var(--testo-xs);
+    color: var(--grigio-testo);
+  }
+</style>

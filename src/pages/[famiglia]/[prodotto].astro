@@ -1,0 +1,230 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icona from '../../components/Icona.astro';
+import LinkContatto from '../../components/LinkContatto.astro';
+import Galleria from '../../components/Galleria.astro';
+import Faq from '../../components/Faq.astro';
+import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
+import Invito from '../../components/Invito.astro';
+import { azienda } from '../../config/azienda';
+import { famiglie } from '../../config/catalogo';
+import { telHref } from '../../lib/contatto';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const prodotti = await getCollection('prodotti');
+  return prodotti.map((prodotto) => ({
+    params: { famiglia: prodotto.data.famiglia, prodotto: prodotto.id },
+    props: { prodotto },
+  }));
+}
+interface Props {
+  prodotto: CollectionEntry<'prodotti'>;
+}
+const { prodotto } = Astro.props;
+const d = prodotto.data;
+const famiglia = famiglie.find((f) => f.id === d.famiglia)!;
+const { Content } = await render(prodotto);
+const lavori = (await getCollection('realizzazioni', (l) => d.categorie.includes(l.data.categoria)))
+  .sort((a, b) => a.data.ordine - b.data.ordine)
+  .slice(0, 4);
+---
+
+<Base
+  title={d.title}
+  description={d.descrizione}
+  immagine={d.copertina}
+  prodotto={d.nome}
+  briciole={[
+    { label: famiglia.nome, href: `/${famiglia.id}/` },
+    { label: d.nome, href: `/${famiglia.id}/${prodotto.id}/` },
+  ]}
+>
+  <header class="contenitore testata-prodotto">
+    <div class="testata-prodotto__testo">
+      <h1>{d.h1}</h1>
+      <p class="sommario">{d.intro}</p>
+      <div class="azioni">
+        <LinkContatto prodotto={d.nome} class="bottone"><Icona nome="busta" /> Richiedi preventivo</LinkContatto>
+        <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
+      </div>
+    </div>
+    <Image
+      src={d.copertina}
+      alt={d.altCopertina}
+      widths={[400, 640, 800, 1200].filter((w) => w <= d.copertina.width).concat(d.copertina.width < 1200 ? [d.copertina.width] : [])}
+      sizes="(min-width: 64rem) 36rem, 100vw"
+      quality={68}
+      priority
+    />
+  </header>
+
+  <section class="sezione" aria-labelledby="vantaggi-titolo">
+    <div class="contenitore">
+      <h2 id="vantaggi-titolo">Perché sceglierli</h2>
+      <ul class="vantaggi" role="list">
+        {
+          d.vantaggi.map((v) => (
+            <li>
+              <h3>{v.titolo}</h3>
+              <p>{v.testo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione sezione--grigia">
+    <div class="contenitore dettagli">
+      <div class="prosa">
+        <Content />
+      </div>
+      {
+        d.specifiche.length > 0 && (
+          <div class="specifiche">
+            <h2 id="specifiche-titolo">{d.titoloSpecifiche ?? 'Caratteristiche tecniche'}</h2>
+            <table aria-labelledby="specifiche-titolo">
+              <tbody>
+                {d.specifiche.map((s) => (
+                  <tr>
+                    <th scope="row">{s.voce}</th>
+                    <td>{s.valore}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {d.notaSpecifiche && <p class="specifiche__nota">{d.notaSpecifiche}</p>}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    d.galleria.length > 0 && (
+      <section class="sezione" aria-labelledby="galleria-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <h2 id="galleria-titolo">Galleria</h2>
+          </div>
+          <Galleria immagini={d.galleria} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    lavori.length > 0 && (
+      <section class="sezione sezione--grigia" aria-labelledby="lavori-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <h2 id="lavori-titolo">Realizzazioni collegate</h2>
+            <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
+          </div>
+          <div class="griglia">
+            {lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    d.faq.length > 0 && (
+      <section class="sezione" aria-labelledby="faq-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <h2 id="faq-titolo">Domande frequenti</h2>
+          </div>
+          <Faq domande={d.faq} />
+        </div>
+      </section>
+    )
+  }
+
+  <Invito titolo={`Un preventivo per ${d.nome.toLowerCase()}?`} prodotto={d.nome} />
+</Base>
+
+<style>
+  .testata-prodotto {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-3) var(--s-4);
+    align-items: center;
+  }
+  .testata-prodotto__testo {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .testata-prodotto h1 {
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  }
+  .testata-prodotto img {
+    width: 100%;
+    max-height: 34rem;
+    object-fit: cover;
+    background: var(--grigio-chiaro);
+  }
+  @media (min-width: 64rem) {
+    .testata-prodotto {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .vantaggi {
+    display: grid;
+    gap: var(--s-3) var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin-top: var(--s-4);
+  }
+  .vantaggi li {
+    padding-top: var(--s-2);
+    border-top: 2px solid var(--nero);
+  }
+  .vantaggi h3 {
+    font-size: 1.1875rem;
+    margin-bottom: var(--s-1);
+  }
+  .dettagli {
+    display: grid;
+    gap: var(--s-4) var(--s-5);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .dettagli {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .dettagli .prosa > :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .specifiche h2 {
+    font-size: var(--titolo-3);
+    margin-bottom: var(--s-2);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--testo-s);
+    background: var(--bianco);
+  }
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--grigio-bordo);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    width: 42%;
+    color: var(--nero);
+    font-weight: 500;
+  }
+  .specifiche__nota {
+    margin-top: var(--s-2);
+    font-size: var(--testo-xs);
+    color: var(--grigio-testo);
+  }
+</style>

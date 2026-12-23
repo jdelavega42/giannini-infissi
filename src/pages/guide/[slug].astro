@@ -1,0 +1,94 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Invito from '../../components/Invito.astro';
+import { azienda } from '../../config/azienda';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const guide = await getCollection('guide');
+  return guide.map((guida) => ({ params: { slug: guida.id }, props: { guida } }));
+}
+interface Props {
+  guida: CollectionEntry<'guide'>;
+}
+const { guida } = Astro.props;
+const d = guida.data;
+const { Content } = await render(guida);
+const collegati = (await Promise.all(d.prodottiCollegati.map((id) => getEntry('prodotti', id)))).filter((p) => p !== undefined);
+const dataLeggibile = d.data.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const dati = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.titolo,
+  description: d.descrizione,
+  datePublished: d.data.toISOString().slice(0, 10),
+  inLanguage: 'it',
+  author: { '@type': 'Organization', name: azienda.marchio },
+  publisher: { '@type': 'Organization', name: azienda.marchio },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<Base
+  title={d.titolo}
+  description={d.descrizione}
+  briciole={[
+    { label: 'Guide', href: '/guide/' },
+    { label: d.titolo, href: `/guide/${guida.id}/` },
+  ]}
+>
+  <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(dati)} />
+
+  <article class="contenitore articolo">
+    <header>
+      <h1>{d.titolo}</h1>
+      <p class="sommario">{d.sintesi}</p>
+      <p class="data">Pubblicata il <time datetime={d.data.toISOString().slice(0, 10)}>{dataLeggibile}</time></p>
+    </header>
+    <div class="prosa">
+      <Content />
+    </div>
+    {
+      collegati.length > 0 && (
+        <aside aria-labelledby="collegati-titolo">
+          <h2 id="collegati-titolo">Prodotti di cui parla questa guida</h2>
+          <ul role="list">
+            {collegati.map((p) => <li><a class="freccia" href={u(`/${p.data.famiglia}/${p.id}/`)}>{p.data.nome}</a></li>)}
+          </ul>
+        </aside>
+      )
+    }
+  </article>
+
+  <Invito titolo="Volete un consiglio sul vostro caso?" testo="Ogni casa è diversa. Raccontateci la vostra situazione: vi diciamo cosa faremmo noi." />
+</Base>
+
+<style>
+  .articolo {
+    padding-block: var(--s-4) var(--s-5);
+  }
+  h1 {
+    max-width: 22ch;
+    margin-bottom: var(--s-3);
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  }
+  .data {
+    margin-top: var(--s-2);
+    font-size: var(--testo-xs);
+    color: var(--grigio-testo);
+  }
+  .prosa {
+    margin-top: var(--s-4);
+  }
+  aside {
+    max-width: var(--larghezza-testo);
+    margin-top: var(--s-4);
+    padding-top: var(--s-3);
+    border-top: 2px solid var(--nero);
+  }
+  aside h2 {
+    font-size: 1.125rem;
+    margin-bottom: var(--s-1);
+  }
+</style>

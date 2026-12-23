@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { famiglie } from '../config/catalogo';
+import { u } from '../lib/url';
+---
+
+<Base title="Pagina non trovata" description="La pagina cercata non esiste o è stata spostata." noindex>
+  <div class="contenitore pagina">
+    <p class="occhiello">Errore 404</p>
+    <h1>Questa pagina non c’è</h1>
+    <p class="sommario">L’indirizzo potrebbe essere cambiato con il nuovo sito. Da qui ritrovate tutto:</p>
+    <ul role="list">
+      <li><a class="freccia" href={u('/')}>Pagina iniziale</a></li>
+      {famiglie.map((f) => <li><a class="freccia" href={u(`/${f.id}/`)}>{f.nome}</a></li>)}
+      <li><a class="freccia" href={u('/realizzazioni/')}>Realizzazioni</a></li>
+      <li><a class="freccia" href={u('/contatti/')}>Contatti e preventivo</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: var(--s-5);
+  }
+  h1 {
+    margin-bottom: var(--s-3);
+  }
+  ul {
+    margin-top: var(--s-3);
+  }
+</style>

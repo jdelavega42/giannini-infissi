@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
+import Invito from '../../components/Invito.astro';
+import { categorie } from '../../config/catalogo';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const lavori = await getCollection('realizzazioni');
+  return lavori.map((lavoro) => ({ params: { slug: lavoro.id }, props: { lavoro } }));
+}
+interface Props {
+  lavoro: CollectionEntry<'realizzazioni'>;
+}
+const { lavoro } = Astro.props;
+const d = lavoro.data;
+const nomeCategoria = categorie[d.categoria];
+const prodotti = await getCollection('prodotti', (p) => p.data.categorie.includes(d.categoria));
+const prodotto = prodotti.sort((a, b) => a.data.ordine - b.data.ordine)[0];
+const altri = (await getCollection('realizzazioni', (l) => l.data.categoria === d.categoria && l.id !== lavoro.id))
+  .sort((a, b) => a.data.ordine - b.data.ordine)
+  .slice(0, 4);
+const dettagli = [
+  { voce: 'Categoria', valore: nomeCategoria },
+  d.prodotto && { voce: 'Prodotto', valore: d.prodotto },
+  d.zona && { voce: 'Zona', valore: d.zona },
+  d.anno && { voce: 'Anno', valore: String(d.anno) },
+].filter(Boolean) as { voce: string; valore: string }[];
+---
+
+<Base
+  title={`${d.titolo} | Realizzazioni`}
+  description={`${d.titolo}: una realizzazione Giannini Infissi nella categoria ${nomeCategoria.toLowerCase()}. Officina e showroom a Roma, Via Avenza.`}
+  immagine={d.galleria[0].src}
+  prodotto={nomeCategoria}
+  briciole={[
+    { label: 'Realizzazioni', href: '/realizzazioni/' },
+    { label: d.titolo, href: `/realizzazioni/${lavoro.id}/` },
+  ]}
+>
+  <article>
+    <header class="contenitore testata-pagina">
+      <h1>{d.titolo}</h1>
+      <dl class="dettagli">
+        {
+          dettagli.map((x) => (
+            <div>
+              <dt>{x.voce}</dt>
+              <dd>{x.valore}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {
+        prodotto && (
+          <p>
+            <a class="freccia" href={u(`/${prodotto.data.famiglia}/${prodotto.id}/`)}>Scopri: {prodotto.data.nome}</a>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="contenitore foto">
+      {
+        d.galleria.map((img, i) => (
+          <Image
+            src={img.src}
+            alt={img.alt}
+            widths={[400, 640, 960, 1280].filter((w) => w <= img.src.width).concat(img.src.width < 1280 ? [img.src.width] : [])}
+            sizes="(min-width: 64rem) 46rem, 100vw"
+            quality={72}
+            priority={i === 0}
+          />
+        ))
+      }
+    </div>
+  </article>
+
+  {
+    altri.length > 0 && (
+      <section class="sezione sezione--grigia" aria-labelledby="altri-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <h2 id="altri-titolo">Altre realizzazioni: {nomeCategoria.toLowerCase()}</h2>
+            <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
+          </div>
+          <div class="griglia">
+            {altri.map((l) => <SchedaRealizzazione lavoro={l} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Invito titolo="Vi serve un lavoro simile?" prodotto={nomeCategoria} />
+</Base>
+
+<style>
+  .testata-pagina h1 {
+    max-width: 24ch;
+    font-size: clamp(1.875rem, 1.5rem + 2vw, 3rem);
+  }
+  .dettagli {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    margin: 0 0 var(--s-2);
+  }
+  dt {
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  dd {
+    margin: 0;
+    color: var(--nero);
+    font-weight: 500;
+  }
+  .foto {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    padding-bottom: var(--s-5);
+  }
+  .foto img {
+    width: auto;
+    max-width: min(100%, 60rem);
+    max-height: 85vh;
+    background: var(--grigio-chiaro);
+  }
+</style>

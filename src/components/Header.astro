@@ -1,0 +1,232 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo-giannini.png';
+import Icona from './Icona.astro';
+import LinkContatto from './LinkContatto.astro';
+import { azienda } from '../config/azienda';
+import { menu } from '../config/catalogo';
+import { telHref } from '../lib/contatto';
+import { u, senzaBase } from '../lib/url';
+
+const corrente = senzaBase(Astro.url.pathname);
+const attiva = (href: string) => corrente === href || corrente.startsWith(href);
+---
+
+<header class="testata">
+  <div class="contenitore testata__riga">
+    <a class="testata__logo" href={u('/')} aria-label={`${azienda.marchio}, pagina iniziale`}>
+      <Image src={logo} alt="" width={119} height={48} densities={[1, 2]} loading="eager" />
+    </a>
+
+    <nav id="menu-principale" class="testata__nav" aria-label="Principale">
+      <ul role="list">
+        {
+          menu.map((voce) => (
+            <li>
+              <a href={u(voce.href)} aria-current={corrente === voce.href ? 'page' : attiva(voce.href) ? 'true' : undefined}>
+                {voce.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="testata__azioni">
+      <a class="testata__tel" href={telHref} aria-label={`Chiama il numero ${azienda.telefono.visibile}`}>
+        <Icona nome="telefono" size={18} />
+        <span>{azienda.telefono.visibile}</span>
+      </a>
+      <LinkContatto class="bottone testata__preventivo" />
+      <!-- Senza JavaScript il pulsante porta al menu del footer; con lo script apre il pannello. -->
+      <a class="testata__menu" href="#menu-piede" data-menu aria-controls="menu-principale">
+        <span class="testata__menu-apri"><Icona nome="menu" size={22} /></span>
+        <span class="testata__menu-chiudi"><Icona nome="chiudi" size={22} /></span>
+        <span>Menu</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const pulsante = document.querySelector<HTMLAnchorElement>('[data-menu]');
+  const pannello = document.getElementById('menu-principale');
+  const stretto = window.matchMedia('(max-width: 63.99rem)');
+
+  if (pulsante && pannello) {
+    const imposta = (aperto: boolean) => {
+      pulsante.setAttribute('aria-expanded', String(aperto));
+      pannello.classList.toggle('aperto', aperto);
+      document.documentElement.classList.toggle('menu-aperto', aperto);
+    };
+    pulsante.setAttribute('role', 'button');
+    imposta(false);
+
+    pulsante.addEventListener('click', (e) => {
+      e.preventDefault();
+      const apri = pulsante.getAttribute('aria-expanded') !== 'true';
+      imposta(apri);
+      // Il pannello precede il pulsante nel codice: all'apertura il focus va alla prima voce.
+      if (apri) pannello.querySelector('a')?.focus();
+    });
+    pulsante.addEventListener('keydown', (e) => {
+      if (e.key === ' ') {
+        e.preventDefault();
+        pulsante.click();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pulsante.getAttribute('aria-expanded') === 'true') {
+        imposta(false);
+        pulsante.focus();
+      }
+    });
+    // Uscendo dal pannello con il tasto Tab il menu si richiude.
+    pannello.addEventListener('focusout', (e) => {
+      const verso = e.relatedTarget as Node | null;
+      if (stretto.matches && verso && !pannello.contains(verso) && verso !== pulsante) imposta(false);
+    });
+    stretto.addEventListener('change', () => imposta(false));
+  }
+</script>
+
+<style>
+  .testata {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bianco);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  .testata__riga {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: var(--altezza-testata);
+  }
+  .testata__logo {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    flex: none;
+  }
+  .testata__logo img {
+    width: auto;
+    height: 2.5rem;
+  }
+  .testata__nav {
+    margin-left: auto;
+  }
+  .testata__nav ul {
+    display: flex;
+    gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  }
+  .testata__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--nero);
+    font-size: var(--testo-s);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .testata__nav a:hover,
+  .testata__nav a[aria-current] {
+    border-bottom-color: var(--accento);
+  }
+  .testata__azioni {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .testata__tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 2.75rem;
+    color: var(--nero);
+    font-weight: 500;
+    font-size: var(--testo-s);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .testata__tel:hover {
+    color: var(--accento);
+  }
+  .testata :global(.testata__preventivo) {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    font-size: var(--testo-s);
+    white-space: nowrap;
+  }
+  .testata__menu {
+    display: none;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--nero);
+    font-size: var(--testo-s);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .testata__menu span {
+    display: inline-flex;
+  }
+  .testata__menu-chiudi,
+  .testata__menu[aria-expanded='true'] .testata__menu-apri {
+    display: none !important;
+  }
+  .testata__menu[aria-expanded='true'] .testata__menu-chiudi {
+    display: inline-flex !important;
+  }
+
+  @media (max-width: 63.99rem) {
+    .testata__riga {
+      gap: var(--s-1);
+    }
+    .testata__azioni {
+      margin-left: auto;
+    }
+    .testata__menu {
+      display: inline-flex;
+    }
+    .testata :global(.testata__preventivo) {
+      display: none;
+    }
+    .testata__nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100dvh - var(--altezza-testata) - var(--altezza-barra));
+      overflow-y: auto;
+      margin: 0;
+      padding: var(--s-1) var(--margine) var(--s-3);
+      background: var(--bianco);
+      border-bottom: 1px solid var(--grigio-bordo);
+      box-shadow: 0 1.5rem 2rem -1.5rem rgb(0 0 0 / 0.25);
+    }
+    .testata__nav.aperto {
+      display: block;
+    }
+    .testata__nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .testata__nav a {
+      min-height: 3.25rem;
+      font-size: 1.125rem;
+      border-bottom: 1px solid var(--grigio-bordo);
+    }
+  }
+  @media (max-width: 26rem) {
+    .testata__tel span {
+      font-size: var(--testo-xs);
+    }
+  }
+</style>

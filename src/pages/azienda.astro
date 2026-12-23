@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Partner from '../components/Partner.astro';
+import Invito from '../components/Invito.astro';
+import DatiAzienda from '../components/DatiAzienda.astro';
+import { azienda, indirizzoCompleto } from '../config/azienda';
+import { u } from '../lib/url';
+import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
+import fotoGrata from '../assets/img/grata-parastrappi-cerniera.jpg';
+---
+
+<Base
+  title="L’azienda: serramentisti a Roma dal 1994"
+  description="Giannini Infissi nasce a Roma nel 1994 dal ferro e dalle porte blindate. Oggi: officina di circa 300 m², showroom Area Ponzio, squadra di 5 persone."
+  immagine={fotoShowroom}
+  briciole={[{ label: 'Azienda', href: '/azienda/' }]}
+>
+  <DatiAzienda slot="head" />
+
+  <header class="contenitore testata-pagina">
+    <h1>Serramentisti a Roma dal {azienda.annoFondazione}</h1>
+    <p class="sommario">
+      Siamo un’officina di famiglia. Abbiamo cominciato con il ferro e le porte blindate, poi sono arrivati gli infissi in
+      alluminio. Una cosa non è cambiata: ciò che vendiamo lo facciamo noi, e chi vi segue è sempre presente in ogni fase del
+      lavoro.
+    </p>
+  </header>
+
+  <section class="sezione">
+    <div class="contenitore colonne">
+      <div class="prosa">
+        <h2>La storia</h2>
+        <p>
+          L’azienda nasce nel {azienda.annoFondazione}, quando Vittorio Giannini avvia la propria attività di lavorazione del ferro
+          e di costruzione di porte blindate artigianali, con lamiere pressopiegate da 20/10. Nei primi anni il lavoro è tutto
+          lì: lamiere e sicurezza, in ogni forma.
+        </p>
+        <p>
+          Seguendo gli insegnamenti del padre, l’azienda ha poi scelto di investire nel serramento: macchinari di precisione,
+          nuovi materiali, sistemi più evoluti. La crescita è arrivata con il tempo, con sacrifici e molta buona volontà.
+        </p>
+
+        <h2>Produzione propria</h2>
+        <p>
+          Lavoriamo in un’officina di circa 300 m² e siamo una squadra di 5 persone. Porte blindate, grate, persiane in ferro,
+          ringhiere e cancelli vengono tagliati, saldati e assemblati qui; gli infissi in alluminio sono costruiti con i
+          profili Ponzio.
+        </p>
+        <p>
+          Produrre in casa significa poter lavorare su misura, intervenire in fretta su un dettaglio e rispondere in prima
+          persona di quello che montiamo.
+        </p>
+
+        <h2>Lo showroom Area Ponzio</h2>
+        <p>
+          Nel luglio 2018 abbiamo aperto al pubblico, nella nostra sede di produzione, lo showroom Area Ponzio. È il posto
+          giusto per vedere da vicino i serramenti, capire le differenze tra un sistema e l’altro e farsi consigliare prima di
+          scegliere.
+        </p>
+        <p>
+          Ci trovate in {indirizzoCompleto}. <a href={u('/contatti/')}>Orari e indicazioni nella pagina Contatti</a>.
+        </p>
+
+        <h2>Con gli architetti</h2>
+        <p>
+          Molte commesse, anche complesse, le abbiamo sviluppate insieme ad architetti che lavorano a stretto contatto con noi.
+          Per un progettista siamo l’officina a cui portare un disegno e con cui ragionare su profili, nodi e finiture; per un
+          privato è la garanzia che anche la richiesta fuori standard trova una soluzione.
+        </p>
+        <p>
+          Per la stessa ragione teniamo vivo il confronto con i produttori di profili e accessori: il settore cambia in fretta
+          e le soluzioni nuove vanno conosciute prima di proporle.
+        </p>
+      </div>
+
+      <div class="foto">
+        <Image src={fotoShowroom} alt="Interno dello showroom Area Ponzio, con una portafinestra in alluminio scuro in esposizione" width={370} height={436} densities={[1]} quality={75} priority />
+        <Image src={fotoGrata} alt="Particolare di una grata in ferro verniciato: cerniera saldata e perno parastrappo sul montante" widths={[400, 640, 800]} sizes="(min-width: 64rem) 24rem, 92vw" quality={70} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--grigia" aria-labelledby="partner-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa">
+        <div>
+          <h2 id="partner-titolo">Partner e fornitori</h2>
+          <p>Profili, serrature, vetri e accessori dei marchi con cui lavoriamo ogni giorno.</p>
+        </div>
+      </div>
+      <Partner />
+    </div>
+  </section>
+
+  <Invito titolo="Venite a trovarci in showroom" testo="Chiamateci o scriveteci per fissare una visita: vediamo insieme i prodotti e parliamo del vostro lavoro." />
+</Base>
+
+<style>
+  .colonne {
+    display: grid;
+    gap: var(--s-4) var(--s-5);
+    align-items: start;
+  }
+  .foto {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .foto img {
+    width: 100%;
+    max-width: 26rem;
+  }
+  .prosa > h2:first-child {
+    margin-top: 0;
+  }
+  @media (min-width: 64rem) {
+    .colonne {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .foto {
+      position: sticky;
+      top: calc(var(--altezza-testata) + var(--s-3));
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { u } from '../lib/url';
+
+interface Props {
+  prodotto: CollectionEntry<'prodotti'>;
+  livello?: 'h2' | 'h3';
+}
+const { prodotto, livello: Titolo = 'h3' } = Astro.props;
+const d = prodotto.data;
+---
+
+<article class="scheda">
+  <Image src={d.copertina} alt="" widths={[360, 540, 720]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 46vw, 92vw" width={720} height={540} fit="cover" quality={70} />
+  <Titolo class="scheda__titolo"><a href={u(`/${d.famiglia}/${prodotto.id}/`)}>{d.nome}</a></Titolo>
+  <p>{d.sintesi}</p>
+</article>
+
+<style>
+  .scheda {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--grigio-chiaro);
+  }
+  .scheda__titolo {
+    margin-top: var(--s-2);
+    font-size: var(--titolo-3);
+    font-weight: 500;
+  }
+  a {
+    color: var(--nero);
+    text-decoration: none;
+  }
+  /* Tutta la scheda è cliccabile, il nome accessibile resta il titolo. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .scheda:hover a,
+  a:focus-visible {
+    color: var(--accento);
+    text-decoration: underline;
+  }
+  p {
+    margin-top: var(--s-1);
+    color: var(--grigio-testo);
+    font-size: var(--testo-s);
+  }
+</style>

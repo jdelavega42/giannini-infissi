@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import LinkContatto from '../components/LinkContatto.astro';
+import { azienda, indirizzoCompleto } from '../config/azienda';
+import { ANTEPRIMA } from '../config/ambiente';
+import { telHref } from '../lib/contatto';
+---
+
+<Base
+  title="Informativa privacy"
+  description="Informativa privacy del sito Giannini Infissi: nessun cookie, nessuno strumento di tracciamento, nessun dato raccolto tramite moduli."
+  briciole={[{ label: 'Informativa privacy', href: '/privacy/' }]}
+>
+  <article class="contenitore pagina">
+    <h1>Informativa privacy</h1>
+    <div class="prosa">
+      <p>
+        Questa pagina descrive, in modo semplice, quali dati tratta questo sito. La risposta breve: quasi nessuno.
+      </p>
+
+      <h2>Titolare</h2>
+      <p>
+        {azienda.ragioneSociale}, {indirizzoCompleto}, P.IVA {azienda.partitaIva}. Per qualsiasi domanda sui vostri dati potete
+        scrivere a <LinkContatto tipo="informazioni">{azienda.email}</LinkContatto> o chiamare il numero
+        <a href={telHref}>{azienda.telefono.visibile}</a>.
+      </p>
+
+      <h2>Cookie e tracciamento</h2>
+      <p>
+        Questo sito non usa cookie, né tecnici né di profilazione, e non usa strumenti di statistica o di tracciamento. Non
+        carica contenuti da servizi esterni: font, immagini e mappa sono ospitati insieme alle pagine. Per questo non
+        compare alcun banner di consenso.
+      </p>
+
+      <h2>Moduli</h2>
+      <p>
+        Il sito non ha moduli e non raccoglie dati. I pulsanti «Chiama», «Scrivici» e «Richiedi preventivo» aprono il telefono
+        o il programma di posta del vostro dispositivo: nulla viene inviato finché non lo decidete voi.
+      </p>
+
+      <h2>Se ci contattate</h2>
+      <p>
+        Quando ci telefonate o ci scrivete, usiamo i dati che ci fornite (nome, recapiti, contenuto della richiesta) soltanto
+        per rispondervi e preparare il preventivo richiesto.
+      </p>
+
+      <h2>Dati tecnici di navigazione</h2>
+      <p>
+        Come per ogni sito, il servizio che ospita le pagine può registrare per ragioni tecniche e di sicurezza alcuni dati
+        della connessione, come l’indirizzo IP. {ANTEPRIMA && 'Questa anteprima è ospitata su GitHub Pages.'} Noi non
+        utilizziamo questi dati per identificare i visitatori.
+      </p>
+
+      <h2>Collegamenti esterni</h2>
+      <p>
+        I link a Facebook, Instagram, Google e OpenStreetMap portano su siti di terzi, che applicano le proprie regole sulla
+        privacy. Nessun dato viene trasmesso a questi servizi finché non seguite il link.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: var(--s-4) var(--s-5);
+  }
+  h1 {
+    margin-bottom: var(--s-3);
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  }
+</style>
