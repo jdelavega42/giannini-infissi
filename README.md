@@ -1,6 +1,10 @@
 # Giannini Infissi — anteprima del nuovo sito
 
-Proposta di restyling di [gianniniinfissi.it](https://www.gianniniinfissi.it/) per Giannini S.r.l., serramentista di Roma. Sito statico in [Astro](https://astro.build/), pubblicato su GitHub Pages.
+Proposta di restyling di [gianniniinfissi.it](https://www.gianniniinfissi.it/) per Giannini S.r.l., serramentista di Roma.
+
+**Anteprima:** https://jdelavega42.github.io/giannini-infissi/
+
+ Sito statico in [Astro](https://astro.build/), pubblicato su GitHub Pages.
 
 Nome, logo, testi e fotografie sono usati con l'autorizzazione del cliente.
 
@@ -100,25 +104,25 @@ Sito attuale: WordPress 4.9, WooCommerce, tema Kalium, WPBakery, Slider Revoluti
 
 ### Lighthouse, da mobile
 
-Misura singola con Lighthouse 12 (`npm run misura`). «Prima»: sito attuale, 23 dicembre 2026, report in `docs/prima/`. «Dopo»: build dell'anteprima servita in locale con il percorso di base di GitHub Pages; i valori vanno ripetuti sull'anteprima pubblicata e salvati in `docs/dopo/`.
+Misura singola con Lighthouse 12 (`npm run misura`). «Prima»: sito attuale, 23 dicembre 2026, report in `docs/prima/`. «Dopo»: anteprima pubblicata su GitHub Pages, 23 dicembre 2026, report in `docs/dopo/`.
 
-| Pagina | Metrica | Prima | Dopo (in locale) |
+| Pagina | Metrica | Prima | Dopo |
 | --- | --- | --- | --- |
 | Home | Prestazioni | 55 | 99 |
 | Home | Accessibilità | 78 | 100 |
 | Home | Buone pratiche | 96 | 100 |
 | Home | Primo contenuto visibile (FCP) | 4,9 s | 0,9 s |
-| Home | Contenuto principale (LCP) | 9,6 s | 2,1 s |
+| Home | Contenuto principale (LCP) | 9,6 s | 1,4 s |
 | Home | Peso trasferito | 2.491 KB | 253 KB |
 | Home | Richieste | 72 | 16 |
-| Home | Altezza della pagina (412 px) | 7.765 px | 6.792 px |
+| Home | Altezza della pagina (412 px) | 7.765 px | 6.811 px |
 | Porte blindate | Prestazioni | 70 | 100 |
 | Porte blindate | Accessibilità | 84 | 100 |
-| Porte blindate | LCP | 5,2 s | 1,4 s |
+| Porte blindate | LCP | 5,2 s | 1,2 s |
 | Porte blindate | Peso trasferito | 2.024 KB | 78 KB |
 | Contatti | Prestazioni | 58 | 100 |
 | Contatti | Accessibilità | 84 | 100 |
-| Contatti | LCP | 15,3 s | 1,2 s |
+| Contatti | LCP | 15,3 s | 1,1 s |
 | Contatti | Richieste | 112 | 8 |
 
 Il punteggio SEO dell'anteprima (63) è penalizzato dal `noindex`: è previsto, e sparisce con `PUBLIC_ANTEPRIMA=false`.
