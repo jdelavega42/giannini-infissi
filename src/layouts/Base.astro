@@ -35,6 +35,21 @@ const { title, description, immagine, briciole, prodotto, noindex } = Astro.prop
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="format-detection" content="telephone=no" />
+    <!-- Le sezioni salgono al loro posto mentre entrano nello schermo. Solo dove il browser collega
+         l'animazione allo scorrimento e solo per chi non ha chiesto meno movimento.
+         È in linea perché il compressore CSS fonde queste proprietà in una dichiarazione non valida. -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+          .sezione > .contenitore,
+          .invito > .contenitore {
+            animation: entra linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 16rem;
+          }
+        }
+      }
+    </style>
     <slot name="head" />
   </head>
   <body>

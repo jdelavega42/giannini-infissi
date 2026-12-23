@@ -232,7 +232,6 @@ ol[role='list'] {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .bottone:hover {
   background: var(--accento-scuro);
@@ -323,6 +322,35 @@ ol[role='list'] {
 .prosa strong {
   font-weight: 600;
   color: var(--nero);
+}
+
+/* Animazioni leggere, solo CSS. Usano solo transform, quindi non spostano il layout. */
+.bottone {
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.bottone:active {
+  transform: scale(0.97);
+}
+/* Le foto delle schede si sollevano appena al passaggio del mouse. */
+.scheda img,
+.lavoro img,
+.famiglia img {
+  transition: transform 0.3s ease-out;
+}
+@media (hover: hover) {
+  .scheda:hover img,
+  .lavoro:hover img,
+  .famiglia:hover img {
+    transform: translateY(-0.25rem);
+  }
+}
+/* Comparsa delle sezioni allo scorrimento: le regole che la attivano sono in layouts/Base.astro. */
+/* Solo spostamento, senza dissolvenza: un testo semitrasparente a metà comparsa
+   scenderebbe sotto il contrasto minimo. */
+@keyframes entra {
+  from {
+    transform: translateY(2.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
