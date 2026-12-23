@@ -12,7 +12,7 @@ import { getFamiglie, getProdotti, getRealizzazioni, urlFamiglia, urlProdotto } 
 import { SIZES } from '../lib/immagini';
 import { telHref } from '../lib/contatto';
 import { u } from '../lib/url';
-import apertura from '../assets/img/vetrata-ingresso-alluminio.jpg';
+import apertura from '../assets/img/scorrevole-alluminio-nero-terrazzo.jpg';
 import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
 
 const famiglie = await getFamiglie();
@@ -47,11 +47,11 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
       <Image
         class="apertura__foto"
         src={apertura}
-        alt="Ingresso con grande vetrata in alluminio scuro a tutta altezza, affacciata su un interno con scala e scaffalature in legno"
-        widths={[480, 720, 960, 1280, 1600]}
+        alt="Grande scorrevole in alluminio nero a due ante, aperto su un terrazzo con vista sui tetti di Roma"
+        widths={[480, 720, 960, 1280, 1440]}
         sizes={SIZES.meta}
-        width={1600}
-        height={1200}
+        width={1440}
+        height={1080}
         fit="cover"
         quality={62}
         priority
