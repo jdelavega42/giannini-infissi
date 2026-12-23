@@ -1,4 +1,6 @@
 ---
+import JsonLd from './JsonLd.astro';
+import { breadcrumbList } from '../lib/schema';
 import { u } from '../lib/url';
 
 interface Props {
@@ -6,16 +8,7 @@ interface Props {
 }
 const { voci } = Astro.props;
 const tutte = [{ label: 'Home', href: '/' }, ...voci];
-const dati = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: tutte.map((voce, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: voce.label,
-    item: new URL(u(voce.href), Astro.site).href,
-  })),
-};
+const dati = breadcrumbList(tutte.map((voce) => ({ nome: voce.label, url: new URL(u(voce.href), Astro.site).href })));
 ---
 
 <nav class="briciole contenitore" aria-label="Percorso">
@@ -29,7 +22,7 @@ const dati = {
     }
   </ol>
 </nav>
-<script type="application/ld+json" is:inline set:html={JSON.stringify(dati)} />
+<JsonLd dati={dati} />
 
 <style>
   .briciole {

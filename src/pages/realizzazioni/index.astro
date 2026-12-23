@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
 import { categorie, idCategorie } from '../../config/catalogo';
+import { getRealizzazioni } from '../../lib/contenuti';
 
-const lavori = (await getCollection('realizzazioni')).sort((a, b) => a.data.ordine - b.data.ordine);
+const lavori = await getRealizzazioni();
 const gruppi = idCategorie
   .map((id) => ({ id, nome: categorie[id], lavori: lavori.filter((l) => l.data.categoria === id) }))
   .filter((g) => g.lavori.length > 0);

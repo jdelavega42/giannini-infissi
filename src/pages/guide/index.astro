@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Invito from '../../components/Invito.astro';
+import { getGuide, urlGuida } from '../../lib/contenuti';
 import { u } from '../../lib/url';
 
-const guide = (await getCollection('guide')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const guide = await getGuide();
 ---
 
 <Base
@@ -23,7 +23,7 @@ const guide = (await getCollection('guide')).sort((a, b) => b.data.data.getTime(
         guide.map((g) => (
           <li>
             <article>
-              <h2><a href={u(`/guide/${g.id}/`)}>{g.data.titolo}</a></h2>
+              <h2><a href={u(urlGuida(g))}>{g.data.titolo}</a></h2>
               <p>{g.data.sintesi}</p>
             </article>
           </li>

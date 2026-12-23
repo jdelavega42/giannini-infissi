@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { urlRealizzazione, type Realizzazione } from '../lib/contenuti';
+import { SIZES } from '../lib/immagini';
 import { categorie } from '../config/catalogo';
 import { u } from '../lib/url';
 
 interface Props {
-  lavoro: CollectionEntry<'realizzazioni'>;
+  lavoro: Realizzazione;
   livello?: 'h2' | 'h3';
 }
 const { lavoro, livello: Titolo = 'h3' } = Astro.props;
@@ -13,9 +14,9 @@ const d = lavoro.data;
 ---
 
 <article class="lavoro">
-  <Image src={d.galleria[0].src} alt="" widths={[320, 480, 640]} sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 46vw, 92vw" width={640} height={640} fit="cover" quality={70} />
+  <Image src={d.galleria[0].src} alt="" widths={[320, 480, 640]} sizes={SIZES.lavoro} width={640} height={640} fit="cover" quality={70} />
   <p class="lavoro__categoria">{categorie[d.categoria]}</p>
-  <Titolo class="lavoro__titolo"><a href={u(`/realizzazioni/${lavoro.id}/`)}>{d.titolo}</a></Titolo>
+  <Titolo class="lavoro__titolo"><a href={u(urlRealizzazione(lavoro))}>{d.titolo}</a></Titolo>
 </article>
 
 <style>

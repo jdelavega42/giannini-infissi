@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icona from '../components/Icona.astro';
 import LinkContatto from '../components/LinkContatto.astro';
@@ -8,28 +7,23 @@ import SchedaRealizzazione from '../components/SchedaRealizzazione.astro';
 import Partner from '../components/Partner.astro';
 import Invito from '../components/Invito.astro';
 import DatiAzienda from '../components/DatiAzienda.astro';
-import { azienda } from '../config/azienda';
-import { famiglie } from '../config/catalogo';
+import { azienda, squadra } from '../config/azienda';
+import { getFamiglie, getProdotti, getRealizzazioni, urlFamiglia, urlProdotto } from '../lib/contenuti';
+import { SIZES } from '../lib/immagini';
 import { telHref } from '../lib/contatto';
 import { u } from '../lib/url';
 import apertura from '../assets/img/vetrata-ingresso-alluminio.jpg';
-import fotoInfissi from '../assets/img/finestre-alluminio-soggiorno.jpg';
-import fotoSicurezza from '../assets/img/grata-sicurezza-finestra.jpg';
-import fotoFerro from '../assets/img/cancello-scorrevole-doghe.jpg';
 import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
 
-const fotoFamiglie = { infissi: fotoInfissi, sicurezza: fotoSicurezza, ferro: fotoFerro };
-const prodotti = (await getCollection('prodotti')).sort((a, b) => a.data.ordine - b.data.ordine);
-const lavori = (await getCollection('realizzazioni'))
-  .filter((l) => l.data.inEvidenza)
-  .sort((a, b) => a.data.ordine - b.data.ordine)
-  .slice(0, 4);
+const famiglie = await getFamiglie();
+const prodotti = await getProdotti();
+const lavori = await getRealizzazioni({ soloInEvidenza: true, limite: 4 });
 const anni = new Date().getFullYear() - azienda.annoFondazione;
 ---
 
 <Base
   title="Infissi, porte blindate e grate su misura a Roma | Giannini Infissi"
-  description="Infissi in alluminio e PVC, porte blindate, grate di sicurezza e lavori in ferro su misura a Roma. Produzione propria dal 1994, showroom Area Ponzio in Via Avenza."
+  description={`Infissi in alluminio e PVC, porte blindate, grate di sicurezza e lavori in ferro su misura a ${azienda.indirizzo.citta}. Produzione propria dal ${azienda.annoFondazione}, showroom Area Ponzio in ${azienda.indirizzo.via}.`}
 >
   <DatiAzienda slot="head" />
 
@@ -39,7 +33,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         <h1>Infissi, porte blindate e grate su misura a Roma</h1>
         <p class="sommario">
           Produzione propria dal {azienda.annoFondazione}. Progettiamo, costruiamo e posiamo serramenti in alluminio, PVC e ferro
-          dalla nostra officina di Via Avenza.
+          dalla nostra officina di {azienda.indirizzo.via}.
         </p>
         <div class="azioni">
           <LinkContatto class="bottone"><Icona nome="busta" /> Richiedi preventivo</LinkContatto>
@@ -55,7 +49,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         src={apertura}
         alt="Ingresso con grande vetrata in alluminio scuro a tutta altezza, affacciata su un interno con scala e scaffalature in legno"
         widths={[480, 720, 960, 1280, 1600]}
-        sizes="(min-width: 64rem) 50vw, 100vw"
+        sizes={SIZES.meta}
         width={1600}
         height={1200}
         fit="cover"
@@ -77,15 +71,15 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         {
           famiglie.map((f) => (
             <article class="famiglia">
-              <Image src={fotoFamiglie[f.id]} alt="" widths={[360, 540, 720]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 46vw, 92vw" width={720} height={540} fit="cover" quality={68} />
-              <h3><a href={u(`/${f.id}/`)}>{f.nome}</a></h3>
-              <p>{f.sintesi}</p>
+              <Image src={f.data.foto} alt="" widths={[360, 540, 720]} sizes={SIZES.scheda} width={720} height={540} fit="cover" quality={68} />
+              <h3><a href={u(urlFamiglia(f.id))}>{f.data.nome}</a></h3>
+              <p>{f.data.sintesi}</p>
               <ul role="list">
                 {
                   prodotti
                     .filter((p) => p.data.famiglia === f.id)
                     .map((p) => (
-                      <li><a href={u(`/${f.id}/${p.id}/`)}>{p.data.nome}</a></li>
+                      <li><a href={u(urlProdotto(p))}>{p.data.nome}</a></li>
                     ))
                 }
               </ul>
@@ -122,8 +116,8 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         </p>
         <dl class="numeri">
           <div><dt>{anni} anni</dt><dd>di attività a Roma</dd></div>
-          <div><dt>300 m²</dt><dd>circa, tra officina e showroom</dd></div>
-          <div><dt>5 persone</dt><dd>in squadra, presenti in ogni fase</dd></div>
+          <div><dt>{azienda.sede.superficieMq} m²</dt><dd>circa, tra officina e showroom</dd></div>
+          <div><dt>{squadra}</dt><dd>in squadra, presenti in ogni fase</dd></div>
         </dl>
         <a class="freccia" href={u('/azienda/')}>La nostra storia</a>
       </div>
@@ -179,7 +173,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     gap: var(--s-3);
     align-content: center;
   }
-  .apertura :global(.apertura__foto) {
+  .apertura__foto {
     width: calc(100% + 2 * var(--margine));
     max-width: none;
     margin-inline: calc(-1 * var(--margine));
@@ -205,7 +199,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     .apertura__testo {
       padding-block: var(--s-4);
     }
-    .apertura :global(.apertura__foto) {
+    .apertura__foto {
       width: calc(100% + var(--margine));
       height: 100%;
       margin-inline: 0 calc(-1 * var(--margine));

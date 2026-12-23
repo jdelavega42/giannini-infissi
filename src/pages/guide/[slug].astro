@@ -1,33 +1,24 @@
 ---
-import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Invito from '../../components/Invito.astro';
-import { azienda } from '../../config/azienda';
+import JsonLd from '../../components/JsonLd.astro';
+import { article } from '../../lib/schema';
+import { getGuide, urlGuida, urlProdotto, type Guida } from '../../lib/contenuti';
 import { u } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const guide = await getCollection('guide');
-  return guide.map((guida) => ({ params: { slug: guida.id }, props: { guida } }));
+  return (await getGuide()).map((guida) => ({ params: { slug: guida.id }, props: { guida } }));
 }
 interface Props {
-  guida: CollectionEntry<'guide'>;
+  guida: Guida;
 }
 const { guida } = Astro.props;
 const d = guida.data;
 const { Content } = await render(guida);
 const collegati = (await Promise.all(d.prodottiCollegati.map((id) => getEntry('prodotti', id)))).filter((p) => p !== undefined);
 const dataLeggibile = d.data.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-const dati = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: d.titolo,
-  description: d.descrizione,
-  datePublished: d.data.toISOString().slice(0, 10),
-  inLanguage: 'it',
-  author: { '@type': 'Organization', name: azienda.marchio },
-  publisher: { '@type': 'Organization', name: azienda.marchio },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
-};
+const dati = article({ titolo: d.titolo, descrizione: d.descrizione, data: d.data, url: new URL(Astro.url.pathname, Astro.site).href });
 ---
 
 <Base
@@ -35,10 +26,10 @@ const dati = {
   description={d.descrizione}
   briciole={[
     { label: 'Guide', href: '/guide/' },
-    { label: d.titolo, href: `/guide/${guida.id}/` },
+    { label: d.titolo, href: urlGuida(guida) },
   ]}
 >
-  <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(dati)} />
+  <JsonLd slot="head" dati={dati} />
 
   <article class="contenitore articolo">
     <header>
@@ -54,7 +45,7 @@ const dati = {
         <aside aria-labelledby="collegati-titolo">
           <h2 id="collegati-titolo">Prodotti di cui parla questa guida</h2>
           <ul role="list">
-            {collegati.map((p) => <li><a class="freccia" href={u(`/${p.data.famiglia}/${p.id}/`)}>{p.data.nome}</a></li>)}
+            {collegati.map((p) => <li><a class="freccia" href={u(urlProdotto(p))}>{p.data.nome}</a></li>)}
           </ul>
         </aside>
       )

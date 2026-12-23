@@ -77,13 +77,21 @@ Restano fuori dall'anteprima: modulo di contatto, statistiche con consenso, inte
 ```
 src/
   config/azienda.ts      dati aziendali: unica fonte per intestazione, footer, contatti, dati strutturati
-  config/catalogo.ts     famiglie di prodotto, categorie delle realizzazioni, menu
+  config/anteprima.ts    regola dell'anteprima, usata da astro.config.mjs e dalle pagine
+  config/catalogo.ts     categorie delle realizzazioni, elenco delle famiglie, menu
+  config/partner.ts      marchi partner e relativo logo
   content.config.ts      schemi delle collezioni
+  content/famiglie/      testi e foto delle tre famiglie (Infissi, Sicurezza, Ferro e condomini)
   content/prodotti/      una pagina prodotto per file (testo, vantaggi, tabella, galleria, domande)
   content/realizzazioni/ una scheda per file; zona, anno e prodotto sono facoltativi
   content/guide/         articoli
-  components/            LinkContatto.astro è l'unico punto in cui si costruiscono i mailto:
+  lib/contenuti.ts       unico accesso alle collezioni: ordinamento, filtri, relazioni, indirizzi
+  lib/immagini.ts        larghezze e attributo sizes delle immagini responsive
+  lib/schema.ts          costruttori dei dati strutturati
+  lib/contatto.ts        tel: e mailto: con oggetto e corpo codificati
   lib/url.ts             u('/percorso/'): tutti i link interni passano da qui e rispettano BASE_PATH
+  components/            Seo.astro (metadati), JsonLd.astro (dati strutturati), LinkContatto.astro (mailto:)
+  layouts/Base.astro     struttura comune delle pagine
   pages/                 [famiglia]/index.astro e [famiglia]/[prodotto].astro generano Infissi, Sicurezza, Ferro
 scripts/
   verifica-build.mjs     verifiche sulla build
@@ -96,7 +104,7 @@ docs/
 TODO-cliente.md          dati da chiedere o far confermare al cliente
 ```
 
-Per aggiungere una realizzazione basta un file in `src/content/realizzazioni/` con titolo, categoria e almeno una foto.
+Per aggiungere una realizzazione basta un file in `src/content/realizzazioni/` con titolo, categoria e almeno una foto. Le realizzazioni mostrate in una famiglia o in un prodotto dipendono dal campo `categorie` dei prodotti.
 
 ## Prima e dopo
 

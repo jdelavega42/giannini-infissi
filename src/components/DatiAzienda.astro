@@ -1,45 +1,14 @@
 ---
-// Dati strutturati LocalBusiness, generati dal file dei dati aziendali.
-// Niente aggregateRating: le linee guida di Google non lo ammettono per recensioni riportate dall'azienda.
+// Dati strutturati dell'azienda, per le pagine che la presentano (home, azienda, contatti).
 import { getImage } from 'astro:assets';
-import { azienda } from '../config/azienda';
+import JsonLd from './JsonLd.astro';
+import { localBusiness } from '../lib/schema';
 import logo from '../assets/img/logo-giannini.png';
 import foto from '../assets/img/vetrata-ingresso-alluminio.jpg';
 import { u } from '../lib/url';
 
 const immagine = await getImage({ src: foto, width: 1200, format: 'jpg' });
-const dati = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': new URL(u('/'), Astro.site).href + '#azienda',
-  name: azienda.marchio,
-  legalName: azienda.ragioneSociale,
-  vatID: `IT${azienda.partitaIva}`,
-  foundingDate: String(azienda.annoFondazione),
-  description: 'Infissi in alluminio e PVC, porte blindate, grate di sicurezza e lavori in ferro su misura a Roma.',
-  url: new URL(u('/'), Astro.site).href,
-  logo: new URL(logo.src, Astro.site).href,
-  image: new URL(immagine.src, Astro.site).href,
-  telephone: azienda.telefono.link,
-  email: azienda.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: azienda.indirizzo.via,
-    postalCode: azienda.indirizzo.cap,
-    addressLocality: azienda.indirizzo.citta,
-    addressRegion: azienda.indirizzo.provincia,
-    addressCountry: azienda.indirizzo.paese,
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: azienda.orari.giorni,
-      opens: azienda.orari.apertura,
-      closes: azienda.orari.chiusuraOra,
-    },
-  ],
-  sameAs: [azienda.social.facebook, azienda.social.instagram],
-};
+const assoluto = (percorso: string) => new URL(percorso, Astro.site).href;
 ---
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(dati)} />
+<JsonLd dati={localBusiness({ home: assoluto(u('/')), logo: assoluto(logo.src), immagine: assoluto(immagine.src) })} />

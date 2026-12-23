@@ -14,7 +14,7 @@ const anno = new Date().getFullYear();
   <div class="contenitore piede__griglia">
     <div>
       <p class="piede__marchio">{azienda.marchio}</p>
-      <p>Infissi, porte blindate e lavori in ferro su misura a Roma. Produzione propria dal {azienda.annoFondazione}.</p>
+      <p>Infissi, porte blindate e lavori in ferro su misura a {azienda.indirizzo.citta}. Produzione propria dal {azienda.annoFondazione}.</p>
     </div>
 
     <div>
@@ -95,18 +95,18 @@ const anno = new Date().getFullYear();
   address {
     font-style: normal;
   }
-  .piede :global(a) {
+  a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     color: var(--bianco);
     text-decoration-color: #777;
   }
-  .piede :global(a:hover) {
+  a:hover {
     color: var(--bianco);
     text-decoration-color: var(--bianco);
   }
-  .piede :global(a:focus-visible) {
+  a:focus-visible {
     outline-color: var(--bianco);
   }
   #menu-piede:focus {
@@ -122,7 +122,7 @@ const anno = new Date().getFullYear();
   .piede__legale p + p {
     margin-top: var(--s-1);
   }
-  .piede .piede__anteprima a {
+  .piede__anteprima a {
     min-height: 0;
     display: inline;
   }

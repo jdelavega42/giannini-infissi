@@ -1,0 +1,9 @@
+---
+// Unico punto in cui i dati strutturati diventano markup. I dati si costruiscono in lib/schema.
+interface Props {
+  dati: Record<string, unknown>;
+}
+const { dati } = Astro.props;
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(dati)} />

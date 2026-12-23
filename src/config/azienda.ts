@@ -17,6 +17,8 @@ export const azienda = {
   rea: 'RM-791001',
   capitaleSociale: '€ 10.330',
   annoFondazione: 1994,
+  sede: { superficieMq: 300 },
+  squadra: 5,
   orari: {
     testo: 'Dal lunedì al venerdì, 7:30–17:00',
     chiusura: 'Sabato e domenica chiuso',
@@ -33,5 +35,12 @@ export const azienda = {
   recensioni: { voto: '5,0', numero: 78, rilevate: '23 dicembre 2026' },
   sitoUfficiale: 'gianniniinfissi.it',
 } as const;
+
+/** «circa 300 m²» */
+export const superficie = `circa ${azienda.sede.superficieMq} m²`;
+/** «5 persone» */
+export const squadra = `${azienda.squadra} persone`;
+/** «dal lunedì al venerdì, 7:30–17:00», per l'uso dentro una frase */
+export const orariInFrase = azienda.orari.testo.charAt(0).toLowerCase() + azienda.orari.testo.slice(1);
 
 export const indirizzoCompleto = `${azienda.indirizzo.via}, ${azienda.indirizzo.cap} ${azienda.indirizzo.citta} (${azienda.indirizzo.provincia})`;

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icona from '../../components/Icona.astro';
 import LinkContatto from '../../components/LinkContatto.astro';
@@ -9,27 +9,25 @@ import Faq from '../../components/Faq.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
 import { azienda } from '../../config/azienda';
-import { famiglie } from '../../config/catalogo';
+import { getProdotti, getRealizzazioni, urlFamiglia, urlProdotto, type Prodotto } from '../../lib/contenuti';
+import { SIZES, larghezze } from '../../lib/immagini';
 import { telHref } from '../../lib/contatto';
 import { u } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const prodotti = await getCollection('prodotti');
-  return prodotti.map((prodotto) => ({
+  return (await getProdotti()).map((prodotto) => ({
     params: { famiglia: prodotto.data.famiglia, prodotto: prodotto.id },
     props: { prodotto },
   }));
 }
 interface Props {
-  prodotto: CollectionEntry<'prodotti'>;
+  prodotto: Prodotto;
 }
 const { prodotto } = Astro.props;
 const d = prodotto.data;
-const famiglia = famiglie.find((f) => f.id === d.famiglia)!;
+const famiglia = (await getEntry('famiglie', d.famiglia))!;
 const { Content } = await render(prodotto);
-const lavori = (await getCollection('realizzazioni', (l) => d.categorie.includes(l.data.categoria)))
-  .sort((a, b) => a.data.ordine - b.data.ordine)
-  .slice(0, 4);
+const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
 ---
 
 <Base
@@ -38,8 +36,8 @@ const lavori = (await getCollection('realizzazioni', (l) => d.categorie.includes
   immagine={d.copertina}
   prodotto={d.nome}
   briciole={[
-    { label: famiglia.nome, href: `/${famiglia.id}/` },
-    { label: d.nome, href: `/${famiglia.id}/${prodotto.id}/` },
+    { label: famiglia.data.nome, href: urlFamiglia(famiglia.id) },
+    { label: d.nome, href: urlProdotto(prodotto) },
   ]}
 >
   <header class="contenitore testata-prodotto">
@@ -54,8 +52,8 @@ const lavori = (await getCollection('realizzazioni', (l) => d.categorie.includes
     <Image
       src={d.copertina}
       alt={d.altCopertina}
-      widths={[400, 640, 800, 1200].filter((w) => w <= d.copertina.width).concat(d.copertina.width < 1200 ? [d.copertina.width] : [])}
-      sizes="(min-width: 64rem) 36rem, 100vw"
+      widths={larghezze(d.copertina, [400, 640, 800, 1200])}
+      sizes={SIZES.copertina}
       quality={68}
       priority
     />

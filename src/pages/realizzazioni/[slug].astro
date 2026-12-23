@@ -1,27 +1,24 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
 import { categorie } from '../../config/catalogo';
+import { getRealizzazioni, prodottoPerCategoria, urlProdotto, urlRealizzazione, type Realizzazione } from '../../lib/contenuti';
+import { SIZES, larghezze } from '../../lib/immagini';
 import { u } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const lavori = await getCollection('realizzazioni');
-  return lavori.map((lavoro) => ({ params: { slug: lavoro.id }, props: { lavoro } }));
+  return (await getRealizzazioni()).map((lavoro) => ({ params: { slug: lavoro.id }, props: { lavoro } }));
 }
 interface Props {
-  lavoro: CollectionEntry<'realizzazioni'>;
+  lavoro: Realizzazione;
 }
 const { lavoro } = Astro.props;
 const d = lavoro.data;
 const nomeCategoria = categorie[d.categoria];
-const prodotti = await getCollection('prodotti', (p) => p.data.categorie.includes(d.categoria));
-const prodotto = prodotti.sort((a, b) => a.data.ordine - b.data.ordine)[0];
-const altri = (await getCollection('realizzazioni', (l) => l.data.categoria === d.categoria && l.id !== lavoro.id))
-  .sort((a, b) => a.data.ordine - b.data.ordine)
-  .slice(0, 4);
+const prodotto = await prodottoPerCategoria(d.categoria);
+const altri = await getRealizzazioni({ categorie: [d.categoria], esclusa: lavoro.id, limite: 4 });
 const dettagli = [
   { voce: 'Categoria', valore: nomeCategoria },
   d.prodotto && { voce: 'Prodotto', valore: d.prodotto },
@@ -37,7 +34,7 @@ const dettagli = [
   prodotto={nomeCategoria}
   briciole={[
     { label: 'Realizzazioni', href: '/realizzazioni/' },
-    { label: d.titolo, href: `/realizzazioni/${lavoro.id}/` },
+    { label: d.titolo, href: urlRealizzazione(lavoro) },
   ]}
 >
   <article>
@@ -56,7 +53,7 @@ const dettagli = [
       {
         prodotto && (
           <p>
-            <a class="freccia" href={u(`/${prodotto.data.famiglia}/${prodotto.id}/`)}>Scopri: {prodotto.data.nome}</a>
+            <a class="freccia" href={u(urlProdotto(prodotto))}>Scopri: {prodotto.data.nome}</a>
           </p>
         )
       }
@@ -68,8 +65,8 @@ const dettagli = [
           <Image
             src={img.src}
             alt={img.alt}
-            widths={[400, 640, 960, 1280].filter((w) => w <= img.src.width).concat(img.src.width < 1280 ? [img.src.width] : [])}
-            sizes="(min-width: 64rem) 46rem, 100vw"
+            widths={larghezze(img.src, [400, 640, 960, 1280])}
+            sizes={SIZES.dettaglio}
             quality={72}
             priority={i === 0}
           />

@@ -4,15 +4,15 @@ import Base from '../layouts/Base.astro';
 import Partner from '../components/Partner.astro';
 import Invito from '../components/Invito.astro';
 import DatiAzienda from '../components/DatiAzienda.astro';
-import { azienda, indirizzoCompleto } from '../config/azienda';
+import { azienda, indirizzoCompleto, superficie, squadra } from '../config/azienda';
 import { u } from '../lib/url';
 import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
 import fotoGrata from '../assets/img/grata-parastrappi-cerniera.jpg';
 ---
 
 <Base
-  title="L’azienda: serramentisti a Roma dal 1994"
-  description="Giannini Infissi nasce a Roma nel 1994 dal ferro e dalle porte blindate. Oggi: officina di circa 300 m², showroom Area Ponzio, squadra di 5 persone."
+  title={`L’azienda: serramentisti a ${azienda.indirizzo.citta} dal ${azienda.annoFondazione}`}
+  description={`${azienda.marchio} nasce a ${azienda.indirizzo.citta} nel ${azienda.annoFondazione} dal ferro e dalle porte blindate. Oggi: officina di ${superficie}, showroom Area Ponzio, squadra di ${squadra}.`}
   immagine={fotoShowroom}
   briciole={[{ label: 'Azienda', href: '/azienda/' }]}
 >
@@ -43,7 +43,7 @@ import fotoGrata from '../assets/img/grata-parastrappi-cerniera.jpg';
 
         <h2>Produzione propria</h2>
         <p>
-          Lavoriamo in un’officina di circa 300 m² e siamo una squadra di 5 persone. Porte blindate, grate, persiane in ferro,
+          Lavoriamo in un’officina di {superficie} e siamo una squadra di {squadra}. Porte blindate, grate, persiane in ferro,
           ringhiere e cancelli vengono tagliati, saldati e assemblati qui; gli infissi in alluminio sono costruiti con i
           profili Ponzio.
         </p>

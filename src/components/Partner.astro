@@ -1,45 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import areaPonzio from '../assets/partner/area-ponzio.png';
-import cisa from '../assets/partner/cisa.png';
-import cipierre from '../assets/partner/cp.png';
-import disec from '../assets/partner/disec.jpg';
-import farglass from '../assets/partner/farglass.png';
-import converting from '../assets/partner/img.png';
-import india from '../assets/partner/india.jpg';
-import kaba from '../assets/partner/kaba.jpg';
-import mas from '../assets/partner/mas.png';
-import mottura from '../assets/partner/mottura.png';
-import ponzio from '../assets/partner/ponzio.png';
-import profamily from '../assets/partner/pro.png';
-import romana from '../assets/partner/romana-ponzio.png';
-import secco from '../assets/partner/secco.png';
-import tropex from '../assets/partner/tropex.png';
-import wurth from '../assets/partner/wurth.jpg';
+import type { ImageMetadata } from 'astro';
+import { partner } from '../config/partner';
 
-const partner = [
-  { nome: 'Ponzio', logo: ponzio },
-  { nome: 'Area Ponzio', logo: areaPonzio },
-  { nome: 'Romana Ponzio', logo: romana },
-  { nome: 'Cisa', logo: cisa },
-  { nome: 'Mottura', logo: mottura },
-  { nome: 'Cipierre', logo: cipierre },
-  { nome: 'Disec', logo: disec },
-  { nome: 'Kaba', logo: kaba },
-  { nome: 'Secco Sistemi', logo: secco },
-  { nome: 'Farglass', logo: farglass },
-  { nome: 'Converting & Ferro', logo: converting },
-  { nome: 'Ind.i.a.', logo: india },
-  { nome: 'MAS', logo: mas },
-  { nome: 'Tropex Design', logo: tropex },
-  { nome: 'Würth', logo: wurth },
-  { nome: 'ProFamily', logo: profamily },
-];
+const file = import.meta.glob<{ default: ImageMetadata }>('../assets/partner/*', { eager: true });
+const loghi = partner.map((p) => {
+  const modulo = file[`../assets/partner/${p.logo}`];
+  if (!modulo) throw new Error(`Logo partner mancante: src/assets/partner/${p.logo}`);
+  return { nome: p.nome, logo: modulo.default };
+});
 ---
 
 <ul class="partner" role="list" aria-label="Marchi partner">
   {
-    partner.map((p) => (
+    loghi.map((p) => (
       <li>
         <Image src={p.logo} alt={p.nome} height={40} width={Math.round((p.logo.width / p.logo.height) * 40)} densities={[1, 2]} quality={70} />
       </li>

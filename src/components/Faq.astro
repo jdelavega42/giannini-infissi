@@ -1,17 +1,11 @@
 ---
+import JsonLd from './JsonLd.astro';
+import { faqPage } from '../lib/schema';
+
 interface Props {
   domande: { domanda: string; risposta: string }[];
 }
 const { domande } = Astro.props;
-const dati = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: domande.map((d) => ({
-    '@type': 'Question',
-    name: d.domanda,
-    acceptedAnswer: { '@type': 'Answer', text: d.risposta },
-  })),
-};
 ---
 
 <dl class="faq">
@@ -24,7 +18,7 @@ const dati = {
     ))
   }
 </dl>
-<script type="application/ld+json" is:inline set:html={JSON.stringify(dati)} />
+<JsonLd dati={faqPage(domande)} />
 
 <style>
   .faq {

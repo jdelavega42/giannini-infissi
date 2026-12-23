@@ -33,7 +33,7 @@ const { prodotto } = Astro.props;
       padding-bottom: env(safe-area-inset-bottom, 0px);
       background: var(--nero);
     }
-    .barra :global(.barra__voce) {
+    .barra__voce {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -43,10 +43,10 @@ const { prodotto } = Astro.props;
       font-weight: 500;
       text-decoration: none;
     }
-    .barra :global(.barra__voce--accento) {
+    .barra__voce--accento {
       background: var(--accento);
     }
-    .barra :global(.barra__voce:focus-visible) {
+    .barra__voce:focus-visible {
       outline-color: var(--bianco);
       outline-offset: -5px;
     }

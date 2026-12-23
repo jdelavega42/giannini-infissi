@@ -1,7 +1,22 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { idCategorie } from './config/catalogo';
+import { idCategorie, idFamiglie } from './config/catalogo';
+
+const famiglie = defineCollection({
+  loader: glob({ base: './src/content/famiglie', pattern: '*.yaml' }),
+  schema: ({ image }) =>
+    z.object({
+      nome: z.string(),
+      ordine: z.number(),
+      h1: z.string(),
+      title: z.string(),
+      descrizione: z.string().max(170),
+      sintesi: z.string(),
+      foto: image(),
+      intro: z.array(z.string()),
+    }),
+});
 
 const prodotti = defineCollection({
   loader: glob({ base: './src/content/prodotti', pattern: '**/*.md' }),
@@ -11,7 +26,7 @@ const prodotti = defineCollection({
       h1: z.string(),
       title: z.string(),
       descrizione: z.string().max(170),
-      famiglia: z.enum(['infissi', 'sicurezza', 'ferro']),
+      famiglia: z.enum(idFamiglie),
       ordine: z.number(),
       sintesi: z.string(),
       intro: z.string(),
@@ -54,4 +69,4 @@ const guide = defineCollection({
   }),
 });
 
-export const collections = { prodotti, realizzazioni, guide };
+export const collections = { famiglie, prodotti, realizzazioni, guide };

@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { urlProdotto, type Prodotto } from '../lib/contenuti';
+import { SIZES } from '../lib/immagini';
 import { u } from '../lib/url';
 
 interface Props {
-  prodotto: CollectionEntry<'prodotti'>;
+  prodotto: Prodotto;
   livello?: 'h2' | 'h3';
 }
 const { prodotto, livello: Titolo = 'h3' } = Astro.props;
@@ -12,8 +13,8 @@ const d = prodotto.data;
 ---
 
 <article class="scheda">
-  <Image src={d.copertina} alt="" widths={[360, 540, 720]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 46vw, 92vw" width={720} height={540} fit="cover" quality={70} />
-  <Titolo class="scheda__titolo"><a href={u(`/${d.famiglia}/${prodotto.id}/`)}>{d.nome}</a></Titolo>
+  <Image src={d.copertina} alt="" widths={[360, 540, 720]} sizes={SIZES.scheda} width={720} height={540} fit="cover" quality={70} />
+  <Titolo class="scheda__titolo"><a href={u(urlProdotto(prodotto))}>{d.nome}</a></Titolo>
   <p>{d.sintesi}</p>
 </article>
 
