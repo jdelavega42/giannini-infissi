@@ -1,7 +1,16 @@
 ---
+// Marchi partner. Di base è una griglia statica. Con `scorrimento` e JavaScript attivo diventa
+// una fila che scorre lentamente, con un pulsante per fermarla (WCAG 2.2.2): da ferma torna
+// la griglia, così tutti i marchi restano visibili. Chi ha chiesto meno animazioni
+// (prefers-reduced-motion) vede sempre la griglia.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { partner } from '../config/partner';
+
+interface Props {
+  scorrimento?: boolean;
+}
+const { scorrimento = false } = Astro.props;
 
 const file = import.meta.glob<{ default: ImageMetadata }>('../assets/partner/*', { eager: true });
 const loghi = partner.map((p) => {
@@ -11,15 +20,67 @@ const loghi = partner.map((p) => {
 });
 ---
 
-<ul class="partner" role="list" aria-label="Marchi partner">
+<div class="marchi" data-marchi={scorrimento ? '' : undefined}>
   {
-    loghi.map((p) => (
-      <li>
-        <Image src={p.logo} alt={p.nome} height={40} width={Math.round((p.logo.width / p.logo.height) * 40)} densities={[1, 2]} quality={70} />
-      </li>
-    ))
+    scorrimento && (
+      <button type="button" class="marchi__pausa" data-marchi-pausa hidden>
+        Ferma lo scorrimento
+      </button>
+    )
   }
-</ul>
+  <div class="marchi__finestra">
+    <div class="marchi__nastro">
+      <ul class="partner" role="list" aria-label="Marchi partner">
+        {
+          loghi.map((p) => (
+            <li>
+              <Image src={p.logo} alt={p.nome} height={40} width={Math.round((p.logo.width / p.logo.height) * 40)} densities={[1, 2]} quality={70} />
+            </li>
+          ))
+        }
+      </ul>
+      {
+        scorrimento && (
+          // Copia per il ciclo continuo: nascosta ai lettori di schermo e, finché non parte lo scorrimento, a tutti.
+          <ul class="partner" role="list" aria-hidden="true" data-marchi-copia hidden>
+            {loghi.map((p) => (
+              <li>
+                <Image src={p.logo} alt="" height={40} width={Math.round((p.logo.width / p.logo.height) * 40)} densities={[1, 2]} quality={70} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  const menoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-marchi]').forEach((marchi) => {
+    const pulsante = marchi.querySelector<HTMLButtonElement>('[data-marchi-pausa]');
+    const copia = marchi.querySelector<HTMLElement>('[data-marchi-copia]');
+    if (!pulsante || !copia) return;
+    let fermatoDallUtente = false;
+
+    const aggiorna = () => {
+      const scorre = !menoMovimento.matches && !fermatoDallUtente;
+      marchi.classList.toggle('in-movimento', scorre);
+      copia.hidden = !scorre;
+      // Con le animazioni ridotte non c'è nulla da fermare: il pulsante non serve.
+      pulsante.hidden = menoMovimento.matches;
+      pulsante.textContent = scorre ? 'Ferma lo scorrimento' : 'Riprendi lo scorrimento';
+    };
+
+    pulsante.addEventListener('click', () => {
+      fermatoDallUtente = !fermatoDallUtente;
+      aggiorna();
+    });
+    menoMovimento.addEventListener('change', aggiorna);
+    aggiorna();
+  });
+</script>
 
 <style>
   .partner {
@@ -27,6 +88,10 @@ const loghi = partner.map((p) => {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--s-2) var(--s-3);
     align-items: center;
+  }
+  /* L'attributo hidden deve vincere su display: grid (copia per lo scorrimento). */
+  .partner[hidden] {
+    display: none;
   }
   img {
     width: 100%;
@@ -43,6 +108,60 @@ const loghi = partner.map((p) => {
     }
     img {
       height: 2.5rem;
+    }
+  }
+
+  .marchi__pausa {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-bottom: var(--s-2);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--grigio-testo);
+    font: inherit;
+    font-size: var(--testo-xs);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  .marchi__pausa:hover {
+    color: var(--nero);
+  }
+  .marchi__pausa[hidden] {
+    display: none;
+  }
+
+  /* Scorrimento: la classe la mette lo script, mai con prefers-reduced-motion. */
+  .in-movimento .marchi__finestra {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+  }
+  .in-movimento .marchi__nastro {
+    display: flex;
+    width: max-content;
+    animation: scorri 80s linear infinite;
+  }
+  .in-movimento .partner {
+    display: flex;
+    flex: none;
+    gap: 0;
+  }
+  .in-movimento li {
+    flex: none;
+    /* Lo spazio sta dentro ogni voce: le due copie sono larghe uguali e il ciclo non salta. */
+    padding-right: clamp(2.5rem, 5vw, 4rem);
+  }
+  .in-movimento img {
+    /* Altezza generosa e larghezza massima: i loghi larghi e quelli quadrati hanno un peso simile. */
+    width: auto;
+    height: 3rem;
+    max-width: 9rem;
+  }
+  @keyframes scorri {
+    to {
+      transform: translateX(-50%);
     }
   }
 </style>

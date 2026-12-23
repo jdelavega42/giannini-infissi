@@ -2,15 +2,15 @@
   {
     "pagina": "home",
     "modo": "mobile",
-    "prestazioni": 99,
+    "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.9 s",
-    "lcp": "1.4 s",
-    "tbt": "130 ms",
+    "fcp": "1.0 s",
+    "lcp": "1.3 s",
+    "tbt": "20 ms",
     "cls": "0",
-    "pesoKB": 253,
+    "pesoKB": 250,
     "richieste": 16,
     "altezzaPagina": 6811
   },
@@ -21,11 +21,11 @@
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.2 s",
+    "fcp": "0.3 s",
     "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 197,
+    "pesoKB": 202,
     "richieste": 33,
     "altezzaPagina": 4559
   },
@@ -55,7 +55,7 @@
     "lcp": "0.4 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 91,
+    "pesoKB": 99,
     "richieste": 11,
     "altezzaPagina": 5380
   },
@@ -72,7 +72,7 @@
     "cls": "0",
     "pesoKB": 98,
     "richieste": 8,
-    "altezzaPagina": 3297
+    "altezzaPagina": 3401
   },
   {
     "pagina": "contatti",
@@ -85,8 +85,8 @@
     "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 80,
+    "pesoKB": 88,
     "richieste": 8,
-    "altezzaPagina": 1893
+    "altezzaPagina": 1970
   }
 ]
