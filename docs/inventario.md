@@ -77,7 +77,25 @@ Scaricate da `wp-content/uploads` nella dimensione originale e rinominate. Sono 
 | `2018/11/pvc-salamander.jpg` | `finestra-pvc-effetto-legno.jpg` | Infissi in PVC |
 | `2018/07/areaponzio.jpg` | `showroom-area-ponzio.jpg` | Home, azienda, finestre |
 | `2018/07/gianninifont2.png` | `logo-giannini.svg`, `logo-giannini-simbolo.svg` (vettorizzati dal PNG) | Intestazione e dati strutturati; il simbolo è la favicon |
-| `2018/11/*.png`, `*.jpg` (16 loghi) | `src/assets/partner/` | Home, azienda |
+| `2018/11/*.png`, `*.jpg` (16 loghi dei partner) | Sostituiti da SVG, vedi sotto | — |
+
+Loghi dei partner, in `src/assets/partner/` (23 dicembre 2026). Undici marchi; usati in Home e Azienda.
+
+| File | Provenienza |
+| --- | --- |
+| `mottura.svg` | SVG ufficiale, dal sito mottura.com |
+| `cisa.svg` | SVG ufficiale, dal simbolo in linea nell'intestazione di cisa.com |
+| `secco.svg` | SVG ufficiale, in linea nell'intestazione di seccosistemi.com |
+| `wurth.svg` | Wikimedia Commons, «Würth Logo 2010.svg» |
+| `ponzio.svg` | Ricreato dal WebP ufficiale (ponzioaluminium.com, 1000 px) |
+| `area-ponzio.svg` | Ricreato dal PNG ufficiale (ponzioaluminium.com, 1626 px) |
+| `romana-ponzio.svg` | Ricreato dal PNG ufficiale (romanaponzio.it, 431 px) |
+| `disec.svg` | Ricreato dal PNG ufficiale (disec.it, 500 px) |
+| `farglass.svg` | Ricreato dal PNG ufficiale (farglass.it, 200 px) |
+| `cipierre.svg` | Ricreato dal PNG del sito attuale di Giannini (173 px); il sito Cipierre oggi mostra un logo diverso |
+| `india.svg` | Ricreato dal JPG del sito attuale di Giannini (244 px) |
+
+I loghi «ricreati» sono ricalchi a tinte piatte, non file ufficiali. Tolti dall'elenco perché cambiati o non rintracciabili: Kaba (oggi dormakaba), Tropex Design (oggi Reguitti Inox), ProFamily, Converting & Ferro, MAS.
 
 Dal profilo Instagram https://www.instagram.com/gianniniinfissi/ (scaricate il 23 dicembre 2026, 1440 px di larghezza):
 

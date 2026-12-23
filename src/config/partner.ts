@@ -1,19 +1,15 @@
-// Marchi partner, nell'ordine in cui compaiono. Il logo è il file in src/assets/partner/.
+// Marchi partner, nell'ordine in cui compaiono. Il logo è il file SVG in src/assets/partner/.
+// Provenienza di ogni file: docs/inventario.md.
 export const partner = [
-  { nome: 'Ponzio', logo: 'ponzio.png' },
-  { nome: 'Area Ponzio', logo: 'area-ponzio.png' },
-  { nome: 'Romana Ponzio', logo: 'romana-ponzio.png' },
-  { nome: 'Cisa', logo: 'cisa.png' },
-  { nome: 'Mottura', logo: 'mottura.png' },
-  { nome: 'Cipierre', logo: 'cp.png' },
-  { nome: 'Disec', logo: 'disec.jpg' },
-  { nome: 'Kaba', logo: 'kaba.jpg' },
-  { nome: 'Secco Sistemi', logo: 'secco.png' },
-  { nome: 'Farglass', logo: 'farglass.png' },
-  { nome: 'Converting & Ferro', logo: 'img.png' },
-  { nome: 'Ind.i.a.', logo: 'india.jpg' },
-  { nome: 'MAS', logo: 'mas.png' },
-  { nome: 'Tropex Design', logo: 'tropex.png' },
-  { nome: 'Würth', logo: 'wurth.jpg' },
-  { nome: 'ProFamily', logo: 'pro.png' },
+  { nome: 'Ponzio', logo: 'ponzio.svg' },
+  { nome: 'Area Ponzio', logo: 'area-ponzio.svg' },
+  { nome: 'Romana Ponzio', logo: 'romana-ponzio.svg' },
+  { nome: 'Cisa', logo: 'cisa.svg' },
+  { nome: 'Mottura', logo: 'mottura.svg' },
+  { nome: 'Cipierre', logo: 'cipierre.svg' },
+  { nome: 'Disec', logo: 'disec.svg' },
+  { nome: 'Secco Sistemi', logo: 'secco.svg' },
+  { nome: 'Farglass', logo: 'farglass.svg' },
+  { nome: 'Ind.i.a.', logo: 'india.svg' },
+  { nome: 'Würth', logo: 'wurth.svg' },
 ] as const;

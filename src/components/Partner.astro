@@ -1,9 +1,8 @@
 ---
-// Marchi partner. Di base è una griglia statica. Con `scorrimento` e JavaScript attivo diventa
+// Marchi partner, in SVG (serviti così come sono, senza elaborazione). Di base è una griglia statica. Con `scorrimento` e JavaScript attivo diventa
 // una fila che scorre lentamente, con un pulsante per fermarla (WCAG 2.2.2): da ferma torna
 // la griglia, così tutti i marchi restano visibili. Chi ha chiesto meno animazioni
 // (prefers-reduced-motion) vede sempre la griglia.
-import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { partner } from '../config/partner';
 
@@ -34,7 +33,7 @@ const loghi = partner.map((p) => {
         {
           loghi.map((p) => (
             <li>
-              <Image src={p.logo} alt={p.nome} height={40} width={Math.round((p.logo.width / p.logo.height) * 40)} densities={[1, 2]} quality={70} />
+              <img src={p.logo.src} alt={p.nome} height="40" width={Math.round((p.logo.width / p.logo.height) * 40)} loading="lazy" decoding="async" />
             </li>
           ))
         }
@@ -45,7 +44,7 @@ const loghi = partner.map((p) => {
           <ul class="partner" role="list" aria-hidden="true" data-marchi-copia hidden>
             {loghi.map((p) => (
               <li>
-                <Image src={p.logo} alt="" height={40} width={Math.round((p.logo.width / p.logo.height) * 40)} densities={[1, 2]} quality={70} />
+                <img src={p.logo.src} alt="" height="40" width={Math.round((p.logo.width / p.logo.height) * 40)} loading="lazy" decoding="async" />
               </li>
             ))}
           </ul>
