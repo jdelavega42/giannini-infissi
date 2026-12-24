@@ -5,6 +5,8 @@ import type { ImageMetadata } from 'astro';
 export const SIZES = {
   /** Schede prodotto e famiglia, gallerie: tre colonne su desktop. */
   scheda: '(min-width: 64rem) 24rem, (min-width: 40rem) 46vw, 92vw',
+  /** Schede prodotto in griglia a due colonne. */
+  schedaLarga: '(min-width: 76rem) 37rem, (min-width: 40rem) 46vw, 92vw',
   /** Schede delle realizzazioni: quattro colonne su desktop. */
   lavoro: '(min-width: 64rem) 18rem, (min-width: 40rem) 46vw, 92vw',
   /** Mosaico delle realizzazioni: tre colonne su desktop, due su tablet, una su mobile. */

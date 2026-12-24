@@ -7,13 +7,15 @@ import { u } from '../lib/url';
 interface Props {
   prodotto: Prodotto;
   livello?: 'h2' | 'h3';
+  /** Scheda in una griglia a due colonne: la foto è più grande. */
+  larga?: boolean;
 }
-const { prodotto, livello: Titolo = 'h3' } = Astro.props;
+const { prodotto, livello: Titolo = 'h3', larga = false } = Astro.props;
 const d = prodotto.data;
 ---
 
 <article class="scheda">
-  <Image src={d.copertina} alt="" widths={[360, 540, 720]} sizes={SIZES.scheda} width={720} height={540} fit="cover" quality={70} />
+  <Image src={d.copertina} alt="" widths={[360, 540, 720]} sizes={larga ? SIZES.schedaLarga : SIZES.scheda} width={720} height={540} fit="cover" quality={70} />
   <Titolo class="scheda__titolo"><a href={u(urlProdotto(prodotto))}>{d.nome}</a></Titolo>
   <p>{d.sintesi}</p>
 </article>

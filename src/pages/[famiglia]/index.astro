@@ -17,6 +17,8 @@ const f = famiglia.data;
 const prodotti = await getProdotti(famiglia.id);
 // Le realizzazioni della famiglia sono quelle delle categorie coperte dai suoi prodotti.
 const lavori = await getRealizzazioni({ categorie: categorieDi(prodotti), limite: 4 });
+// Con 2 o 4 schede due colonne (righe piene), altrimenti tre.
+const colonne = prodotti.length === 2 || prodotti.length === 4 ? 2 : 3;
 ---
 
 <Base
@@ -34,8 +36,8 @@ const lavori = await getRealizzazioni({ categorie: categorieDi(prodotti), limite
   <section class="sezione" aria-labelledby="prodotti-titolo">
     <div class="contenitore">
       <h2 id="prodotti-titolo" class="solo-lettori">Prodotti</h2>
-      <div class="griglia griglia--3">
-        {prodotti.map((p) => <SchedaProdotto prodotto={p} />)}
+      <div class:list={['prodotti', `prodotti--${colonne}`]}>
+        {prodotti.map((p) => <SchedaProdotto prodotto={p} larga={colonne === 2} />)}
       </div>
     </div>
   </section>
@@ -62,5 +64,18 @@ const lavori = await getRealizzazioni({ categorie: categorieDi(prodotti), limite
 <style>
   .sezione:first-of-type {
     padding-top: var(--s-3);
+  }
+  /* Una colonna su mobile; da 640 px il numero di colonne deciso in base alle schede. */
+  .prodotti {
+    display: grid;
+    gap: var(--s-4) var(--s-3);
+  }
+  @media (min-width: 40rem) {
+    .prodotti--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .prodotti--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>
