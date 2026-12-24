@@ -7,12 +7,12 @@
     "buonePratiche": 100,
     "seo": 63,
     "fcp": "0.9 s",
-    "lcp": "1.3 s",
+    "lcp": "1.4 s",
     "tbt": "130 ms",
     "cls": "0",
-    "pesoKB": 250,
-    "richieste": 16,
-    "altezzaPagina": 6683
+    "pesoKB": 261,
+    "richieste": 17,
+    "altezzaPagina": 6606
   },
   {
     "pagina": "home",
@@ -25,9 +25,9 @@
     "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 210,
-    "richieste": 24,
-    "altezzaPagina": 4503
+    "pesoKB": 218,
+    "richieste": 26,
+    "altezzaPagina": 4555
   },
   {
     "pagina": "porte-blindate",
@@ -38,11 +38,11 @@
     "seo": 63,
     "fcp": "0.9 s",
     "lcp": "1.2 s",
-    "tbt": "10 ms",
+    "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 78,
+    "pesoKB": 79,
     "richieste": 8,
-    "altezzaPagina": 8172
+    "altezzaPagina": 8078
   },
   {
     "pagina": "porte-blindate",
@@ -51,13 +51,13 @@
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.3 s",
-    "lcp": "0.4 s",
+    "fcp": "0.2 s",
+    "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 99,
+    "pesoKB": 101,
     "richieste": 11,
-    "altezzaPagina": 5380
+    "altezzaPagina": 5362
   },
   {
     "pagina": "contatti",
@@ -70,9 +70,9 @@
     "lcp": "1.1 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 98,
+    "pesoKB": 99,
     "richieste": 8,
-    "altezzaPagina": 3401
+    "altezzaPagina": 3377
   },
   {
     "pagina": "contatti",
@@ -85,7 +85,7 @@
     "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 88,
+    "pesoKB": 89,
     "richieste": 8,
     "altezzaPagina": 1970
   }
