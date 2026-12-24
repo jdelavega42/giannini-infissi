@@ -2,91 +2,145 @@
   {
     "pagina": "home",
     "modo": "mobile",
-    "prestazioni": 99,
+    "esecuzioni": 3,
+    "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.9 s",
-    "lcp": "1.4 s",
-    "tbt": "130 ms",
+    "fcp": "0.9 s",
+    "lcp": "1.4 s",
+    "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 261,
+    "pesoKB": 419,
     "richieste": 17,
-    "altezzaPagina": 6606
+    "altezzaPagina": 7794,
+    "intervalloPrestazioni": [
+      100,
+      100
+    ],
+    "intervalloTbt": [
+      0,
+      27
+    ]
   },
   {
     "pagina": "home",
     "modo": "desktop",
+    "esecuzioni": 3,
     "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.2 s",
-    "lcp": "0.3 s",
-    "tbt": "0 ms",
+    "fcp": "0.2 s",
+    "lcp": "0.4 s",
+    "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 218,
-    "richieste": 26,
-    "altezzaPagina": 4555
+    "pesoKB": 304,
+    "richieste": 17,
+    "altezzaPagina": 5605,
+    "intervalloPrestazioni": [
+      100,
+      100
+    ],
+    "intervalloTbt": [
+      0,
+      0
+    ]
   },
   {
     "pagina": "porte-blindate",
     "modo": "mobile",
+    "esecuzioni": 3,
     "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.9 s",
-    "lcp": "1.2 s",
-    "tbt": "0 ms",
+    "fcp": "0.9 s",
+    "lcp": "1.2 s",
+    "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 79,
-    "richieste": 8,
-    "altezzaPagina": 8078
+    "pesoKB": 116,
+    "richieste": 10,
+    "altezzaPagina": 8584,
+    "intervalloPrestazioni": [
+      100,
+      100
+    ],
+    "intervalloTbt": [
+      0,
+      0
+    ]
   },
   {
     "pagina": "porte-blindate",
     "modo": "desktop",
+    "esecuzioni": 3,
     "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.2 s",
-    "lcp": "0.3 s",
-    "tbt": "0 ms",
+    "fcp": "0.2 s",
+    "lcp": "0.3 s",
+    "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 101,
+    "pesoKB": 102,
     "richieste": 11,
-    "altezzaPagina": 5362
+    "altezzaPagina": 5407,
+    "intervalloPrestazioni": [
+      100,
+      100
+    ],
+    "intervalloTbt": [
+      0,
+      0
+    ]
   },
   {
     "pagina": "contatti",
     "modo": "mobile",
+    "esecuzioni": 3,
     "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.9 s",
-    "lcp": "1.1 s",
-    "tbt": "0 ms",
+    "fcp": "0.9 s",
+    "lcp": "1.1 s",
+    "tbt": "0 ms",
     "cls": "0",
-    "pesoKB": 99,
+    "pesoKB": 100,
     "richieste": 8,
-    "altezzaPagina": 3377
+    "altezzaPagina": 3925,
+    "intervalloPrestazioni": [
+      100,
+      100
+    ],
+    "intervalloTbt": [
+      0,
+      0
+    ]
   },
   {
     "pagina": "contatti",
     "modo": "desktop",
+    "esecuzioni": 3,
     "prestazioni": 100,
     "accessibilita": 100,
     "buonePratiche": 100,
     "seo": 63,
-    "fcp": "0.2 s",
-    "lcp": "0.3 s",
-    "tbt": "0 ms",
+    "fcp": "0.2 s",
+    "lcp": "0.3 s",
+    "tbt": "0 ms",
     "cls": "0",
     "pesoKB": 89,
     "richieste": 8,
-    "altezzaPagina": 1970
+    "altezzaPagina": 2058,
+    "intervalloPrestazioni": [
+      100,
+      100
+    ],
+    "intervalloTbt": [
+      0,
+      0
+    ]
   }
 ]
