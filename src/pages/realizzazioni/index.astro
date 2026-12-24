@@ -13,20 +13,19 @@ const filtri = idCategorie
 ---
 
 <Base
-  title="Realizzazioni: infissi, porte blindate e lavori in ferro a Roma"
-  description="Una selezione di lavori Giannini Infissi: infissi in alluminio, grate di sicurezza, porte blindate, cancelli, ringhiere, vetrine e portoni condominiali."
+  title="Realizzazioni: infissi e ferro a Roma"
+  description={`${lavori.length} lavori fotografati: infissi in alluminio, porte blindate, grate, cancelli, ringhiere e portoni realizzati dall’officina Giannini di Roma.`}
   briciole={[{ label: 'Realizzazioni', href: '/realizzazioni/' }]}
 >
   <header class="contenitore testata-pagina">
-    <h1>Realizzazioni</h1>
-    <p class="sommario">Una selezione di serramenti e lavori in ferro.</p>
-    <p><a class="freccia" href={azienda.social.instagram} rel="noopener">Gli ultimi lavori sono su Instagram</a></p>
+    <h1>Realizzazioni: infissi, porte blindate e lavori in ferro</h1>
+    <p class="sommario">Finestre, grate, cancelli, portoni: lavori costruiti e montati da noi, uno per uno.</p>
   </header>
 
   <div class="contenitore">
     <!-- Il filtro funziona con JavaScript: senza, resta nascosto e si vedono tutti i lavori. -->
-    <div id="filtri" class="filtro" role="group" aria-label="Filtra per categoria" data-filtro tabindex="-1" hidden>
-      <button type="button" data-categoria="tutte" aria-pressed="true">Tutte <span>{lavori.length}</span></button>
+    <div id="filtri" class="filtro" role="group" aria-label="Filtra i lavori per tipo" data-filtro tabindex="-1" hidden>
+      <button type="button" data-categoria="tutte" aria-pressed="true">Tutti i lavori <span>{lavori.length}</span></button>
       {
         filtri.map((f) => (
           <button type="button" data-categoria={f.id} aria-pressed="false">
@@ -48,6 +47,11 @@ const filtri = idCategorie
         ))
       }
     </ul>
+    <p class="instagram">
+      <a class="freccia" href={azienda.social.instagram} target="_blank" rel="noopener noreferrer">
+        I lavori più recenti sono su Instagram<span class="solo-lettori"> (si apre in una nuova scheda)</span>
+      </a>
+    </p>
   </div>
 
   <!-- Scorciatoia: compare quando i filtri sono usciti dallo schermo e riporta lì. -->
@@ -56,7 +60,7 @@ const filtri = idCategorie
     Filtri
   </a>
 
-  <Invito />
+  <Invito rimandoAiLavori={false} />
 </Base>
 
 <script>
@@ -163,6 +167,12 @@ const filtri = idCategorie
     color: #c9c9c6;
   }
 
+  .instagram {
+    margin-top: var(--s-3);
+  }
+  .instagram a {
+    position: relative;
+  }
   .filtro:focus {
     outline: none;
   }

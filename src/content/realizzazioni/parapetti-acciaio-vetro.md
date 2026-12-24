@@ -2,7 +2,6 @@
 titolo: "Parapetti in acciaio e vetro"
 categoria: ringhiere-cancelli
 ordine: 35
-inEvidenza: false
 galleria:
   - src: ../../assets/img/ringhiera-vetro-piscina.jpg
     alt: "Parapetto in vetro con montanti in acciaio lungo il bordo di una piscina"

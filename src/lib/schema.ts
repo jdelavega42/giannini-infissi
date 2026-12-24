@@ -10,7 +10,7 @@ const CONTESTO = 'https://schema.org';
 export function localBusiness(url: { home: string; logo: string; immagine: string }) {
   return {
     '@context': CONTESTO,
-    '@type': 'LocalBusiness',
+    '@type': 'HomeAndConstructionBusiness',
     '@id': `${url.home}#azienda`,
     name: azienda.marchio,
     legalName: azienda.ragioneSociale,
@@ -38,6 +38,7 @@ export function localBusiness(url: { home: string; logo: string; immagine: strin
         closes: azienda.orari.chiusuraOra,
       },
     ],
+    hasMap: azienda.mappa,
     sameAs: [azienda.social.facebook, azienda.social.instagram],
   };
 }
@@ -78,5 +79,20 @@ export function article(a: { titolo: string; descrizione: string; data: Date; ur
     author: { '@type': 'Organization', name: azienda.marchio },
     publisher: { '@type': 'Organization', name: azienda.marchio },
     mainEntityOfPage: a.url,
+  };
+}
+
+/** Foto di una realizzazione: una voce ImageObject per ogni immagine, attribuita all'azienda. */
+export function immagini(foto: { url: string; descrizione: string }[], home: string) {
+  return {
+    '@context': CONTESTO,
+    '@graph': foto.map((f) => ({
+      '@type': 'ImageObject',
+      contentUrl: f.url,
+      caption: f.descrizione,
+      creator: { '@id': `${home}#azienda` },
+      creditText: azienda.marchio,
+      copyrightNotice: azienda.ragioneSociale,
+    })),
   };
 }

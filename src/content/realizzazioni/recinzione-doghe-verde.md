@@ -2,7 +2,7 @@
 titolo: "Recinzione a doghe orizzontali verde chiaro"
 categoria: ringhiere-cancelli
 ordine: 37
-inEvidenza: false
+ordineHome: 5
 galleria:
   - src: ../../assets/img/recinzione-doghe-verde.jpg
     alt: "Recinzione in metallo a doghe orizzontali verniciata verde chiaro, lungo il confine di un giardino"

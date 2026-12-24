@@ -2,16 +2,18 @@
 // Unico componente per i contatti via email: costruisce il mailto: con oggetto e corpo precompilati.
 // Gli attributi in più (compreso quello di scoping di Astro) passano al link: così chi usa il
 // componente lo può vestire con i propri stili scoped, senza :global().
-import { mailtoHref } from '../lib/contatto';
+import { mailtoHref, type LavoroDiRiferimento } from '../lib/contatto';
 
 interface Props {
   tipo?: 'preventivo' | 'informazioni';
   /** Nome del prodotto: finisce nell'oggetto («Richiesta preventivo: porte blindate»). */
   prodotto?: string;
+  /** Realizzazione di riferimento: l'email diventa «vorrei un lavoro come questo». */
+  lavoro?: LavoroDiRiferimento;
   class?: string;
   [attributo: `data-${string}`]: unknown;
 }
-const { tipo = 'preventivo', prodotto, class: classe, ...resto } = Astro.props;
+const { tipo = 'preventivo', prodotto, lavoro, class: classe, ...resto } = Astro.props;
 ---
 
-<a href={mailtoHref(tipo, prodotto)} class={classe} data-contatto="email" {...resto}><slot>{tipo === 'preventivo' ? 'Richiedi preventivo' : 'Scrivici'}</slot></a>
+<a href={mailtoHref(tipo, prodotto, lavoro)} class={classe} data-contatto="email" {...resto}><slot>{tipo === 'preventivo' ? 'Richiedi preventivo' : 'Scrivici'}</slot></a>

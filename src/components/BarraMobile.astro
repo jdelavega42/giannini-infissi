@@ -3,6 +3,7 @@ import Icona from './Icona.astro';
 import LinkContatto from './LinkContatto.astro';
 import { azienda } from '../config/azienda';
 import { telHref } from '../lib/contatto';
+import { u } from '../lib/url';
 
 interface Props {
   prodotto?: string;
@@ -10,12 +11,15 @@ interface Props {
 const { prodotto } = Astro.props;
 ---
 
-<nav class="barra" aria-label="Contatti rapidi">
+<nav class="barra" aria-label="Azioni rapide">
   <a class="barra__voce" href={telHref} aria-label={`Chiama il numero ${azienda.telefono.visibile}`}>
     <Icona nome="telefono" /> Chiama
   </a>
-  <LinkContatto tipo={prodotto ? 'preventivo' : 'informazioni'} prodotto={prodotto} class="barra__voce barra__voce--accento">
-    <Icona nome="busta" /> Scrivici
+  <a class="barra__voce" href={u('/realizzazioni/')}>
+    <Icona nome="foto" /> Lavori
+  </a>
+  <LinkContatto prodotto={prodotto} class="barra__voce barra__voce--accento">
+    <Icona nome="busta" /> Preventivo
   </LinkContatto>
 </nav>
 
@@ -29,7 +33,7 @@ const { prodotto } = Astro.props;
       inset: auto 0 0 0;
       z-index: 60;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1.25fr;
       padding-bottom: env(safe-area-inset-bottom, 0px);
       background: var(--nero);
     }
@@ -37,8 +41,9 @@ const { prodotto } = Astro.props;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5em;
+      gap: 0.4em;
       min-height: var(--altezza-barra);
+      font-size: var(--testo-s);
       color: var(--bianco);
       font-weight: 500;
       text-decoration: none;

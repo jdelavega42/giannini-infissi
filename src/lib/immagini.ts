@@ -9,6 +9,8 @@ export const SIZES = {
   schedaLarga: '(min-width: 76rem) 37rem, (min-width: 40rem) 46vw, 92vw',
   /** Schede delle realizzazioni: quattro colonne su desktop. */
   lavoro: '(min-width: 64rem) 18rem, (min-width: 40rem) 46vw, 92vw',
+  /** Lavoro in evidenza nella home: metà larghezza da tablet, tutta su mobile. */
+  lavoroGrande: '(min-width: 76rem) 38rem, (min-width: 48rem) 50vw, 100vw',
   /** Mosaico delle realizzazioni: tre colonne su desktop, due su tablet, una su mobile. */
   mosaico: '(min-width: 64rem) 24rem, (min-width: 48rem) 31vw, (min-width: 40rem) 45vw, 92vw',
   /** Foto di apertura affiancata al testo. */

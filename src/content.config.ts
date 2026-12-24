@@ -49,7 +49,10 @@ const realizzazioni = defineCollection({
       titolo: z.string(),
       categoria: z.enum(idCategorie),
       ordine: z.number(),
-      inEvidenza: z.boolean().default(false),
+      /** Posizione tra i lavori in evidenza nella home (1 = il più grande). Assente: non compare. */
+      ordineHome: z.number().optional(),
+      /** Prodotto a cui rimanda la scheda, quando la categoria ne copre più di uno (id del file in prodotti/). */
+      prodottoId: z.string().optional(),
       galleria: z.array(z.object({ src: image(), alt: z.string() })).min(1),
       // Facoltativi: si compilano solo se noti.
       zona: z.string().optional(),

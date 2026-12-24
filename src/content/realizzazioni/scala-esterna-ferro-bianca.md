@@ -2,7 +2,7 @@
 titolo: "Scala esterna in ferro con ringhiera"
 categoria: ringhiere-cancelli
 ordine: 38
-inEvidenza: false
+ordineHome: 3
 galleria:
   - src: ../../assets/img/scala-esterna-ferro-bianca.jpg
     alt: "Scala esterna in ferro verniciato bianco con gradini in lamiera e ringhiera a correnti orizzontali, vista dal basso"

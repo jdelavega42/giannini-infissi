@@ -287,6 +287,32 @@ ol[role='list'] {
   transform: translateX(3px);
 }
 
+/* Pillola: link per tipo di lavoro, con il numero accanto. */
+.pillola {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--grigio-bordo);
+  border-radius: 999px;
+  background: var(--bianco);
+  color: var(--nero);
+  font-size: var(--testo-s);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.pillola span {
+  color: var(--grigio-testo);
+  font-size: var(--testo-xs);
+  font-weight: 400;
+}
+.pillola:hover {
+  border-color: var(--nero);
+  color: var(--nero);
+}
+
 .griglia {
   display: grid;
   gap: var(--s-4) var(--s-3);

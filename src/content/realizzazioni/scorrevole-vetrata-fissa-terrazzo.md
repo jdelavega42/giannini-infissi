@@ -2,7 +2,7 @@
 titolo: "Scorrevole e vetrata fissa per un terrazzo"
 categoria: infissi
 ordine: 9
-inEvidenza: false
+prodottoId: scorrevoli
 galleria:
   - src: ../../assets/img/scorrevole-terrazzo-bianco.jpg
     alt: "Portafinestra scorrevole a due ante su un terrazzo con parapetto bianco e arredi da esterno verdi"

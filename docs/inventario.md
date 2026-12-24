@@ -25,19 +25,21 @@ Serve a due cose: sapere da dove viene ogni contenuto dell'anteprima e preparare
 | `/persiane-in-ferro/` | Testo tecnico, 4 foto | `/sicurezza/persiane-in-ferro/` |
 | `/ringhiere-e-cancelli/` | Testo, 9 foto | `/ferro/ringhiere-cancelli/` |
 | `/nostri-lavori/`, `/projects/`, `/projects-category/giannini-infissi/`, `/nostri-lavori/projects-category/giannini-infissi/` | Elenco delle 7 categorie del portfolio | `/realizzazioni/` |
-| `/i-nostri-lavori-infissi/` | 5 foto | `/realizzazioni/#infissi` |
-| `/i-nostri-lavori-grate-di-sicurezza/` | 2 foto (una terza, di un altro produttore, non è stata usata) | `/realizzazioni/#grate-di-sicurezza` |
-| `/i-nostri-lavori-porte-corazzate/` | 2 foto | `/realizzazioni/#porte-blindate` |
-| `/i-nostri-lavori-ringhiere-e-cancelli/` | 9 foto | `/realizzazioni/#ringhiere-cancelli` |
-| `/i-nostri-lavori-vetrine-e-portoni-condominiali/` | 2 foto | `/realizzazioni/#vetrine-portoni` |
-| `/i-nostri-lavori-zanzariere/` | 2 foto | `/realizzazioni/#zanzariere` |
-| `/i-nostri-lavori-persiane-in-ferro/` | 3 foto | `/realizzazioni/#persiane-in-ferro` |
+| `/i-nostri-lavori-infissi/` | 5 foto | `/infissi/` |
+| `/i-nostri-lavori-grate-di-sicurezza/` | 2 foto (una terza, di un altro produttore, non è stata usata) | `/sicurezza/grate-di-sicurezza/` |
+| `/i-nostri-lavori-porte-corazzate/` | 2 foto | `/sicurezza/porte-blindate/` |
+| `/i-nostri-lavori-ringhiere-e-cancelli/` | 9 foto | `/ferro/ringhiere-cancelli/` |
+| `/i-nostri-lavori-vetrine-e-portoni-condominiali/` | 2 foto | `/ferro/vetrine-portoni-condominiali/` |
+| `/i-nostri-lavori-zanzariere/` | 2 foto | `/infissi/persiane-avvolgibili-zanzariere/` |
+| `/i-nostri-lavori-persiane-in-ferro/` | 3 foto | `/sicurezza/persiane-in-ferro/` |
 | `/apertura-nuovo-showroom-area-ponzio/` | Notizia dell'apertura (12 luglio 2018), 1 foto | `/azienda/` |
 | `/contatti/` | Indirizzo, telefono, email, orari | `/contatti/` |
 | `/informativa-privacy-e-cookie/` | Non migrata: testo nuovo | `/privacy/` |
 | `/news/`, `/category/generale/` | Archivio: non migrato | `/guide/` |
 | `/spot-mediaset/`, `/spot-avanti-un-altro/`, `/spot-rds/`, `/ponzio-casa-sicura/`, `/news-ecobonus/` | Articoli del 2018: non migrati | `/guide/` |
 | `/finanziamenti-personalizzati-per-ogni-esigenza/` | Non migrata: le condizioni vanno fornite dal cliente | `/contatti/` (da confermare) |
+
+Le sette vecchie pagine `/i-nostri-lavori-…/` vanno reindirizzate alla pagina prodotto o famiglia corrispondente, che mostra i lavori di quel tipo: un reindirizzamento verso `/realizzazioni/#…` perderebbe la parte dopo il cancelletto e le farebbe confluire tutte sullo stesso indirizzo.
 
 ## Immagini
 

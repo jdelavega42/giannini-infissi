@@ -2,7 +2,7 @@
 titolo: "Grata apribile a due ante con decoro a rombi"
 categoria: grate-di-sicurezza
 ordine: 10
-inEvidenza: true
+ordineHome: 2
 galleria:
   - src: ../../assets/img/grata-sicurezza-finestra.jpg
     alt: "Grata di sicurezza apribile a due ante in ferro verniciato marrone scuro, con decoro a rombi, davanti a una finestra"

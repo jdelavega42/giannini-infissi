@@ -1,87 +1,135 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import JsonLd from '../../components/JsonLd.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
 import { categorie } from '../../config/catalogo';
-import { getRealizzazioni, prodottoPerCategoria, urlProdotto, urlRealizzazione, type Realizzazione } from '../../lib/contenuti';
-import { SIZES, larghezze } from '../../lib/immagini';
+import {
+  getRealizzazioni,
+  prodottoDellaRealizzazione,
+  urlProdotto,
+  urlRealizzazione,
+  type Realizzazione,
+} from '../../lib/contenuti';
+import { larghezze } from '../../lib/immagini';
+import { immagini as schemaImmagini } from '../../lib/schema';
 import { u } from '../../lib/url';
 
 export async function getStaticPaths() {
-  return (await getRealizzazioni()).map((lavoro) => ({ params: { slug: lavoro.id }, props: { lavoro } }));
+  const lavori = await getRealizzazioni();
+  return lavori.map((lavoro, i) => ({
+    params: { slug: lavoro.id },
+    // Precedente e successivo seguono l'ordine dell'elenco, tornando all'inizio in fondo.
+    props: {
+      lavoro,
+      precedente: lavori[(i - 1 + lavori.length) % lavori.length],
+      successivo: lavori[(i + 1) % lavori.length],
+    },
+  }));
 }
 interface Props {
   lavoro: Realizzazione;
+  precedente: Realizzazione;
+  successivo: Realizzazione;
 }
-const { lavoro } = Astro.props;
+const { lavoro, precedente, successivo } = Astro.props;
 const d = lavoro.data;
 const nomeCategoria = categorie[d.categoria];
-const prodotto = await prodottoPerCategoria(d.categoria);
+const prodotto = await prodottoDellaRealizzazione(lavoro);
 const altri = await getRealizzazioni({ categorie: [d.categoria], esclusa: lavoro.id, limite: 4 });
 const dettagli = [
-  { voce: 'Categoria', valore: nomeCategoria },
   d.prodotto && { voce: 'Prodotto', valore: d.prodotto },
   d.zona && { voce: 'Zona', valore: d.zona },
   d.anno && { voce: 'Anno', valore: String(d.anno) },
 ].filter(Boolean) as { voce: string; valore: string }[];
+const [prima, ...altre] = d.galleria;
+const assoluto = (percorso: string) => new URL(percorso, Astro.site).href;
+const urlPagina = assoluto(u(urlRealizzazione(lavoro)));
 ---
 
 <Base
-  title={`${d.titolo} | Realizzazioni`}
-  description={`${d.titolo}: una realizzazione Giannini Infissi nella categoria ${nomeCategoria.toLowerCase()}. Officina e showroom a Roma, Via Avenza.`}
-  immagine={d.galleria[0].src}
+  title={d.titolo}
+  description={`${d.titolo}: guardate le foto. ${nomeCategoria} su misura da Giannini Infissi, officina a Roma dal 1994.`}
+  immagine={prima.src}
   prodotto={nomeCategoria}
   briciole={[
     { label: 'Realizzazioni', href: '/realizzazioni/' },
     { label: d.titolo, href: urlRealizzazione(lavoro) },
   ]}
 >
+  <JsonLd slot="head" dati={schemaImmagini(d.galleria.map((f) => ({ url: assoluto(f.src.src), descrizione: f.alt })), assoluto(u('/')))} />
+
   <article>
     <header class="contenitore testata-pagina">
+      <p class="occhiello"><a href={u(`/realizzazioni/#${d.categoria}`)}>{nomeCategoria}</a></p>
       <h1>{d.titolo}</h1>
-      <dl class="dettagli">
-        {
-          dettagli.map((x) => (
-            <div>
-              <dt>{x.voce}</dt>
-              <dd>{x.valore}</dd>
-            </div>
-          ))
-        }
-      </dl>
       {
-        prodotto && (
-          <p>
-            <a class="freccia" href={u(urlProdotto(prodotto))}>Scopri: {prodotto.data.nome}</a>
-          </p>
+        dettagli.length > 0 && (
+          <dl class="dettagli">
+            {dettagli.map((x) => (
+              <div>
+                <dt>{x.voce}</dt>
+                <dd>{x.valore}</dd>
+              </div>
+            ))}
+          </dl>
         )
       }
     </header>
 
     <div class="contenitore foto">
+      <figure class="foto__prima">
+        <Image src={prima.src} alt={prima.alt} widths={larghezze(prima.src, [480, 720, 960, 1440])} sizes="(min-width: 76rem) 76rem, 100vw" quality={72} priority />
+        <figcaption>{prima.alt}</figcaption>
+      </figure>
       {
-        d.galleria.map((img, i) => (
-          <Image
-            src={img.src}
-            alt={img.alt}
-            widths={larghezze(img.src, [400, 640, 960, 1280])}
-            sizes={SIZES.dettaglio}
-            quality={72}
-            priority={i === 0}
-          />
+        altre.map((img) => (
+          <figure>
+            <Image src={img.src} alt={img.alt} widths={larghezze(img.src, [400, 640, 960])} sizes="(min-width: 48rem) 46vw, 100vw" quality={72} />
+            <figcaption>{img.alt}</figcaption>
+          </figure>
         ))
       }
     </div>
+
+    <div class="contenitore azioni-lavoro">
+      {
+        prodotto && (
+          <a class="freccia" href={u(urlProdotto(prodotto))}>
+            Come costruiamo: {prodotto.data.nome.toLowerCase()}
+          </a>
+        )
+      }
+    </div>
   </article>
+
+  <Invito
+    titolo="Ne volete uno così?"
+    testo="Scriveteci partendo da questo lavoro: lo adattiamo alle vostre misure e ai vostri colori."
+    azione="Chiedi un lavoro così"
+    lavoro={{ titolo: d.titolo, url: urlPagina }}
+    rimandoAiLavori={false}
+  />
+
+  <nav class="contenitore sfoglia" aria-label="Altre realizzazioni">
+    <a href={u(urlRealizzazione(precedente))} rel="prev">
+      <span>Lavoro precedente</span>{' '}
+      {precedente.data.titolo}
+    </a>
+    <a href={u(urlRealizzazione(successivo))} rel="next">
+      <span>Lavoro successivo</span>{' '}
+      {successivo.data.titolo}
+    </a>
+  </nav>
 
   {
     altri.length > 0 && (
       <section class="sezione sezione--grigia" aria-labelledby="altri-titolo">
         <div class="contenitore">
           <div class="sezione__testa">
-            <h2 id="altri-titolo">Altre realizzazioni: {nomeCategoria.toLowerCase()}</h2>
-            <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
+            <h2 id="altri-titolo">Altri lavori: {nomeCategoria.toLowerCase()}</h2>
+            <a class="freccia" href={u(`/realizzazioni/#${d.categoria}`)}>Tutti i lavori di questo tipo</a>
           </div>
           <div class="griglia">
             {altri.map((l) => <SchedaRealizzazione lavoro={l} />)}
@@ -90,20 +138,31 @@ const dettagli = [
       </section>
     )
   }
-
-  <Invito titolo="Vi serve un lavoro simile?" prodotto={nomeCategoria} />
 </Base>
 
 <style>
+  .testata-pagina {
+    padding-bottom: var(--s-3);
+  }
   .testata-pagina h1 {
     max-width: 24ch;
+    margin-bottom: 0;
     font-size: clamp(1.875rem, 1.5rem + 2vw, 3rem);
+  }
+  .occhiello a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--grigio-testo);
+  }
+  .occhiello a:hover {
+    color: var(--accento);
   }
   .dettagli {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-4);
-    margin: 0 0 var(--s-2);
+    margin: var(--s-2) 0 0;
   }
   dt {
     font-size: var(--testo-xs);
@@ -116,16 +175,66 @@ const dettagli = [
     color: var(--nero);
     font-weight: 500;
   }
+  /* La prima foto a tutta larghezza, le altre affiancate. */
   .foto {
     display: grid;
-    gap: var(--s-3);
-    justify-items: start;
-    padding-bottom: var(--s-5);
+    gap: var(--s-2);
+  }
+  @media (min-width: 48rem) {
+    .foto {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .foto__prima {
+      grid-column: 1 / -1;
+    }
+  }
+  figure {
+    margin: 0;
   }
   .foto img {
-    width: auto;
-    max-width: min(100%, 60rem);
+    width: 100%;
     max-height: 85vh;
+    object-fit: cover;
     background: var(--grigio-chiaro);
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: var(--testo-xs);
+    color: var(--grigio-testo);
+  }
+  .azioni-lavoro {
+    padding-block: var(--s-3) var(--s-4);
+  }
+  .sfoglia {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-4);
+  }
+  @media (min-width: 40rem) {
+    .sfoglia {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sfoglia a:last-child {
+      text-align: right;
+    }
+  }
+  .sfoglia a {
+    display: block;
+    padding-block: var(--s-2);
+    border-top: 2px solid var(--nero);
+    color: var(--nero);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .sfoglia a:hover {
+    color: var(--accento);
+  }
+  .sfoglia span {
+    display: block;
+    font-size: var(--testo-xs);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
   }
 </style>

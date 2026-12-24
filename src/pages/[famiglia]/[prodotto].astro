@@ -9,7 +9,7 @@ import Faq from '../../components/Faq.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
 import { azienda } from '../../config/azienda';
-import { getProdotti, getRealizzazioni, urlFamiglia, urlProdotto, type Prodotto } from '../../lib/contenuti';
+import { getProdotti, getRealizzazioniDelProdotto, urlFamiglia, urlProdotto, type Prodotto } from '../../lib/contenuti';
 import { SIZES, larghezze } from '../../lib/immagini';
 import { telHref } from '../../lib/contatto';
 import { u } from '../../lib/url';
@@ -27,7 +27,8 @@ const { prodotto } = Astro.props;
 const d = prodotto.data;
 const famiglia = (await getEntry('famiglie', d.famiglia))!;
 const { Content } = await render(prodotto);
-const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
+const lavori = await getRealizzazioniDelProdotto(prodotto, 8);
+const tipo = lavori[0]?.data.categoria;
 ---
 
 <Base
@@ -46,7 +47,11 @@ const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
       <p class="sommario">{d.intro}</p>
       <div class="azioni">
         <LinkContatto prodotto={d.nome} class="bottone"><Icona nome="busta" /> Richiedi preventivo</LinkContatto>
-        <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
+        {lavori.length > 0 ? (
+          <a class="bottone bottone--secondario" href="#lavori">Guarda i lavori</a>
+        ) : (
+          <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
+        )}
       </div>
     </div>
     <Image
@@ -59,9 +64,25 @@ const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
     />
   </header>
 
-  <section class="sezione" aria-labelledby="vantaggi-titolo">
+  {
+    lavori.length > 0 && (
+      <section id="lavori" class="sezione lavori" aria-labelledby="lavori-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <h2 id="lavori-titolo">Lavori già fatti</h2>
+            <a class="freccia" href={u(`/realizzazioni/#${tipo}`)}>Tutti i lavori di questo tipo</a>
+          </div>
+          <div class="griglia">
+            {lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sezione sezione--grigia" aria-labelledby="vantaggi-titolo">
     <div class="contenitore">
-      <h2 id="vantaggi-titolo">Perché sceglierli</h2>
+      <h2 id="vantaggi-titolo">Cosa cambia, in pratica</h2>
       <ul class="vantaggi" role="list">
         {
           d.vantaggi.map((v) => (
@@ -75,7 +96,7 @@ const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
     </div>
   </section>
 
-  <section class="sezione sezione--grigia">
+  <section class="sezione">
     <div class="contenitore dettagli">
       <div class="prosa">
         <Content />
@@ -103,28 +124,12 @@ const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
 
   {
     d.galleria.length > 0 && (
-      <section class="sezione" aria-labelledby="galleria-titolo">
+      <section class="sezione sezione--grigia" aria-labelledby="galleria-titolo">
         <div class="contenitore">
           <div class="sezione__testa">
-            <h2 id="galleria-titolo">Galleria</h2>
+            <h2 id="galleria-titolo">Da vicino</h2>
           </div>
           <Galleria immagini={d.galleria} />
-        </div>
-      </section>
-    )
-  }
-
-  {
-    lavori.length > 0 && (
-      <section class="sezione sezione--grigia" aria-labelledby="lavori-titolo">
-        <div class="contenitore">
-          <div class="sezione__testa">
-            <h2 id="lavori-titolo">Realizzazioni collegate</h2>
-            <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
-          </div>
-          <div class="griglia">
-            {lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
-          </div>
         </div>
       </section>
     )
@@ -143,7 +148,7 @@ const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
     )
   }
 
-  <Invito titolo={`Un preventivo per ${d.nome.toLowerCase()}?`} prodotto={d.nome} />
+  <Invito titolo={`Parliamo di ${d.nome.toLowerCase()}`} testo="Diteci cosa vi serve, la zona e le misure indicative: vi rispondiamo con un preventivo." prodotto={d.nome} />
 </Base>
 
 <style>
@@ -170,6 +175,9 @@ const lavori = await getRealizzazioni({ categorie: d.categorie, limite: 4 });
     .testata-prodotto {
       grid-template-columns: 1.1fr 1fr;
     }
+  }
+  .lavori {
+    padding-top: var(--s-3);
   }
   .vantaggi {
     display: grid;

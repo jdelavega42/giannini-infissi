@@ -32,27 +32,51 @@ export function categorieDi(prodotti: Prodotto[]): Categoria[] {
 
 interface FiltroRealizzazioni {
   categorie?: readonly Categoria[];
-  soloInEvidenza?: boolean;
   /** Id della scheda da escludere (quella che si sta guardando). */
   esclusa?: string;
   limite?: number;
 }
 
 export async function getRealizzazioni(filtro: FiltroRealizzazioni = {}): Promise<Realizzazione[]> {
-  const { categorie, soloInEvidenza, esclusa, limite } = filtro;
+  const { categorie, esclusa, limite } = filtro;
   const lavori = await getCollection(
     'realizzazioni',
-    (l) =>
-      (!categorie || categorie.includes(l.data.categoria)) &&
-      (!soloInEvidenza || l.data.inEvidenza) &&
-      l.id !== esclusa,
+    (l) => (!categorie || categorie.includes(l.data.categoria)) && l.id !== esclusa,
   );
   return lavori.sort(perOrdine).slice(0, limite);
 }
 
-/** Il prodotto a cui rimanda una realizzazione: il primo, in ordine di catalogo, che copre la sua categoria. */
-export async function prodottoPerCategoria(categoria: Categoria): Promise<Prodotto | undefined> {
-  return (await getProdotti()).find((p) => p.data.categorie.includes(categoria));
+/** I lavori scelti per la home, nell'ordine indicato da `ordineHome` (il primo è quello grande). */
+export async function getRealizzazioniHome(): Promise<Realizzazione[]> {
+  const scelti = await getCollection('realizzazioni', (l) => l.data.ordineHome !== undefined);
+  return scelti.sort((a, b) => a.data.ordineHome! - b.data.ordineHome!);
+}
+
+/**
+ * I lavori da mostrare nella pagina di un prodotto: quelli assegnati esplicitamente a lui;
+ * se non ce ne sono, quelli delle sue categorie non assegnati ad altri prodotti.
+ */
+export async function getRealizzazioniDelProdotto(prodotto: Prodotto, limite?: number): Promise<Realizzazione[]> {
+  const suoi = await getCollection('realizzazioni', (l) => l.data.prodottoId === prodotto.id);
+  const lavori = suoi.length
+    ? suoi
+    : await getCollection(
+        'realizzazioni',
+        (l) => prodotto.data.categorie.includes(l.data.categoria) && !l.data.prodottoId,
+      );
+  return lavori.sort(perOrdine).slice(0, limite);
+}
+
+/**
+ * Il prodotto a cui rimanda una realizzazione: quello indicato in `prodottoId`, altrimenti
+ * il primo, in ordine di catalogo, che copre la sua categoria.
+ */
+export async function prodottoDellaRealizzazione(lavoro: Realizzazione): Promise<Prodotto | undefined> {
+  const prodotti = await getProdotti();
+  return (
+    prodotti.find((p) => p.id === lavoro.data.prodottoId) ??
+    prodotti.find((p) => p.data.categorie.includes(lavoro.data.categoria))
+  );
 }
 
 export async function getGuide(): Promise<Guida[]> {

@@ -4,7 +4,10 @@ import { azienda, indirizzoCompleto } from '../config/azienda';
 import { ANTEPRIMA } from '../config/ambiente';
 import { menu } from '../config/catalogo';
 import { telHref } from '../lib/contatto';
+import { getProdotti, urlProdotto } from '../lib/contenuti';
 import { u } from '../lib/url';
+
+const prodotti = await getProdotti();
 
 // L'anno del copyright è quello della build.
 const anno = new Date().getFullYear();
@@ -34,6 +37,13 @@ const anno = new Date().getFullYear();
       <ul role="list">
         {menu.map((voce) => <li><a href={u(voce.href)}>{voce.label}</a></li>)}
         <li><a href={u('/privacy/')}>Informativa privacy</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Prodotti">
+      <h2>Prodotti</h2>
+      <ul role="list">
+        {prodotti.map((p) => <li><a href={u(urlProdotto(p))}>{p.data.nome}</a></li>)}
       </ul>
     </nav>
 

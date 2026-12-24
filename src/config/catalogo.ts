@@ -18,10 +18,10 @@ export const idFamiglie = ['infissi', 'sicurezza', 'ferro'] as const;
 export type IdFamiglia = (typeof idFamiglie)[number];
 
 export const menu = [
+  { label: 'Realizzazioni', href: '/realizzazioni/' },
   { label: 'Infissi', href: '/infissi/' },
   { label: 'Sicurezza', href: '/sicurezza/' },
   { label: 'Ferro e condomini', href: '/ferro/' },
-  { label: 'Realizzazioni', href: '/realizzazioni/' },
   { label: 'Azienda', href: '/azienda/' },
   { label: 'Guide', href: '/guide/' },
   { label: 'Contatti', href: '/contatti/' },

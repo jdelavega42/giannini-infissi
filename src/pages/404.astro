@@ -9,12 +9,12 @@ const famiglie = await getFamiglie();
 <Base title="Pagina non trovata" description="La pagina cercata non esiste o è stata spostata." noindex>
   <div class="contenitore pagina">
     <p class="occhiello">Errore 404</p>
-    <h1>Questa pagina non c’è</h1>
-    <p class="sommario">L’indirizzo potrebbe essere cambiato con il nuovo sito. Da qui ritrovate tutto:</p>
+    <h1>Questa pagina non c’è, i lavori sì</h1>
+    <p class="sommario">L’indirizzo è cambiato con il nuovo sito. Ripartite dalle realizzazioni o da qui:</p>
     <ul role="list">
+      <li><a class="freccia" href={u('/realizzazioni/')}>Realizzazioni</a></li>
       <li><a class="freccia" href={u('/')}>Pagina iniziale</a></li>
       {famiglie.map((f) => <li><a class="freccia" href={u(urlFamiglia(f.id))}>{f.data.nome}</a></li>)}
-      <li><a class="freccia" href={u('/realizzazioni/')}>Realizzazioni</a></li>
       <li><a class="freccia" href={u('/contatti/')}>Contatti e preventivo</a></li>
     </ul>
   </div>

@@ -8,7 +8,8 @@ import Partner from '../components/Partner.astro';
 import Invito from '../components/Invito.astro';
 import DatiAzienda from '../components/DatiAzienda.astro';
 import { azienda, linkRecensioni, squadra } from '../config/azienda';
-import { getFamiglie, getProdotti, getRealizzazioni, urlFamiglia, urlProdotto } from '../lib/contenuti';
+import { categorie, idCategorie } from '../config/catalogo';
+import { getFamiglie, getProdotti, getRealizzazioni, getRealizzazioniHome, urlFamiglia, urlProdotto } from '../lib/contenuti';
 import { SIZES } from '../lib/immagini';
 import { telHref } from '../lib/contatto';
 import { u } from '../lib/url';
@@ -19,63 +20,90 @@ import stelleGoogle from '../assets/img/stelle-google.svg';
 
 const famiglie = await getFamiglie();
 const prodotti = await getProdotti();
-const lavori = await getRealizzazioni({ soloInEvidenza: true, limite: 4 });
+const lavori = await getRealizzazioniHome();
+const tuttiILavori = await getRealizzazioni();
+const tipi = idCategorie
+  .map((id) => ({ id, nome: categorie[id], quanti: tuttiILavori.filter((l) => l.data.categoria === id).length }))
+  .filter((t) => t.quanti > 0);
 const anni = new Date().getFullYear() - azienda.annoFondazione;
 ---
 
 <Base
-  title="Infissi, porte blindate e grate su misura a Roma | Giannini Infissi"
-  description={`Infissi in alluminio e PVC, porte blindate, grate di sicurezza e lavori in ferro su misura a ${azienda.indirizzo.citta}. Produzione propria dal ${azienda.annoFondazione}, showroom Area Ponzio in ${azienda.indirizzo.via}.`}
+  title={`Infissi, porte blindate e grate a ${azienda.indirizzo.citta} | ${azienda.marchio}`}
+  description={`Infissi in alluminio e PVC, porte blindate, grate e lavori in ferro su misura a ${azienda.indirizzo.citta}. In officina dal ${azienda.annoFondazione}: guardate i lavori e chiedete un preventivo.`}
 >
   <DatiAzienda slot="head" />
 
   <section class="apertura">
-    <div class="contenitore apertura__riga">
-      <div class="apertura__testo">
-        <h1>Infissi, porte blindate e grate su misura a Roma</h1>
-        <p class="sommario">
-          Produzione propria dal {azienda.annoFondazione}. Progettiamo, costruiamo e posiamo serramenti in alluminio, PVC e ferro
-          dalla nostra officina di {azienda.indirizzo.via}.
-        </p>
-        <div class="azioni">
-          <LinkContatto class="bottone"><Icona nome="busta" /> Richiedi preventivo</LinkContatto>
-          <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
-        </div>
-        <p class="apertura__nota">
-          <a href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
-            <img src={stelleGoogle.src} alt={`${azienda.recensioni.voto} stelle su 5`} width="110" height="19" />
-            Recensioni Google<span class="solo-lettori"> (si apre in una nuova scheda)</span>
-          </a>
-        </p>
+    <Image
+      class="apertura__foto"
+      src={apertura}
+      alt="Grande scorrevole in alluminio nero a due ante, aperto su un terrazzo con vista sui tetti di Roma"
+      widths={[480, 720, 960, 1280, 1440]}
+      sizes="100vw"
+      width={1440}
+      height={1080}
+      fit="cover"
+      quality={62}
+      priority
+    />
+    <div class="contenitore apertura__testo">
+      <h1>Infissi, porte blindate e grate su misura a Roma</h1>
+      <p class="sommario">
+        Prima di parlarne, guardate cosa esce dalla nostra officina di {azienda.indirizzo.via}: finestre, grate, cancelli e
+        portoni fatti su misura, dal {azienda.annoFondazione}.
+      </p>
+      <div class="azioni">
+        <a class="bottone" href="#lavori">Guarda i lavori</a>
+        <LinkContatto class="bottone bottone--chiaro"><Icona nome="busta" /> Richiedi preventivo</LinkContatto>
       </div>
-      <Image
-        class="apertura__foto"
-        src={apertura}
-        alt="Grande scorrevole in alluminio nero a due ante, aperto su un terrazzo con vista sui tetti di Roma"
-        widths={[480, 720, 960, 1280, 1440]}
-        sizes={SIZES.meta}
-        width={1440}
-        height={1080}
-        fit="cover"
-        quality={62}
-        priority
-      />
+      <p class="apertura__nota">
+        <a href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
+          <img src={stelleGoogle.src} alt={`${azienda.recensioni.voto} stelle su 5`} width="110" height="19" />
+          Recensioni Google<span class="solo-lettori"> (si apre in una nuova scheda)</span>
+        </a>
+      </p>
     </div>
   </section>
 
-  <section class="sezione" aria-labelledby="famiglie-titolo">
+  <section id="lavori" class="sezione lavori" aria-labelledby="lavori-titolo">
     <div class="contenitore">
       <div class="sezione__testa">
         <div>
-          <h2 id="famiglie-titolo">Cosa facciamo</h2>
-          <p>Tre famiglie di lavori, un’unica officina: ciò che vendiamo lo costruiamo o lo assembliamo noi.</p>
+          <h2 id="lavori-titolo">Lavori finiti, non rendering</h2>
+          <p>Finestre, grate, cancelli e portoni usciti dalla nostra officina. Sceglietene uno e partiamo da lì.</p>
+        </div>
+        <a class="freccia" href={u('/realizzazioni/')}>Tutte le {tuttiILavori.length} realizzazioni</a>
+      </div>
+      <div class="mosaico">
+        {lavori.map((l, i) => <SchedaRealizzazione lavoro={l} grande={i === 0} />)}
+      </div>
+      <ul class="tipi" role="list" aria-label="Realizzazioni per tipo">
+        {
+          tipi.map((t) => (
+            <li>
+              <a class="pillola" href={u(`/realizzazioni/#${t.id}`)}>
+                {t.nome} <span>{t.quanti}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione sezione--grigia" aria-labelledby="famiglie-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa">
+        <div>
+          <h2 id="famiglie-titolo">Tre mestieri, una sola officina</h2>
+          <p>Infissi, sicurezza, ferro: quello che vendiamo lo costruiamo o lo assembliamo noi.</p>
         </div>
       </div>
-      <div class="griglia griglia--3">
+      <div class="famiglie">
         {
           famiglie.map((f) => (
             <article class="famiglia">
-              <Image src={f.data.foto} alt="" widths={[360, 540, 720]} sizes={SIZES.scheda} width={720} height={540} fit="cover" quality={68} />
               <h3><a href={u(urlFamiglia(f.id))}>{f.data.nome}</a></h3>
               <p>{f.data.sintesi}</p>
               <ul role="list">
@@ -94,21 +122,6 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     </div>
   </section>
 
-  <section class="sezione sezione--grigia" aria-labelledby="lavori-titolo">
-    <div class="contenitore">
-      <div class="sezione__testa">
-        <div>
-          <h2 id="lavori-titolo">Realizzazioni</h2>
-          <p>Una selezione di serramenti e lavori in ferro.</p>
-        </div>
-        <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
-      </div>
-      <div class="griglia">
-        {lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
-      </div>
-    </div>
-  </section>
-
   <section class="sezione" aria-labelledby="azienda-titolo">
     <div class="contenitore azienda">
       <div>
@@ -116,12 +129,12 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         <p class="sommario">
           Vittorio Giannini apre l’attività nel {azienda.annoFondazione}, lavorando il ferro e costruendo porte blindate
           artigianali. Oggi produciamo anche infissi in alluminio, con macchinari di precisione e uno showroom dove
-          toccare con mano i prodotti.
+          aprire, chiudere e provare i serramenti.
         </p>
         <dl class="numeri">
           <div><dt>{anni} anni</dt><dd>di attività a Roma</dd></div>
           <div><dt>{azienda.sede.superficieMq} m²</dt><dd>circa, tra officina e showroom</dd></div>
-          <div><dt>{squadra}</dt><dd>in squadra, presenti in ogni fase</dd></div>
+          <div><dt>{squadra}</dt><dd>le stesse dal rilievo alla posa</dd></div>
         </dl>
         <a class="freccia" href={u('/azienda/')}>La nostra storia</a>
       </div>
@@ -138,7 +151,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
 
   <section class="sezione sezione--grigia" aria-labelledby="recensioni-titolo">
     <div class="contenitore recensioni">
-      <h2 id="recensioni-titolo">Cosa dicono i clienti</h2>
+      <h2 id="recensioni-titolo">La parola ai clienti</h2>
       {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
       <img src={logoGoogle.src} alt={`Google: ${azienda.recensioni.voto} stelle su 5`} width="185" height="90" loading="lazy" decoding="async" />
       <div class="recensioni__azioni">
@@ -159,77 +172,100 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     </div>
   </section>
 
-  <Invito titolo="Avete un lavoro da fare?" />
+  <Invito />
 </Base>
 
 <style>
+  /* Apertura: la foto di un lavoro a tutta larghezza, con il testo sopra su una sfumatura scura. */
   .apertura {
-    border-bottom: 1px solid var(--grigio-bordo);
-  }
-  .apertura__riga {
+    position: relative;
     display: grid;
-    gap: var(--s-4);
-    padding-block: var(--s-4) 0;
-  }
-  .apertura__testo {
-    display: grid;
-    gap: var(--s-3);
-    align-content: center;
+    align-items: end;
+    min-height: clamp(30rem, 78svh, 42rem);
+    background: var(--grafite);
+    color: var(--bianco);
   }
   .apertura__foto {
-    width: calc(100% + 2 * var(--margine));
-    max-width: none;
-    margin-inline: calc(-1 * var(--margine));
-    aspect-ratio: 3 / 2;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    background: var(--grigio-chiaro);
+  }
+  .apertura::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(17 17 17 / 0.94), rgb(17 17 17 / 0.72) 45%, rgb(17 17 17 / 0.2));
+  }
+  .apertura__testo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-5) var(--s-4);
+  }
+  .apertura h1 {
+    max-width: 16ch;
+    color: var(--bianco);
+  }
+  .apertura .sommario {
+    color: #f4f4f2;
   }
   .apertura__nota a {
     display: inline-flex;
     align-items: center;
     gap: 0.6em;
     min-height: 2.75rem;
-    color: var(--grigio-testo);
+    color: #e4e4e1;
     font-size: var(--testo-s);
   }
   .apertura__nota a:hover {
-    color: var(--nero);
+    color: var(--bianco);
   }
   .apertura__nota img {
     width: 6.25rem;
     height: auto;
   }
-  @media (min-width: 64rem) {
-    .apertura__riga {
-      grid-template-columns: 1fr 1fr;
-      align-items: stretch;
-      padding-block: 0;
-      min-height: min(40rem, calc(100vh - var(--altezza-testata)));
-    }
-    .apertura__testo {
-      padding-block: var(--s-4);
-    }
-    .apertura__foto {
-      width: calc(100% + var(--margine));
-      height: 100%;
-      margin-inline: 0 calc(-1 * var(--margine));
-      aspect-ratio: auto;
-    }
+  .apertura a:focus-visible {
+    outline-color: var(--bianco);
   }
 
-  .famiglia {
-    display: flex;
-    flex-direction: column;
+  /* Lavori in evidenza: mosaico fitto, il primo occupa quattro caselle. */
+  .lavori {
+    padding-top: var(--s-4);
   }
-  .famiglia img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    background: var(--grigio-chiaro);
+  .mosaico {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-1);
+  }
+  .mosaico > :global(.lavoro--grande) {
+    grid-column: span 2;
+  }
+  @media (min-width: 48rem) {
+    .mosaico {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .mosaico > :global(.lavoro--grande) {
+      grid-row: span 2;
+    }
+  }
+  .tipi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    margin-top: var(--s-3);
+  }
+
+  /* Famiglie: tre colonne di solo testo, con i link ai prodotti. */
+  .famiglie {
+    display: grid;
+    gap: var(--s-4) var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   }
   .famiglia h3 {
-    margin-top: var(--s-3);
-    font-size: var(--titolo-2);
+    font-size: var(--titolo-3);
     font-weight: 600;
   }
   .famiglia h3 a {
@@ -245,6 +281,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
   }
   .famiglia > p {
     color: var(--grigio-testo);
+    font-size: var(--testo-s);
   }
   .famiglia ul {
     margin-top: var(--s-2);
@@ -284,11 +321,6 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
       max-width: none;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-    }
-  }
-  @media (min-width: 64rem) {
-    .famiglia img {
-      aspect-ratio: 4 / 3;
     }
   }
   @media (min-width: 56rem) {

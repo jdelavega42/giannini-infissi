@@ -14,17 +14,21 @@ interface Props {
   naturale?: boolean;
   /** Da usare solo per la prima foto visibile della pagina: viene caricata subito. */
   priorita?: boolean;
+  /** Scheda in evidenza: occupa più caselle della griglia, con foto e testo più grandi. */
+  grande?: boolean;
 }
-const { lavoro, livello: Titolo = 'h3', naturale = false, priorita = false } = Astro.props;
+const { lavoro, livello: Titolo = 'h3', naturale = false, priorita = false, grande = false } = Astro.props;
 const d = lavoro.data;
 const foto = d.galleria[0].src;
 ---
 
-<article class:list={['lavoro', { 'lavoro--naturale': naturale }]}>
+<article class:list={['lavoro', { 'lavoro--naturale': naturale, 'lavoro--grande': grande }]}>
   <a href={u(urlRealizzazione(lavoro))}>
     {
       naturale ? (
         <Image src={foto} alt="" widths={larghezze(foto, [240, 360, 480, 640])} sizes={SIZES.mosaico} quality={60} priority={priorita} />
+      ) : grande ? (
+        <Image src={foto} alt="" widths={[480, 720, 960]} sizes={SIZES.lavoroGrande} width={960} height={1200} fit="cover" quality={68} />
       ) : (
         <Image src={foto} alt="" widths={[320, 480, 640]} sizes={SIZES.lavoro} width={640} height={800} fit="cover" quality={70} />
       )
@@ -55,6 +59,26 @@ const foto = d.galleria[0].src;
     aspect-ratio: auto;
     height: auto;
   }
+  /* In evidenza: su mobile una fascia orizzontale, da tablet riempie le sue quattro caselle. */
+  .lavoro--grande img {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 48rem) {
+    .lavoro--grande,
+    .lavoro--grande a {
+      height: 100%;
+    }
+    .lavoro--grande img {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .lavoro--grande .lavoro__titolo {
+      font-size: var(--titolo-3);
+    }
+    .lavoro--grande .lavoro__testo {
+      padding: 5rem 1.5rem 1.4rem;
+    }
+  }
   .lavoro__testo {
     position: absolute;
     inset: auto 0 0 0;
@@ -80,16 +104,16 @@ const foto = d.galleria[0].src;
   /* Schede strette (griglie a due colonne su mobile): testo più compatto.
      Nel mosaico, su mobile a una colonna, resta quello normale. */
   @media (max-width: 39.99rem) {
-    .lavoro:not(.lavoro--naturale) .lavoro__testo {
+    .lavoro:not(.lavoro--naturale):not(.lavoro--grande) .lavoro__testo {
       padding: 2.25rem 0.75rem 0.7rem;
     }
-    .lavoro:not(.lavoro--naturale) .lavoro__titolo {
+    .lavoro:not(.lavoro--naturale):not(.lavoro--grande) .lavoro__titolo {
       font-size: 0.9375rem;
     }
   }
   @media (hover: hover) {
     a:hover img {
-      transform: scale(1.05);
+      transform: scale(1.03);
     }
   }
   a:focus-visible {

@@ -16,7 +16,8 @@ const { famiglia } = Astro.props;
 const f = famiglia.data;
 const prodotti = await getProdotti(famiglia.id);
 // Le realizzazioni della famiglia sono quelle delle categorie coperte dai suoi prodotti.
-const lavori = await getRealizzazioni({ categorie: categorieDi(prodotti), limite: 4 });
+const tipi = categorieDi(prodotti);
+const lavori = await getRealizzazioni({ categorie: tipi, limite: 8 });
 // Con 2 o 4 schede due colonne (righe piene), altrimenti tre.
 const colonne = prodotti.length === 2 || prodotti.length === 4 ? 2 : 3;
 ---
@@ -33,22 +34,13 @@ const colonne = prodotti.length === 2 || prodotti.length === 4 ? 2 : 3;
     {f.intro.map((p) => <p class="sommario">{p}</p>)}
   </header>
 
-  <section class="sezione" aria-labelledby="prodotti-titolo">
-    <div class="contenitore">
-      <h2 id="prodotti-titolo" class="solo-lettori">Prodotti</h2>
-      <div class:list={['prodotti', `prodotti--${colonne}`]}>
-        {prodotti.map((p) => <SchedaProdotto prodotto={p} larga={colonne === 2} />)}
-      </div>
-    </div>
-  </section>
-
   {
     lavori.length > 0 && (
-      <section class="sezione sezione--grigia" aria-labelledby="lavori-titolo">
+      <section class="sezione lavori" aria-labelledby="lavori-titolo">
         <div class="contenitore">
           <div class="sezione__testa">
-            <h2 id="lavori-titolo">Realizzazioni</h2>
-            <a class="freccia" href={u('/realizzazioni/')}>Tutte le realizzazioni</a>
+            <h2 id="lavori-titolo">I lavori: {f.nome.toLowerCase()}</h2>
+            <a class="freccia" href={u(`/realizzazioni/#${tipi[0]}`)}>Tutti i lavori di questo tipo</a>
           </div>
           <div class="griglia">
             {lavori.map((l) => <SchedaRealizzazione lavoro={l} />)}
@@ -58,11 +50,20 @@ const colonne = prodotti.length === 2 || prodotti.length === 4 ? 2 : 3;
     )
   }
 
+  <section class="sezione sezione--grigia" aria-labelledby="prodotti-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa"><h2 id="prodotti-titolo">Cosa costruiamo</h2></div>
+      <div class:list={['prodotti', `prodotti--${colonne}`]}>
+        {prodotti.map((p) => <SchedaProdotto prodotto={p} larga={colonne === 2} />)}
+      </div>
+    </div>
+  </section>
+
   <Invito prodotto={f.nome} />
 </Base>
 
 <style>
-  .sezione:first-of-type {
+  .lavori {
     padding-top: var(--s-3);
   }
   /* Una colonna su mobile; da 640 px il numero di colonne deciso in base alle schede. */
