@@ -74,9 +74,9 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
       <div class="sezione__testa">
         <div>
           <h2 id="lavori-titolo">Lavori finiti, non rendering</h2>
-          <p>Finestre, grate, cancelli e portoni usciti dalla nostra officina. Sceglietene uno e partiamo da lì.</p>
+          <p class="lavori__intro">Finestre, grate, cancelli e portoni usciti dalla nostra officina. Sceglietene uno e partiamo da lì.</p>
         </div>
-        <a class="freccia" href={u('/realizzazioni/')}>Tutte le {tuttiILavori.length} realizzazioni</a>
+        <a class="freccia" href={u('/realizzazioni/')}>Guarda le nostre realizzazioni</a>
       </div>
       <div class="mosaico">
         {lavori.map((l, i) => <SchedaRealizzazione lavoro={l} grande={i === 0} />)}
@@ -95,37 +95,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     </div>
   </section>
 
-  <section class="sezione sezione--grigia" aria-labelledby="ponzio-titolo">
-    <div class="contenitore ponzio">
-      <div class="ponzio__testo">
-        <img src={logoAreaPonzio.src} alt="Area Ponzio" width="233" height="46" loading="lazy" decoding="async" />
-        <h2 id="ponzio-titolo">Uno showroom Ponzio accanto all’officina</h2>
-        <p class="sommario">
-          Costruiamo i nostri infissi con i sistemi in alluminio Ponzio. In Area Ponzio li vedete montati, li aprite e li
-          chiudete prima di scegliere.
-        </p>
-        <div class="azioni">
-          <a class="bottone" href={u('/area-ponzio/')}>Scopri Area Ponzio</a>
-          <a class="bottone bottone--secondario" href={u('/news/')}>Tutte le news</a>
-        </div>
-      </div>
-      <div class="ponzio__news">
-        <Image
-          src={fotoShowroom}
-          alt="Showroom Area Ponzio: una portafinestra in alluminio scuro esposta sotto l’insegna Ponzio"
-          width={370}
-          height={436}
-          densities={[1]}
-          quality={75}
-        />
-        <div>
-          {notizie.map((n) => <SchedaNotizia notizia={n} />)}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione" aria-labelledby="famiglie-titolo">
+  <section class="sezione sezione--grigia" aria-labelledby="famiglie-titolo">
     <div class="contenitore">
       <div class="sezione__testa">
         <div>
@@ -151,6 +121,36 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="ponzio-titolo">
+    <div class="contenitore ponzio">
+      <div class="ponzio__testo">
+        <img src={logoAreaPonzio.src} alt="Area Ponzio" width="233" height="46" loading="lazy" decoding="async" />
+        <h2 id="ponzio-titolo">Uno showroom Ponzio accanto all’officina</h2>
+        <p class="sommario">
+          Costruiamo i nostri infissi con i sistemi in alluminio Ponzio. In Area Ponzio li vedete montati, li aprite e li
+          chiudete prima di scegliere.
+        </p>
+        <div class="azioni">
+          <a class="bottone" href={u('/area-ponzio/')}>Scopri Area Ponzio</a>
+          <a class="bottone bottone--secondario" href={u('/news/')}>Tutte le news</a>
+        </div>
+      </div>
+      <div class="ponzio__news">
+        <Image
+          src={fotoShowroom}
+          alt="Showroom Area Ponzio: una portafinestra in alluminio scuro esposta sotto l’insegna Ponzio"
+          width={370}
+          height={436}
+          densities={[1]}
+          quality={75}
+        />
+        <div>
+          {notizie.map((n) => <SchedaNotizia notizia={n} />)}
+        </div>
       </div>
     </div>
   </section>
@@ -259,6 +259,13 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
   /* Lavori in evidenza: mosaico fitto, il primo occupa quattro caselle. */
   .lavori {
     padding-top: var(--s-4);
+  }
+  /* Su desktop la frase introduttiva resta su una riga. */
+  @media (min-width: 64rem) {
+    .lavori .lavori__intro {
+      max-width: none;
+      white-space: nowrap;
+    }
   }
   .mosaico {
     display: grid;

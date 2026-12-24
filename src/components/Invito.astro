@@ -42,7 +42,7 @@ const {
         <a class="bottone bottone--chiaro" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
       </div>
       <p class="invito__nota">
-        Telefono {azienda.telefono.visibile} · Email {azienda.email}<br />{azienda.orari.testo}
+        {azienda.orari.testo}
       </p>
       {rimandoAiLavori && <p><a class="invito__lavori freccia" href={u('/realizzazioni/')}>Guarda le realizzazioni</a></p>}
     </div>

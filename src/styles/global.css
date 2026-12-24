@@ -355,6 +355,40 @@ ol[role='list'] {
 .prosa li + li {
   margin-top: 0.4em;
 }
+/* Tabelle nei testi: righe separate, intestazione evidente, prima colonna come etichetta. */
+.prosa table {
+  width: 100%;
+  margin-top: 1.5em;
+  border-collapse: collapse;
+  font-size: var(--testo-s);
+  line-height: 1.45;
+}
+.prosa th,
+.prosa td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--grigio-bordo);
+  text-align: left;
+  vertical-align: top;
+}
+.prosa thead th {
+  background: var(--nero);
+  color: var(--bianco);
+  font-weight: 500;
+  border-bottom: 0;
+}
+.prosa tbody td:first-child {
+  color: var(--nero);
+  font-weight: 500;
+}
+.prosa tbody tr:nth-child(even) {
+  background: var(--grigio-chiaro);
+}
+@media (max-width: 30rem) {
+  .prosa th,
+  .prosa td {
+    padding: 0.6rem 0.5rem;
+  }
+}
 .prosa strong {
   font-weight: 600;
   color: var(--nero);

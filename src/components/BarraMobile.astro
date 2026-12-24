@@ -15,12 +15,12 @@ const { prodotto } = Astro.props;
   <a class="barra__voce" href={telHref} aria-label={`Chiama il numero ${azienda.telefono.visibile}`}>
     <Icona nome="telefono" /> Chiama
   </a>
-  <a class="barra__voce" href={u('/realizzazioni/')}>
-    <Icona nome="foto" /> Lavori
-  </a>
   <LinkContatto prodotto={prodotto} class="barra__voce barra__voce--accento">
     <Icona nome="busta" /> Preventivo
   </LinkContatto>
+  <a class="barra__voce" href={u('/realizzazioni/')}>
+    <Icona nome="foto" /> Lavori
+  </a>
 </nav>
 
 <style>
@@ -33,7 +33,7 @@ const { prodotto } = Astro.props;
       inset: auto 0 0 0;
       z-index: 60;
       display: grid;
-      grid-template-columns: 1fr 1fr 1.25fr;
+      grid-template-columns: 1fr 1.25fr 1fr;
       padding-bottom: env(safe-area-inset-bottom, 0px);
       background: var(--nero);
     }
