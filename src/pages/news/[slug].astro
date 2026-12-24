@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import SchedaNotizia from '../../components/SchedaNotizia.astro';
+import Invito from '../../components/Invito.astro';
+import { getNotizie, urlNotizia, type Notizia } from '../../lib/contenuti';
+import { larghezze } from '../../lib/immagini';
+import { article } from '../../lib/schema';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getNotizie()).map((notizia) => ({ params: { slug: notizia.id }, props: { notizia } }));
+}
+interface Props {
+  notizia: Notizia;
+}
+const { notizia } = Astro.props;
+const d = notizia.data;
+const { Content } = await render(notizia);
+const altre = (await getNotizie()).filter((n) => n.id !== notizia.id).slice(0, 3);
+const data = d.data.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base
+  title={d.titolo}
+  description={d.descrizione}
+  immagine={d.immagine}
+  briciole={[
+    { label: 'News', href: '/news/' },
+    { label: d.titolo, href: urlNotizia(notizia) },
+  ]}
+>
+  <JsonLd slot="head" dati={article({ titolo: d.titolo, descrizione: d.descrizione, data: d.data, url: new URL(Astro.url.pathname, Astro.site).href })} />
+
+  <article class="contenitore articolo">
+    <header>
+      <p class="data"><time datetime={d.data.toISOString().slice(0, 10)}>{data}</time></p>
+      <h1>{d.titolo}</h1>
+    </header>
+    {
+      d.immagine && (
+        <Image src={d.immagine} alt={d.altImmagine ?? ''} widths={larghezze(d.immagine, [400, 640, 800])} sizes="(min-width: 48rem) 42rem, 100vw" quality={72} priority />
+      )
+    }
+    <div class="prosa">
+      <Content />
+    </div>
+    <p><a class="bottone bottone--secondario" href={u('/area-ponzio/')}>Scopri Area Ponzio</a></p>
+  </article>
+
+  <section class="sezione sezione--grigia" aria-labelledby="altre-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa">
+        <h2 id="altre-titolo">Altre notizie</h2>
+        <a class="freccia" href={u('/news/')}>Tutte le news</a>
+      </div>
+      {altre.map((n) => <SchedaNotizia notizia={n} />)}
+    </div>
+  </section>
+
+  <Invito />
+</Base>
+
+<style>
+  .articolo {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    padding-block: var(--s-4) var(--s-5);
+  }
+  .data {
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  h1 {
+    max-width: 22ch;
+    margin-top: var(--s-1);
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  }
+  .articolo img {
+    width: 100%;
+    max-width: var(--larghezza-testo);
+    background: var(--grigio-chiaro);
+  }
+</style>

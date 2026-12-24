@@ -6,6 +6,7 @@ export type Famiglia = CollectionEntry<'famiglie'>;
 export type Prodotto = CollectionEntry<'prodotti'>;
 export type Realizzazione = CollectionEntry<'realizzazioni'>;
 export type Guida = CollectionEntry<'guide'>;
+export type Notizia = CollectionEntry<'notizie'>;
 
 const perOrdine = <T extends { data: { ordine: number } }>(a: T, b: T) => a.data.ordine - b.data.ordine;
 
@@ -14,6 +15,7 @@ export const urlFamiglia = (id: string) => `/${id}/`;
 export const urlProdotto = (p: Prodotto) => `/${p.data.famiglia}/${p.id}/`;
 export const urlRealizzazione = (l: Realizzazione) => `/realizzazioni/${l.id}/`;
 export const urlGuida = (g: Guida) => `/guide/${g.id}/`;
+export const urlNotizia = (n: Notizia) => `/news/${n.id}/`;
 
 export async function getFamiglie(): Promise<Famiglia[]> {
   return (await getCollection('famiglie')).sort(perOrdine);
@@ -81,4 +83,9 @@ export async function prodottoDellaRealizzazione(lavoro: Realizzazione): Promise
 
 export async function getGuide(): Promise<Guida[]> {
   return (await getCollection('guide')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+}
+
+/** Notizie, dalla più recente. */
+export async function getNotizie(limite?: number): Promise<Notizia[]> {
+  return (await getCollection('notizie')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, limite);
 }

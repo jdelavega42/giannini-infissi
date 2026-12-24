@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import SchedaNotizia from '../../components/SchedaNotizia.astro';
+import Invito from '../../components/Invito.astro';
+import { getGuide, getNotizie, urlGuida } from '../../lib/contenuti';
+import { u } from '../../lib/url';
+
+const notizie = await getNotizie();
+const guide = await getGuide();
+---
+
+<Base
+  title="News: Ponzio, Area Ponzio e novità dall’officina"
+  description="Le notizie di Giannini Infissi: lo showroom Area Ponzio a Roma, le campagne Ponzio in tv e in radio, i sistemi in alluminio con cui costruiamo gli infissi."
+  briciole={[{ label: 'News', href: '/news/' }]}
+>
+  <header class="contenitore testata-pagina">
+    <h1>News</h1>
+    <p class="sommario">Ponzio, lo showroom Area Ponzio e le novità dalla nostra officina.</p>
+  </header>
+
+  <div class="contenitore elenco">
+    {notizie.map((n) => <SchedaNotizia notizia={n} livello="h2" />)}
+  </div>
+
+  <section class="sezione sezione--grigia" aria-labelledby="guide-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa">
+        <div>
+          <h2 id="guide-titolo">Guide</h2>
+          <p>Risposte chiare alle domande che ci sentiamo fare più spesso.</p>
+        </div>
+        <a class="freccia" href={u('/guide/')}>Tutte le guide</a>
+      </div>
+      <ul class="guide" role="list">
+        {guide.map((g) => <li><a class="freccia" href={u(urlGuida(g))}>{g.data.titolo}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Invito />
+</Base>
+
+<style>
+  .elenco {
+    max-width: 58rem;
+    margin-inline: 0 auto;
+    padding-bottom: var(--s-5);
+  }
+  .contenitore.elenco {
+    margin-inline: auto;
+    max-width: calc(var(--larghezza) + 2 * var(--margine));
+  }
+</style>

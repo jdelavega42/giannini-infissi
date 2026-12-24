@@ -53,6 +53,14 @@ const { title, description, immagine, briciole, prodotto, noindex } = Astro.prop
     <slot name="head" />
   </head>
   <body>
+    <!-- Blocca il trascinamento delle immagini e dei link che le contengono, anche nei browser
+         che ignorano la regola CSS. -->
+    <script is:inline>
+      document.addEventListener('dragstart', (e) => {
+        const t = e.target;
+        if (t instanceof Element && (t.closest('img') || t.closest('a')?.querySelector('img'))) e.preventDefault();
+      });
+    </script>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto" tabindex="-1">

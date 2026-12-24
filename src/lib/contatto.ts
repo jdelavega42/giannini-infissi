@@ -9,11 +9,14 @@ export interface LavoroDiRiferimento {
   url: string;
 }
 
+/** «Porte blindate» → «porte blindate», lasciando intatti i nomi propri e le sigle che seguono. */
+const minuscolaIniziale = (testo: string) => testo.charAt(0).toLowerCase() + testo.slice(1);
+
 const righePreventivo = (prodotto?: string) => [
   'Buongiorno,',
   'vorrei un preventivo.',
   '',
-  `- Cosa mi serve: ${prodotto ? prodotto.toLowerCase() : ''}`,
+  `- Cosa mi serve: ${prodotto ? minuscolaIniziale(prodotto) : ''}`,
   '- Quanti pezzi (anche a occhio): ',
   '- Misure indicative: ',
   '- Dove: casa / negozio / condominio',
@@ -63,10 +66,10 @@ export function mailtoHref(
     oggetto = `Vorrei un lavoro come: ${lavoro.titolo}`;
     righe = righeLavoro(lavoro);
   } else if (tipo === 'preventivo') {
-    oggetto = prodotto ? `Richiesta preventivo: ${prodotto.toLowerCase()}` : 'Richiesta preventivo';
+    oggetto = prodotto ? `Richiesta preventivo: ${minuscolaIniziale(prodotto)}` : 'Richiesta preventivo';
     righe = righePreventivo(prodotto);
   } else {
-    oggetto = prodotto ? `Richiesta informazioni: ${prodotto.toLowerCase()}` : 'Richiesta informazioni';
+    oggetto = prodotto ? `Richiesta informazioni: ${minuscolaIniziale(prodotto)}` : 'Richiesta informazioni';
     righe = RIGHE_INFO;
   }
   return `mailto:${azienda.email}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(righe.join('\r\n'))}`;

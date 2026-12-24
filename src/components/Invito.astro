@@ -12,6 +12,8 @@ interface Props {
   prodotto?: string;
   /** Realizzazione da cui parte la richiesta. */
   lavoro?: LavoroDiRiferimento;
+  /** Tipo di email: preventivo (predefinito) o semplice richiesta di informazioni. */
+  tipo?: 'preventivo' | 'informazioni';
   /** Etichetta del pulsante principale. */
   azione?: string;
   /** Mostra anche il rimando alle realizzazioni (da togliere dove si è già lì). */
@@ -22,6 +24,7 @@ const {
   testo = 'Diteci quale, la zona e le misure indicative: vi rispondiamo con un preventivo.',
   prodotto,
   lavoro,
+  tipo = 'preventivo',
   azione = 'Scrivi per un preventivo',
   rimandoAiLavori = true,
 } = Astro.props;
@@ -35,7 +38,7 @@ const {
     </div>
     <div>
       <div class="azioni">
-        <LinkContatto prodotto={prodotto} lavoro={lavoro} class="bottone"><Icona nome="busta" /> {azione}</LinkContatto>
+        <LinkContatto tipo={tipo} prodotto={prodotto} lavoro={lavoro} class="bottone"><Icona nome="busta" /> {azione}</LinkContatto>
         <a class="bottone bottone--chiaro" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
       </div>
       <p class="invito__nota">

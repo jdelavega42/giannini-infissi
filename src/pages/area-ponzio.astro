@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
+import LinkContatto from '../components/LinkContatto.astro';
+import SchedaNotizia from '../components/SchedaNotizia.astro';
+import SchedaProdotto from '../components/SchedaProdotto.astro';
+import Invito from '../components/Invito.astro';
+import { azienda, indirizzoCompleto } from '../config/azienda';
+import { getNotizie, getProdotti } from '../lib/contenuti';
+import { telHref } from '../lib/contatto';
+import { u } from '../lib/url';
+import logoAreaPonzio from '../assets/partner/area-ponzio.svg';
+import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
+
+const notizie = await getNotizie(3);
+const infissi = await getProdotti('infissi');
+const VISITA = 'Visita allo showroom Area Ponzio';
+---
+
+<Base
+  title="Area Ponzio a Roma: lo showroom degli infissi Ponzio"
+  description={`Lo showroom Area Ponzio di ${azienda.marchio} a ${azienda.indirizzo.citta}: finestre, scorrevoli e persiane in alluminio Ponzio da vedere e provare, accanto all’officina di ${azienda.indirizzo.via}.`}
+  immagine={fotoShowroom}
+  briciole={[{ label: 'Area Ponzio', href: '/area-ponzio/' }]}
+>
+  <header class="contenitore testata">
+    <div>
+      <img class="marchio" src={logoAreaPonzio.src} alt="Area Ponzio" width="233" height="46" />
+      <h1>Area Ponzio a Roma: lo showroom dei nostri infissi</h1>
+      <p class="sommario">
+        Accanto all’officina di {azienda.indirizzo.via} c’è uno spazio dove i serramenti Ponzio si vedono montati, si aprono e si
+        chiudono. È il modo più semplice per scegliere.
+      </p>
+      <div class="azioni">
+        <LinkContatto tipo="informazioni" prodotto={VISITA} class="bottone"><Icona nome="busta" /> Prenota una visita</LinkContatto>
+        <a class="bottone bottone--secondario" href={telHref}><Icona nome="telefono" /> Chiama {azienda.telefono.visibile}</a>
+      </div>
+    </div>
+    <Image src={fotoShowroom} alt="Interno dello showroom Area Ponzio: una portafinestra in alluminio scuro esposta sotto l’insegna Ponzio" width={370} height={436} densities={[1]} quality={75} priority />
+  </header>
+
+  <section class="sezione sezione--grigia">
+    <div class="contenitore colonne">
+      <div class="prosa">
+        <h2>Cos’è un’Area Ponzio</h2>
+        <p>
+          Area Ponzio è lo showroom che abbiamo aperto al pubblico nel luglio 2018, nella nostra sede di produzione. Qui i
+          sistemi in alluminio Ponzio non sono in fotografia: sono montati, e si possono provare.
+        </p>
+        <p>
+          In showroom si capisce quello che un catalogo non spiega: quanto è sottile un profilo, come scorre un’anta, che
+          differenza fa una finitura alla luce. E chi vi accompagna è chi poi costruisce il vostro infisso.
+        </p>
+
+        <h2>Chi è Ponzio</h2>
+        <p>
+          Ponzio progetta e produce da oltre 70 anni sistemi in alluminio ad alta efficienza energetica per l’architettura:
+          finestre, porte, facciate. È nota per l’ampiezza della gamma di finiture ed è associata a GBC Italia,
+          l’organizzazione che cura l’adattamento del marchio LEED alla realtà italiana.
+        </p>
+        <p>
+          Noi lavoriamo i suoi profili nella nostra officina: li tagliamo, li assembliamo, montiamo vetri e ferramenta e
+          posiamo il serramento finito.
+        </p>
+
+        <h2>Cosa trovate</h2>
+        <ul>
+          <li><strong>Finestre e portefinestre a battente</strong>, delle serie NT e WS, con e senza taglio termico.</li>
+          <li><strong>Scorrevoli</strong>, delle serie SL e SS, anche a taglio termico.</li>
+          <li>
+            <strong>Persiane in alluminio</strong>: con telaio, rustiche, alla genovese e alla toscana, scorrevoli, scuroni e
+            la persiana di sicurezza.
+          </li>
+          <li><strong>Finiture, maniglie e accessori</strong> da confrontare dal vivo.</li>
+        </ul>
+      </div>
+
+      <aside class="visita" aria-labelledby="visita-titolo">
+        <h2 id="visita-titolo">Venite a trovarci</h2>
+        <dl>
+          <div><dt>Dove</dt><dd>{indirizzoCompleto}</dd></div>
+          <div><dt>Quando</dt><dd>{azienda.orari.testo}<br />{azienda.orari.chiusura}</dd></div>
+          <div><dt>Telefono</dt><dd><a href={telHref}>{azienda.telefono.visibile}</a></dd></div>
+        </dl>
+        <p>Conviene avvisarci prima, così qualcuno è libero di seguirvi.</p>
+        <a class="freccia" href={u('/contatti/')}>Come raggiungerci</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="prodotti-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa">
+        <div>
+          <h2 id="prodotti-titolo">Gli infissi che costruiamo con Ponzio</h2>
+          <p>In showroom li vedete finiti; qui trovate come sono fatti.</p>
+        </div>
+      </div>
+      <div class="prodotti">
+        {infissi.map((p) => <SchedaProdotto prodotto={p} larga />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--grigia" aria-labelledby="news-titolo">
+    <div class="contenitore">
+      <div class="sezione__testa">
+        <h2 id="news-titolo">Notizie su Ponzio e Area Ponzio</h2>
+        <a class="freccia" href={u('/news/')}>Tutte le news</a>
+      </div>
+      {notizie.map((n) => <SchedaNotizia notizia={n} />)}
+    </div>
+  </section>
+
+  <Invito
+    titolo="Prima di scegliere, venite a vedere"
+    testo="Scriveteci o chiamateci per fissare una visita allo showroom: vi mostriamo i serramenti e parliamo del vostro lavoro."
+    azione="Prenota una visita"
+    tipo="informazioni"
+    prodotto={VISITA}
+  />
+</Base>
+
+<style>
+  .testata {
+    display: grid;
+    gap: var(--s-4);
+    align-items: center;
+    padding-block: var(--s-3) var(--s-4);
+  }
+  .testata > div {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+  }
+  .marchio {
+    width: 12rem;
+    height: auto;
+  }
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  }
+  .testata > img {
+    width: 100%;
+    max-width: 23rem;
+  }
+  @media (min-width: 56rem) {
+    .testata {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .testata > img {
+      justify-self: end;
+    }
+  }
+  .colonne {
+    display: grid;
+    gap: var(--s-4) var(--s-5);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .colonne {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+  .prosa > h2:first-child {
+    margin-top: 0;
+  }
+  .visita {
+    padding: var(--s-3);
+    background: var(--bianco);
+    border-top: 3px solid var(--accento);
+  }
+  .visita h2 {
+    font-size: var(--titolo-3);
+  }
+  .visita dl {
+    margin: var(--s-2) 0;
+  }
+  .visita dl > div {
+    padding-block: var(--s-1);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  dt {
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  dd {
+    margin: 0;
+    color: var(--nero);
+  }
+  .visita dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+  }
+  .visita p {
+    margin-bottom: var(--s-1);
+    font-size: var(--testo-s);
+    color: var(--grigio-testo);
+  }
+  .prodotti {
+    display: grid;
+    gap: var(--s-4) var(--s-3);
+  }
+  @media (min-width: 40rem) {
+    .prodotti {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

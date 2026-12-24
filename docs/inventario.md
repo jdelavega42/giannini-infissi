@@ -15,7 +15,7 @@ Serve a due cose: sapere da dove viene ogni contenuto dell'anteprima e preparare
 | `/prodotto/sl-600-evo-freddo/`, `/prodotto/sl-600-tt-evo/`, `/prodotto/sl-600-tt-evozero/`, `/prodotto/ss-1300-tt/`, `/prodotto/sl-1600-tt/` | Schede tecniche Ponzio: non copiate | `/infissi/scorrevoli/` |
 | `/categoria-prodotto/persiane/` | Tipologie di persiana in alluminio (con telaio, rustica, genovese, toscana, scorrevole, scudo, scurone) | `/infissi/persiane-avvolgibili-zanzariere/` |
 | `/prodotto/persiana-con-telaio/` … `/prodotto/scurone/` (9 schede) | Descrizione delle tipologie | `/infissi/persiane-avvolgibili-zanzariere/` |
-| `/ponzio100/`, `/categoria-prodotto/ponzio-100/`, `/prodotto/bs/`, `/prodotto/gl/`, `/prodotto/lx/` | Schede Ponzio 100: non copiate | `/infissi/finestre-alluminio/` |
+| `/ponzio100/`, `/categoria-prodotto/ponzio-100/`, `/prodotto/bs/`, `/prodotto/gl/`, `/prodotto/lx/` | Schede Ponzio 100: non copiate | `/area-ponzio/` |
 | `/categoria-prodotto/ferro/` e 16 schede (`/prodotto/4f-af/`, `/prodotto/4f1/`, `/prodotto/4f2/`, `/prodotto/ebe-65/`, `/prodotto/ebe-75/`, `/prodotto/ebe-85/`, `/prodotto/ebe-85-as/`, `/prodotto/ebe-af/`, `/prodotto/ebe-ml/`, `/prodotto/ebe-style/`, `/prodotto/ht-infinities/`, `/prodotto/os2-65/`, `/prodotto/os2-75/`, `/prodotto/sa-15/`, `/prodotto/sa-20/`, `/prodotto/sa-af/`) | Sistemi di profili in acciaio: solo il fatto che l'azienda li lavora | `/ferro/` |
 | `/infissi-in-pvc/` | Testo (vantaggi, fattori di prezzo), 2 foto | `/infissi/pvc/` |
 | `/avvolgibili/` | Quattro tipi di avvolgibile con profili e pesi | `/infissi/persiane-avvolgibili-zanzariere/` |
@@ -32,11 +32,15 @@ Serve a due cose: sapere da dove viene ogni contenuto dell'anteprima e preparare
 | `/i-nostri-lavori-vetrine-e-portoni-condominiali/` | 2 foto | `/ferro/vetrine-portoni-condominiali/` |
 | `/i-nostri-lavori-zanzariere/` | 2 foto | `/infissi/persiane-avvolgibili-zanzariere/` |
 | `/i-nostri-lavori-persiane-in-ferro/` | 3 foto | `/sicurezza/persiane-in-ferro/` |
-| `/apertura-nuovo-showroom-area-ponzio/` | Notizia dell'apertura (12 luglio 2018), 1 foto | `/azienda/` |
+| `/apertura-nuovo-showroom-area-ponzio/` | Notizia dell'apertura (12 luglio 2018), 1 foto. Riscritta | `/news/apertura-showroom-area-ponzio/`, `/area-ponzio/` |
 | `/contatti/` | Indirizzo, telefono, email, orari | `/contatti/` |
 | `/informativa-privacy-e-cookie/` | Non migrata: testo nuovo | `/privacy/` |
-| `/news/`, `/category/generale/` | Archivio: non migrato | `/guide/` |
-| `/spot-mediaset/`, `/spot-avanti-un-altro/`, `/spot-rds/`, `/ponzio-casa-sicura/`, `/news-ecobonus/` | Articoli del 2018: non migrati | `/guide/` |
+| `/news/`, `/category/generale/` | Archivio | `/news/` |
+| `/spot-mediaset/` | Articolo del 29 novembre 2018, riscritto; 1 immagine della campagna Ponzio | `/news/ponzio-spot-champions-league/` |
+| `/spot-avanti-un-altro/` | Articolo del 30 aprile 2018, riscritto; immagine non usata (ritrae il conduttore) | `/news/ponzio-avanti-un-altro/` |
+| `/spot-rds/` | Articolo del 30 aprile 2018, riscritto con la data della campagna (17 settembre 2018); immagine non usata (logo RDS, 303 px) | `/news/ponzio-radio-rds/` |
+| `/ponzio-casa-sicura/` | Articolo del 30 aprile 2018, riscritto; 1 immagine della campagna Ponzio | `/news/ponzio-casa-sicura/`, `/area-ponzio/` |
+| `/news-ecobonus/` | Non migrato: le regole sulle detrazioni cambiano e vanno fornite dal cliente | `/news/` |
 | `/finanziamenti-personalizzati-per-ogni-esigenza/` | Non migrata: le condizioni vanno fornite dal cliente | `/contatti/` (da confermare) |
 
 Le sette vecchie pagine `/i-nostri-lavori-…/` vanno reindirizzate alla pagina prodotto o famiglia corrispondente, che mostra i lavori di quel tipo: un reindirizzamento verso `/realizzazioni/#…` perderebbe la parte dopo il cancelletto e le farebbe confluire tutte sullo stesso indirizzo.

@@ -19,10 +19,11 @@ export type IdFamiglia = (typeof idFamiglie)[number];
 
 export const menu = [
   { label: 'Realizzazioni', href: '/realizzazioni/' },
+  { label: 'Area Ponzio', href: '/area-ponzio/' },
   { label: 'Infissi', href: '/infissi/' },
   { label: 'Sicurezza', href: '/sicurezza/' },
   { label: 'Ferro e condomini', href: '/ferro/' },
   { label: 'Azienda', href: '/azienda/' },
-  { label: 'Guide', href: '/guide/' },
+  { label: 'News', href: '/news/' },
   { label: 'Contatti', href: '/contatti/' },
 ];

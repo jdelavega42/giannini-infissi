@@ -54,7 +54,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
 <script>
   const pulsante = document.querySelector<HTMLAnchorElement>('[data-menu]');
   const pannello = document.getElementById('menu-principale');
-  const stretto = window.matchMedia('(max-width: 63.99rem)');
+  const stretto = window.matchMedia('(max-width: 74.99rem)');
 
   if (pulsante && pannello) {
     const imposta = (aperto: boolean) => {
@@ -214,7 +214,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
     transform: translateY(calc(-0.5rem + 1px)) rotate(-45deg);
   }
 
-  @media (max-width: 63.99rem) {
+  @media (max-width: 74.99rem) {
     .testata__riga {
       gap: var(--s-1);
     }

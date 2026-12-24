@@ -1,0 +1,51 @@
+---
+// Voce di un elenco di notizie: data, titolo con link, riassunto.
+import { urlNotizia, type Notizia } from '../lib/contenuti';
+import { u } from '../lib/url';
+
+interface Props {
+  notizia: Notizia;
+  livello?: 'h2' | 'h3';
+}
+const { notizia, livello: Titolo = 'h3' } = Astro.props;
+const d = notizia.data;
+const data = d.data.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<article class="notizia">
+  <p class="notizia__data"><time datetime={d.data.toISOString().slice(0, 10)}>{data}</time></p>
+  <Titolo class="notizia__titolo"><a href={u(urlNotizia(notizia))}>{d.titolo}</a></Titolo>
+  <p>{d.sintesi}</p>
+</article>
+
+<style>
+  .notizia {
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--grigio-bordo);
+  }
+  .notizia__data {
+    font-size: var(--testo-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grigio-testo);
+  }
+  .notizia__titolo {
+    font-size: var(--titolo-3);
+    font-weight: 500;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--nero);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accento);
+    text-decoration: underline;
+  }
+  p:last-child {
+    max-width: var(--larghezza-testo);
+    color: var(--grigio-testo);
+  }
+</style>

@@ -8,8 +8,9 @@ import Partner from '../components/Partner.astro';
 import Invito from '../components/Invito.astro';
 import DatiAzienda from '../components/DatiAzienda.astro';
 import { azienda, linkRecensioni, squadra } from '../config/azienda';
+import SchedaNotizia from '../components/SchedaNotizia.astro';
 import { categorie, idCategorie } from '../config/catalogo';
-import { getFamiglie, getProdotti, getRealizzazioni, getRealizzazioniHome, urlFamiglia, urlProdotto } from '../lib/contenuti';
+import { getFamiglie, getProdotti, getNotizie, getRealizzazioni, getRealizzazioniHome, urlFamiglia, urlProdotto } from '../lib/contenuti';
 import { SIZES } from '../lib/immagini';
 import { telHref } from '../lib/contatto';
 import { u } from '../lib/url';
@@ -17,6 +18,7 @@ import apertura from '../assets/img/scorrevole-alluminio-nero-terrazzo.jpg';
 import fotoShowroom from '../assets/img/showroom-area-ponzio.jpg';
 import logoGoogle from '../assets/img/google-recensioni.svg';
 import stelleGoogle from '../assets/img/stelle-google.svg';
+import logoAreaPonzio from '../assets/partner/area-ponzio.svg';
 
 const famiglie = await getFamiglie();
 const prodotti = await getProdotti();
@@ -25,6 +27,7 @@ const tuttiILavori = await getRealizzazioni();
 const tipi = idCategorie
   .map((id) => ({ id, nome: categorie[id], quanti: tuttiILavori.filter((l) => l.data.categoria === id).length }))
   .filter((t) => t.quanti > 0);
+const notizie = await getNotizie(2);
 const anni = new Date().getFullYear() - azienda.annoFondazione;
 ---
 
@@ -92,7 +95,37 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     </div>
   </section>
 
-  <section class="sezione sezione--grigia" aria-labelledby="famiglie-titolo">
+  <section class="sezione sezione--grigia" aria-labelledby="ponzio-titolo">
+    <div class="contenitore ponzio">
+      <div class="ponzio__testo">
+        <img src={logoAreaPonzio.src} alt="Area Ponzio" width="233" height="46" loading="lazy" decoding="async" />
+        <h2 id="ponzio-titolo">Uno showroom Ponzio accanto all’officina</h2>
+        <p class="sommario">
+          Costruiamo i nostri infissi con i sistemi in alluminio Ponzio. In Area Ponzio li vedete montati, li aprite e li
+          chiudete prima di scegliere.
+        </p>
+        <div class="azioni">
+          <a class="bottone" href={u('/area-ponzio/')}>Scopri Area Ponzio</a>
+          <a class="bottone bottone--secondario" href={u('/news/')}>Tutte le news</a>
+        </div>
+      </div>
+      <div class="ponzio__news">
+        <Image
+          src={fotoShowroom}
+          alt="Showroom Area Ponzio: una portafinestra in alluminio scuro esposta sotto l’insegna Ponzio"
+          width={370}
+          height={436}
+          densities={[1]}
+          quality={75}
+        />
+        <div>
+          {notizie.map((n) => <SchedaNotizia notizia={n} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="famiglie-titolo">
     <div class="contenitore">
       <div class="sezione__testa">
         <div>
@@ -122,7 +155,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     </div>
   </section>
 
-  <section class="sezione" aria-labelledby="azienda-titolo">
+  <section class="sezione sezione--grigia" aria-labelledby="azienda-titolo">
     <div class="contenitore azienda">
       <div>
         <h2 id="azienda-titolo">Un’officina di famiglia, dal {azienda.annoFondazione}</h2>
@@ -138,18 +171,10 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         </dl>
         <a class="freccia" href={u('/azienda/')}>La nostra storia</a>
       </div>
-      <Image
-        src={fotoShowroom}
-        alt="Showroom Area Ponzio: una portafinestra in alluminio scuro esposta sotto l’insegna Ponzio"
-        width={370}
-        height={436}
-        densities={[1]}
-        quality={75}
-      />
     </div>
   </section>
 
-  <section class="sezione sezione--grigia" aria-labelledby="recensioni-titolo">
+  <section class="sezione" aria-labelledby="recensioni-titolo">
     <div class="contenitore recensioni">
       <h2 id="recensioni-titolo">La parola ai clienti</h2>
       {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
@@ -258,6 +283,36 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     margin-top: var(--s-3);
   }
 
+  /* Area Ponzio: testo e inviti a sinistra, foto dello showroom e ultime notizie a destra. */
+  .ponzio {
+    display: grid;
+    gap: var(--s-4) var(--s-5);
+    align-items: start;
+  }
+  .ponzio__testo {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+  }
+  .ponzio__testo > img {
+    width: 12rem;
+    height: auto;
+  }
+  .ponzio__news {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .ponzio__news > img {
+    width: 100%;
+    max-height: 18rem;
+    object-fit: cover;
+  }
+  @media (min-width: 56rem) {
+    .ponzio {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+
   /* Famiglie: tre colonne di solo testo, con i link ai prodotti. */
   .famiglie {
     display: grid;
@@ -305,31 +360,10 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
   }
 
   .azienda {
-    display: grid;
-    gap: var(--s-4);
-    align-items: center;
+    max-width: 52rem;
   }
   .azienda h2 {
     margin-bottom: var(--s-3);
-  }
-  .azienda img {
-    width: 100%;
-    max-width: 23rem;
-  }
-  @media (max-width: 55.99rem) {
-    .azienda img {
-      max-width: none;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-  }
-  @media (min-width: 56rem) {
-    .azienda {
-      grid-template-columns: 1.4fr 1fr;
-    }
-    .azienda img {
-      justify-self: end;
-    }
   }
   .numeri {
     display: grid;

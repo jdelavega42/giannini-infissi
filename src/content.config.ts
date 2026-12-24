@@ -72,4 +72,17 @@ const guide = defineCollection({
   }),
 });
 
-export const collections = { famiglie, prodotti, realizzazioni, guide };
+const notizie = defineCollection({
+  loader: glob({ base: './src/content/notizie', pattern: '**/*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      titolo: z.string(),
+      descrizione: z.string().max(170),
+      sintesi: z.string(),
+      data: z.coerce.date(),
+      immagine: image().optional(),
+      altImmagine: z.string().optional(),
+    }),
+});
+
+export const collections = { famiglie, prodotti, realizzazioni, guide, notizie };

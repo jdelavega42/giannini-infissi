@@ -36,6 +36,7 @@ const anno = new Date().getFullYear();
       <h2>Menu</h2>
       <ul role="list">
         {menu.map((voce) => <li><a href={u(voce.href)}>{voce.label}</a></li>)}
+        <li><a href={u('/guide/')}>Guide</a></li>
         <li><a href={u('/privacy/')}>Informativa privacy</a></li>
       </ul>
     </nav>
