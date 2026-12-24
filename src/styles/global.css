@@ -66,6 +66,12 @@
 *::after {
   box-sizing: border-box;
 }
+/* I salti alle ancore scorrono in modo dolce, per chi non ha chiesto meno movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--altezza-testata) + 1rem);
