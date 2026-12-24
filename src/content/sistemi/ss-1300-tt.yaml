@@ -1,0 +1,37 @@
+nome: "SS 1300 TT"
+produttore: Ponzio
+serie: SS
+prodotto: scorrevoli
+ordine: 5
+taglioTermico: true
+urlOriginale: /prodotto/ss-1300-tt/
+descrizione: "PonzioSL è il sistema per serramenti scorrevoli in alluminio firmato Ponzio; consente la realizzazione di porte e finestre scorrevoli di diverse tipologie."
+prestazioni:
+  trasmittanza:
+    - uw: "1,40"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "7A"
+  vento: "C1"
+  acustica: "Fino a 40 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria, acqua e vento"
+    valore: "Spazzolini di strisciamento e guarnizioni"
+  - voce: "Taglio termico"
+    valore: "Realizzato con astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Assemblaggio dell’anta"
+    valore: "Telaio e anta/zoccolo a 90°"
+  - voce: "Applicazione del vetro"
+    valore: "Vetro infilare"
+  - voce: "Camera per il vetro"
+    valore: "39-43 mm variabile secondo le guarnizioni usate"
+  - voce: "Dimensioni di base"
+    valore: "Telaio 2 binari: sezione 150 mm. Telaio 3 binari: sezione 223 mm. Anta/zoccolo: sezione 59 mm. Nodo centrale standard: sezione 135 mm. Nodo centrale rinforzato: sezione 135 mm. Fuga sul nodo centrale (4 e 6 ante): 5 mm. Accavallamento telaio inferiore/zoccolo: 5 mm. Accavallamento telaio superiore/zoccolo: 8 mm. Accavallamento telaio laterale/anta: 5 mm. Aletta di battuta vetro: 17,5 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di finestre e porta finestre scorrevoli a due o più ante"
+immagini:
+  - src: ../../assets/sistemi/ss-1300-tt-spaccato.png
+    alt: "Spaccato del profilo Ponzio SS 1300 TT"
+    tipo: spaccato

@@ -1,0 +1,23 @@
+nome: "Persiana con telaio"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 2
+sintesi: "Ante montate su telaio"
+urlOriginale: /prodotto/persiana-con-telaio/
+descrizione: "Le ante poggiano su un telaio invece che sui cardini a muro. Lamelle fisse o orientabili, in più linee estetiche."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-con-telaio-spaccato.png
+    alt: "Persiana con telaio: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-con-telaio-classic.jpg
+    alt: "Persiana con telaio: disegno, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-con-telaio-penelope.jpg
+    alt: "Persiana con telaio: disegno, linea Penelope"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-con-telaio-tonda.jpg
+    alt: "Persiana con telaio: disegno, linea Tonda"
+    tipo: sezione

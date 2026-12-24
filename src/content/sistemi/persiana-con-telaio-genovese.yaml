@@ -1,0 +1,17 @@
+nome: "Persiana con telaio alla genovese"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 6
+sintesi: "Sportello a sporgere, con telaio"
+urlOriginale: /prodotto/persiana-con-telaio-genovese/
+descrizione: "La versione con telaio della genovese: uno sportello nell’anta si apre a sporgere per regolare luce e aria."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-con-telaio-genovese-spaccato.png
+    alt: "Persiana con telaio alla genovese: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-con-telaio-genovese-genovese.jpg
+    alt: "Persiana con telaio alla genovese: disegno, sezione"
+    tipo: sezione

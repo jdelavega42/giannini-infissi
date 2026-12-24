@@ -1,0 +1,35 @@
+nome: "SL 1600 TT"
+produttore: Ponzio
+serie: SL
+prodotto: scorrevoli
+ordine: 4
+taglioTermico: true
+urlOriginale: /prodotto/sl-1600-tt/
+descrizione: "PonzioSL è il sistema per serramenti scorrevoli in alluminio firmato Ponzio; consente la realizzazione di porte e finestre scorrevoli di diverse tipologie."
+prestazioni:
+  trasmittanza:
+    - uw: "1,80"
+      ug: "1,0"
+    - uw: "1,70"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1350"
+  vento: "C4"
+  acustica: "42 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90°arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio 2 binari: sezione 160 mm. Telaio 3 binari: sezione 247 mm. Anta: sezione 67 mm. Accavallamento telaio/anta (chiuso): 7,5 mm. Accavallamento telaio/anta (aperto): 1,5 mm. Fuga sul nodo centrale (4 e 6 ante): 5 mm. Aletta di battuta vetro: 26 mm. Aletta battuta a muro: 19 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di alza-ante scorrevoli (e in linea) a due o più ante"
+immagini:
+  - src: ../../assets/sistemi/sl-1600-tt-spaccato.png
+    alt: "Spaccato del profilo Ponzio SL 1600 TT"
+    tipo: spaccato

@@ -1,0 +1,20 @@
+nome: "Persiana scorrevole"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 7
+sintesi: "Scorre di lato su binario"
+urlOriginale: /prodotto/persiana-scorrevole/
+descrizione: "Invece di aprirsi a battente scorre di lato: binario e carrelli in alto, guida in basso e un ammortizzatore a fine corsa. Si manovra con una maniglia a scatto."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-scorrevole-spaccato.jpg
+    alt: "Persiana scorrevole: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-scorrevole-nt40.jpg
+    alt: "Persiana scorrevole: disegno, con profilo NT 40"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-scorrevole-ws50.jpg
+    alt: "Persiana scorrevole: disegno, con profilo WS 50"
+    tipo: sezione

@@ -1,0 +1,20 @@
+nome: "Persiana rustica alla genovese"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 5
+sintesi: "Sportello a sporgere, senza telaio"
+urlOriginale: /prodotto/persiana-rustica-genovese/
+descrizione: "Simile alla toscana, ma a sporgere è uno sportello ricavato nell’anta. Senza telaio, fissata al muro con i cardini; adatta al recupero di edifici storici."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-rustica-genovese-spaccato.png
+    alt: "Persiana rustica alla genovese: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-rustica-genovese-90gradi.jpg
+    alt: "Persiana rustica alla genovese: disegno, linea 90 gradi"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-genovese-standard.jpg
+    alt: "Persiana rustica alla genovese: disegno, linea Standard"
+    tipo: sezione

@@ -1,0 +1,26 @@
+nome: "Scurone"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 8
+sintesi: "Ante piene a doghe"
+urlOriginale: /prodotto/scurone/
+descrizione: "Ante piene a doghe verticali, che non lasciano passare né luce né aria. Con o senza telaio, anche con doghe termiche per isolare di più."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/scurone-spaccato.jpg
+    alt: "Scurone: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/scurone-notelaio-antatermica.jpg
+    alt: "Scurone: disegno, senza telaio, con anta termica"
+    tipo: sezione
+  - src: ../../assets/sistemi/scurone-notelaio-noantatermica.jpg
+    alt: "Scurone: disegno, senza telaio, senza anta termica"
+    tipo: sezione
+  - src: ../../assets/sistemi/scurone-telaio-antatermica.jpg
+    alt: "Scurone: disegno, con telaio, con anta termica"
+    tipo: sezione
+  - src: ../../assets/sistemi/scurone-telaio-noantatermica.jpg
+    alt: "Scurone: disegno, con telaio, senza anta termica"
+    tipo: sezione

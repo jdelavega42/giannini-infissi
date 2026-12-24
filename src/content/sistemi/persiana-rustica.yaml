@@ -1,0 +1,38 @@
+nome: "Persiana rustica"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 1
+sintesi: "Senza telaio, ante sui cardini"
+urlOriginale: /prodotto/persiana-rustica/
+descrizione: "Non ha telaio: le ante si fissano al muro con i cardini. È la più usata nelle ristrutturazioni, con lamelle fisse o orientabili e diverse linee estetiche."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-rustica-spaccato.png
+    alt: "Persiana rustica: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-rustica-90gradi.jpg
+    alt: "Persiana rustica: disegno, linea 90 gradi"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-classic.jpg
+    alt: "Persiana rustica: disegno, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-penelope.jpg
+    alt: "Persiana rustica: disegno, linea Penelope"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-piana-doppio-decoro.jpg
+    alt: "Persiana rustica: disegno, linea Piana con doppio decoro"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-piana.jpg
+    alt: "Persiana rustica: disegno, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-standard.jpg
+    alt: "Persiana rustica: disegno, linea Standard"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-tonda-decoro.jpg
+    alt: "Persiana rustica: disegno, linea Tonda con decoro"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-tonda.jpg
+    alt: "Persiana rustica: disegno, linea Tonda"
+    tipo: sezione

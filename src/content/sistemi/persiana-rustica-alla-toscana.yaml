@@ -1,0 +1,17 @@
+nome: "Persiana rustica alla toscana"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 4
+sintesi: "Parte bassa apribile a sporgere"
+urlOriginale: /prodotto/persiana-rustica-alla-toscana/
+descrizione: "La parte bassa dell’anta si apre a sporgere, per regolare luce e aria senza aprire la persiana. Riprende il disegno delle vecchie persiane in legno ed è adatta agli edifici storici."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-rustica-alla-toscana-spaccato.png
+    alt: "Persiana rustica alla toscana: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-rustica-alla-toscana-standard.jpg
+    alt: "Persiana rustica alla toscana: disegno, linea Standard"
+    tipo: sezione

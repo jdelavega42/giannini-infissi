@@ -1,0 +1,32 @@
+nome: "SL 600 Evo Freddo"
+produttore: Ponzio
+serie: SL
+prodotto: scorrevoli
+ordine: 1
+taglioTermico: false
+urlOriginale: /prodotto/sl-600-evo-freddo/
+descrizione: "PonzioSL è il sistema per serramenti scorrevoli in alluminio firmato Ponzio; consente la realizzazione di porte e finestre scorrevoli di diverse tipologie."
+prestazioni:
+  aria: "Classe 4"
+  acqua: "9A"
+  vento: "C3"
+  acustica: "Fino a 38 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria, acqua e vento"
+    valore: "Spazzolini di strisciamento e guarnizioni"
+  - voce: "Assemblaggio dell’anta"
+    valore: "Telaio 45° e anta/zoccolo a 90°"
+  - voce: "Applicazione del vetro"
+    valore: "A vetro infilare"
+  - voce: "Camera per il vetro"
+    valore: "26 – 30 mm"
+  - voce: "Dimensioni di base"
+    valore: "Telaio 2 binari: sezione 65/87 mm. Telaio 3 binari: sezione 123,5/145,5 mm. Zoccolo: sezione 39,5 mm. Accavallamento telaio/anta: 8,5 mm. Fuga sul nodo centrale (4 e 6 ante): 6 mm. Aletta di battuta vetri: 20 mm. Aletta battuta a mura: 21,5 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di finestre e porta finestre scorrevoli a due o più ante"
+immagini:
+  - src: ../../assets/sistemi/sl-600-evo-freddo-spaccato.png
+    alt: "Spaccato del profilo Ponzio SL 600 Evo Freddo"
+    tipo: spaccato

@@ -1,0 +1,27 @@
+nome: "Persiana Scudo"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 9
+sintesi: "Antieffrazione RC3/RC4"
+urlOriginale: /prodotto/persiana-scudo/
+descrizione: "Persiana antieffrazione con telaio, a una o due ante, con lamelle fisse o orientabili."
+prestazioni:
+  antieffrazione: "RC3/RC4"
+tecnica:
+  - voce: "Profilati"
+    valore: "Estrusi lega: 6060 (UNI 9006/1)"
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Sormonto/complanare"
+  - voce: "Dimensioni di base"
+    valore: "Telaio: sez. 54 mm. Anta: sez. 54 mm. Cava persiana: 35 mm. Fuga sul nodo centrale: 5 mm. Aletta di battuta a muro: 22 mm"
+  - voce: "Fattore solare"
+    valore: "GTOT < 0,35"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di persiane antieffrazione orientabili e fisse con telaio a una o due ante"
+immagini:
+  - src: ../../assets/sistemi/persiana-scudo-spaccato.png
+    alt: "Persiana Scudo: spaccato dell’anta"
+    tipo: spaccato

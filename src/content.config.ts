@@ -96,7 +96,10 @@ const sistemi = defineCollection({
       /** Id del prodotto nella cui pagina compare. */
       prodotto: z.string(),
       ordine: z.number(),
-      taglioTermico: z.boolean(),
+      /** Solo per i profili di finestre e scorrevoli. */
+      taglioTermico: z.boolean().optional(),
+      /** Riga breve sotto il nome, dove non ci sono prestazioni da riassumere. */
+      sintesi: z.string().optional(),
       /** Indirizzo della scheda sul vecchio sito, per i reindirizzamenti. */
       urlOriginale: z.string().optional(),
       descrizione: z.string().optional(),
@@ -107,6 +110,7 @@ const sistemi = defineCollection({
           acqua: z.string().optional(),
           vento: z.string().optional(),
           acustica: z.string().optional(),
+          antieffrazione: z.string().optional(),
         })
         .default({}),
       tecnica: z.array(z.object({ voce: z.string(), valore: z.string() })).default([]),

@@ -18,14 +18,28 @@ const uwMigliore = (s: Sistema) => {
   return valori.length ? [...valori].sort((a, b) => numero(a.uw) - numero(b.uw))[0].uw : undefined;
 };
 const voce = (v?: string) => v ?? '—';
+// La tabella di confronto ha senso solo dove più sistemi dichiarano prestazioni (non per le persiane).
+const conConfronto = sistemi.filter((s) => s.data.prestazioni.aria).length > 1;
+const sintesi = (s: Sistema) =>
+  s.data.sintesi ??
+  [
+    s.data.taglioTermico === undefined ? null : s.data.taglioTermico ? 'Taglio termico' : 'Senza taglio termico',
+    uwMigliore(s) && `Uw fino a ${uwMigliore(s)}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 ---
 
 <div class="sistemi" data-sistemi>
   <p class="nota">
-    Dati dei cataloghi {produttore}. Le prestazioni cambiano con dimensioni, vetro e posa: quelle valide per il vostro infisso le
-    indichiamo nel preventivo.
+    {
+      conConfronto
+        ? `Dati dei cataloghi ${produttore}. Le prestazioni cambiano con dimensioni, vetro e posa: quelle valide per il vostro infisso le indichiamo nel preventivo.`
+        : `Disegni dei cataloghi ${produttore}. Linee e finiture disponibili le vediamo insieme al sopralluogo.`
+    }
   </p>
 
+  {conConfronto && (
   <div class="confronto" role="region" aria-labelledby="confronto-titolo" tabindex="0">
     <table>
       <caption id="confronto-titolo">Sistemi a confronto</caption>
@@ -45,7 +59,7 @@ const voce = (v?: string) => v ?? '—';
           sistemi.map((s) => (
             <tr>
               <th scope="row"><a href={`#sistema-${s.id}`}>{s.data.nome}</a></th>
-              <td>{s.data.taglioTermico ? 'Sì' : 'No'}</td>
+              <td>{s.data.taglioTermico === undefined ? '—' : s.data.taglioTermico ? 'Sì' : 'No'}</td>
               <td>{voce(uwMigliore(s))}</td>
               <td>{voce(s.data.prestazioni.aria)}</td>
               <td>{voce(s.data.prestazioni.acqua)}</td>
@@ -57,6 +71,7 @@ const voce = (v?: string) => v ?? '—';
       </tbody>
     </table>
   </div>
+  )}
 
   <div class="schede">
     {
@@ -75,16 +90,14 @@ const voce = (v?: string) => v ?? '—';
           p.acqua && { voce: 'Tenuta all’acqua', valore: p.acqua },
           p.vento && { voce: 'Resistenza al vento', valore: p.vento },
           p.acustica && { voce: 'Isolamento acustico', valore: p.acustica },
+          p.antieffrazione && { voce: 'Resistenza antieffrazione', valore: p.antieffrazione },
         ].filter(Boolean) as { voce: string; valore: string }[];
         return (
           <details id={`sistema-${s.id}`}>
             <summary>
               {spaccato && <Image src={spaccato.src} alt="" width={64} height={64} densities={[1, 2]} quality={70} />}
               <span class="schede__nome">{d.nome}</span>
-              <span class="schede__sintesi">
-                {d.taglioTermico ? 'Taglio termico' : 'Senza taglio termico'}
-                {uwMigliore(s) && ` · Uw fino a ${uwMigliore(s)}`}
-              </span>
+              <span class="schede__sintesi">{sintesi(s)}</span>
             </summary>
             <div class="schede__corpo">
               {d.descrizione && <p class="schede__descrizione">{d.descrizione}</p>}
@@ -291,7 +304,7 @@ const voce = (v?: string) => v ?? '—';
   /* Disegni e spaccati su fondo bianco, alla loro dimensione. */
   .figure {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 45%), 1fr));
     align-items: end;
     gap: var(--s-2);
   }

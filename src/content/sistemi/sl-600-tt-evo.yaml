@@ -1,0 +1,37 @@
+nome: "SL 600 TT Evo"
+produttore: Ponzio
+serie: SL
+prodotto: scorrevoli
+ordine: 2
+taglioTermico: true
+urlOriginale: /prodotto/sl-600-tt-evo/
+descrizione: "PonzioSL è il sistema per serramenti scorrevoli in alluminio firmato Ponzio; consente la realizzazione di porte e finestre scorrevoli di diverse tipologie."
+prestazioni:
+  trasmittanza:
+    - uw: "1,90"
+      ug: "1,0"
+    - uw: "1,80"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "9A/E750"
+  vento: "C3"
+  acustica: "38 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Assemblaggio dell’anta"
+    valore: "Soluzione a 90° a vetro infilare (anta e zoccolo); soluzione a 45° a vetro infilare o con fermavetro"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "A vetro infilare (90° e 45°); con fermavetro a taglio 90° squadrato (soluzione a 45°)"
+  - voce: "Camera per il vetro"
+    valore: "30 mm (a vetro infilare a 90° e 45°); 23-30 mm variabile secondo i fermavetri usati (con fermavetro, soluzione a 45°)"
+  - voce: "Dimensioni di base"
+    valore: "Telaio 2 binari: sezione 65/87 mm. Telaio 3 binari: sezione 123,5/145,5 mm. Anta (90° e 45°): sezione 46 mm. Zoccolo (90°): sezione 39,5 mm. Accavallamento telaio/anta: 8,5 mm. Fuga sul nodo centrale (4 e 6 ante): 6 mm. Aletta di battuta vetro: 20 mm. Aletta battuta a muro: 21,5 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di finestre e porta finestre scorrevoli a due o più ante"
+immagini:
+  - src: ../../assets/sistemi/sl-600-tt-evo-spaccato.png
+    alt: "Spaccato del profilo Ponzio SL 600 TT Evo"
+    tipo: spaccato

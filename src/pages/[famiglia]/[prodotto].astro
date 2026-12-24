@@ -31,6 +31,8 @@ const { Content } = await render(prodotto);
 const lavori = await getRealizzazioniDelProdotto(prodotto, 8);
 const tipo = lavori[0]?.data.categoria;
 const sistemi = await getSistemi(prodotto.id);
+// Profili con prestazioni da confrontare (finestre, scorrevoli) oppure tipologie (persiane).
+const sistemiConDati = sistemi.some((s) => s.data.prestazioni.aria);
 ---
 
 <Base
@@ -130,8 +132,12 @@ const sistemi = await getSistemi(prodotto.id);
         <div class="contenitore">
           <div class="sezione__testa">
             <div>
-              <h2 id="sistemi-titolo">Sistemi disponibili</h2>
-              <p>Le serie di profili con cui costruiamo: confrontatele, poi aprite quella che vi interessa.</p>
+              <h2 id="sistemi-titolo">{sistemiConDati ? 'Sistemi disponibili' : 'Tipi di persiana'}</h2>
+              <p>
+                {sistemiConDati
+                  ? 'Le serie di profili con cui costruiamo: confrontatele, poi aprite quella che vi interessa.'
+                  : 'Le persiane in alluminio che realizziamo: aprite un tipo per vederne i disegni.'}
+              </p>
             </div>
           </div>
           <SistemiDisponibili sistemi={sistemi} />

@@ -1,0 +1,23 @@
+nome: "Persiana rustica con telaio"
+produttore: Ponzio
+serie: Persiane
+prodotto: persiane-avvolgibili-zanzariere
+ordine: 3
+sintesi: "Per muri con cappotto"
+urlOriginale: /prodotto/persiana-rustica-con-telaio/
+descrizione: "Per le facciate con cappotto, o dove i cardini non trovano un appoggio solido: una staffa porta l’ancoraggio fino alla muratura. Si può avere nelle linee della rustica, escluse Standard, Piana e 90 gradi."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/persiana-rustica-con-telaio-spaccato.png
+    alt: "Persiana rustica con telaio: spaccato dell’anta"
+    tipo: spaccato
+  - src: ../../assets/sistemi/persiana-rustica-con-telaio-telaio-1.jpg
+    alt: "Persiana rustica con telaio: disegno, fissaggio a muro con cardini"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-con-telaio-telaio-2.jpg
+    alt: "Persiana rustica con telaio: disegno, ancoraggio con staffa"
+    tipo: sezione
+  - src: ../../assets/sistemi/persiana-rustica-con-telaio-telaio-90gradi.jpg
+    alt: "Persiana rustica con telaio: disegno, linea 90 gradi"
+    tipo: sezione
