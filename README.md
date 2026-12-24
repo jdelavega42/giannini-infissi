@@ -95,7 +95,7 @@ src/
   pages/                 [famiglia]/index.astro e [famiglia]/[prodotto].astro generano Infissi, Sicurezza, Ferro
 scripts/
   verifica-build.mjs     verifiche sulla build
-  misura.mjs             Lighthouse mobile e desktop con schermate a pagina intera
+  misura.mjs             Lighthouse mobile e desktop, mediana di tre esecuzioni, con schermate a pagina intera
   mappa.mjs              rigenera l'immagine statica della mappa (dati OpenStreetMap)
 docs/
   prima/                 misure e schermate del sito attuale (23 dicembre 2026)
@@ -112,7 +112,7 @@ Sito attuale: WordPress 4.9, WooCommerce, tema Kalium, WPBakery, Slider Revoluti
 
 ### Lighthouse, da mobile
 
-Misura singola con Lighthouse 12 (`npm run misura`). «Prima»: sito attuale, 23 dicembre 2026, report in `docs/prima/`. «Dopo»: anteprima pubblicata su GitHub Pages, 24 dicembre 2026 (misura ripetuta dopo animazioni, nuovo portfolio delle realizzazioni e pagina Dati societari), report in `docs/dopo/`.
+Misure con Lighthouse 12 (`npm run misura`). Lo script esegue ogni pagina tre volte e riporta la mediana, perché una misura singola oscilla con il carico del computer; il numero di esecuzioni si cambia con `ESECUZIONI=5`. I valori qui sotto sono ancora di misure singole, fatte prima di questa modifica. «Prima»: sito attuale, 23 dicembre 2026, report in `docs/prima/`. «Dopo»: anteprima pubblicata su GitHub Pages, 24 dicembre 2026 (misura ripetuta dopo animazioni, nuovo portfolio delle realizzazioni e pagina Dati societari), report in `docs/dopo/`.
 
 | Pagina | Metrica | Prima | Dopo |
 | --- | --- | --- | --- |
