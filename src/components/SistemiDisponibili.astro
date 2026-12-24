@@ -1,0 +1,319 @@
+---
+// Sistemi dei produttori disponibili per un prodotto: tabella di confronto e, per ognuno,
+// un riquadro apribile con spaccato, sezioni e scheda tecnica. Chiusi di partenza, così la
+// pagina resta leggibile e le immagini si caricano solo quando servono.
+import { Image } from 'astro:assets';
+import type { Sistema } from '../lib/contenuti';
+
+interface Props {
+  sistemi: Sistema[];
+}
+const { sistemi } = Astro.props;
+const produttore = sistemi[0]?.data.produttore;
+
+const numero = (v: string) => Number.parseFloat(v.replace(',', '.'));
+/** La trasmittanza migliore dichiarata (la più bassa). */
+const uwMigliore = (s: Sistema) => {
+  const valori = s.data.prestazioni.trasmittanza ?? [];
+  return valori.length ? [...valori].sort((a, b) => numero(a.uw) - numero(b.uw))[0].uw : undefined;
+};
+const voce = (v?: string) => v ?? '—';
+---
+
+<div class="sistemi" data-sistemi>
+  <p class="nota">
+    Dati dei cataloghi {produttore}. Le prestazioni cambiano con dimensioni, vetro e posa: quelle valide per il vostro infisso le
+    indichiamo nel preventivo.
+  </p>
+
+  <div class="confronto" role="region" aria-labelledby="confronto-titolo" tabindex="0">
+    <table>
+      <caption id="confronto-titolo">Sistemi a confronto</caption>
+      <thead>
+        <tr>
+          <th scope="col">Sistema</th>
+          <th scope="col">Taglio termico</th>
+          <th scope="col">Trasmittanza U<sub>w</sub> <span>W/m²K, fino a</span></th>
+          <th scope="col">Aria</th>
+          <th scope="col">Acqua</th>
+          <th scope="col">Vento</th>
+          <th scope="col">Acustica</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          sistemi.map((s) => (
+            <tr>
+              <th scope="row"><a href={`#sistema-${s.id}`}>{s.data.nome}</a></th>
+              <td>{s.data.taglioTermico ? 'Sì' : 'No'}</td>
+              <td>{voce(uwMigliore(s))}</td>
+              <td>{voce(s.data.prestazioni.aria)}</td>
+              <td>{voce(s.data.prestazioni.acqua)}</td>
+              <td>{voce(s.data.prestazioni.vento)}</td>
+              <td>{voce(s.data.prestazioni.acustica)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="schede">
+    {
+      sistemi.map((s) => {
+        const d = s.data;
+        const spaccato = d.immagini.find((i) => i.tipo === 'spaccato');
+        const sezioni = d.immagini.filter((i) => i.tipo === 'sezione');
+        const p = d.prestazioni;
+        const prestazioni = [
+          ...(p.trasmittanza ?? []).map((t) => ({
+            voce: 'Trasmittanza termica',
+            // Dove il catalogo riporta lo stesso numero per infisso e vetro, si mostra solo il primo.
+            valore: `Uw = ${t.uw} W/m²K${t.ug !== t.uw ? ` con vetro Ug = ${t.ug}` : ''}`,
+          })),
+          p.aria && { voce: 'Permeabilità all’aria', valore: p.aria },
+          p.acqua && { voce: 'Tenuta all’acqua', valore: p.acqua },
+          p.vento && { voce: 'Resistenza al vento', valore: p.vento },
+          p.acustica && { voce: 'Isolamento acustico', valore: p.acustica },
+        ].filter(Boolean) as { voce: string; valore: string }[];
+        return (
+          <details id={`sistema-${s.id}`}>
+            <summary>
+              {spaccato && <Image src={spaccato.src} alt="" width={64} height={64} densities={[1, 2]} quality={70} />}
+              <span class="schede__nome">{d.nome}</span>
+              <span class="schede__sintesi">
+                {d.taglioTermico ? 'Taglio termico' : 'Senza taglio termico'}
+                {uwMigliore(s) && ` · Uw fino a ${uwMigliore(s)}`}
+              </span>
+            </summary>
+            <div class="schede__corpo">
+              {d.descrizione && <p class="schede__descrizione">{d.descrizione}</p>}
+              {d.immagini.length > 0 && (
+                <ul class="figure" role="list">
+                  {spaccato && (
+                    <li>
+                      <Image src={spaccato.src} alt={spaccato.alt} width={240} height={240} densities={[1, 2]} quality={75} />
+                    </li>
+                  )}
+                  {sezioni.map((i) => (
+                    <li>
+                      {/* Disegni quotati: alla dimensione originale, mai ingranditi. */}
+                      <Image src={i.src} alt={i.alt} width={i.src.width} height={i.src.height} densities={[1]} quality={80} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div class="schede__tabelle">
+                {prestazioni.length > 0 && (
+                  <table>
+                    <caption>Prestazioni</caption>
+                    <tbody>
+                      {prestazioni.map((x) => (
+                        <tr>
+                          <th scope="row">{x.voce}</th>
+                          <td>{x.valore}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+                {d.tecnica.length > 0 && (
+                  <table>
+                    <caption>Scheda tecnica</caption>
+                    <tbody>
+                      {d.tecnica.map((x) => (
+                        <tr>
+                          <th scope="row">{x.voce}</th>
+                          <td>{x.valore}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            </div>
+          </details>
+        );
+      })
+    }
+  </div>
+</div>
+
+<script>
+  // Un link della tabella di confronto apre il riquadro del sistema a cui punta.
+  const apri = () => {
+    const bersaglio = location.hash.startsWith('#sistema-') ? document.getElementById(location.hash.slice(1)) : null;
+    if (bersaglio instanceof HTMLDetailsElement) {
+      bersaglio.open = true;
+      bersaglio.scrollIntoView({ block: 'start' });
+    }
+  };
+  window.addEventListener('hashchange', apri);
+  apri();
+</script>
+
+<style>
+  .nota {
+    max-width: var(--larghezza-testo);
+    color: var(--grigio-testo);
+    font-size: var(--testo-s);
+  }
+  /* Tabella di confronto: su schermi stretti scorre in orizzontale dentro il suo riquadro. */
+  .confronto {
+    margin-top: var(--s-3);
+    overflow-x: auto;
+    border: 1px solid var(--grigio-bordo);
+    background: var(--bianco);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--testo-s);
+    line-height: 1.4;
+  }
+  caption {
+    padding: 0.75rem 1rem;
+    color: var(--nero);
+    font-weight: 600;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--grigio-bordo);
+    text-align: left;
+    vertical-align: top;
+  }
+  .confronto th,
+  .confronto td {
+    white-space: nowrap;
+  }
+  thead th {
+    background: var(--nero);
+    color: var(--bianco);
+    font-weight: 500;
+    border-top: 0;
+  }
+  thead th span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #c9c9c6;
+  }
+  tbody th {
+    color: var(--nero);
+    font-weight: 500;
+  }
+  /* Il nome del sistema resta visibile mentre la tabella scorre in orizzontale. */
+  .confronto tbody tr {
+    background: var(--bianco);
+  }
+  .confronto tr > :first-child {
+    position: sticky;
+    left: 0;
+    background: inherit;
+  }
+  .confronto thead tr {
+    background: var(--nero);
+  }
+  .confronto tbody tr:nth-child(even) {
+    background: var(--grigio-chiaro);
+  }
+  .confronto a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.65rem;
+  }
+
+  .schede {
+    margin-top: var(--s-3);
+    border-bottom: 1px solid var(--grigio-bordo);
+  }
+  details {
+    border-top: 1px solid var(--grigio-bordo);
+    background: var(--bianco);
+    scroll-margin-top: calc(var(--altezza-testata) + 0.5rem);
+  }
+  summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.25rem var(--s-2);
+    min-height: 4.75rem;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    color: var(--accento);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  details[open] > summary::after {
+    content: '–';
+  }
+  summary img {
+    grid-row: 1 / span 2;
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+  }
+  .schede__nome {
+    align-self: end;
+    color: var(--nero);
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .schede__sintesi {
+    grid-column: 2;
+    align-self: start;
+    color: var(--grigio-testo);
+    font-size: var(--testo-xs);
+  }
+  summary:hover .schede__nome {
+    color: var(--accento);
+  }
+  .schede__corpo {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-2) 1rem var(--s-4);
+  }
+  .schede__descrizione {
+    max-width: var(--larghezza-testo);
+  }
+  /* Disegni e spaccati su fondo bianco, alla loro dimensione. */
+  .figure {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    align-items: end;
+    gap: var(--s-2);
+  }
+  /* Larghezza dagli attributi (mai oltre l'originale), così lo spazio è riservato prima del caricamento. */
+  .figure img {
+    max-width: 100%;
+    height: auto;
+  }
+  .schede__tabelle {
+    display: grid;
+    gap: var(--s-3);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .schede__tabelle {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+  .schede__tabelle table {
+    border: 1px solid var(--grigio-bordo);
+  }
+  .schede__tabelle th {
+    width: 40%;
+  }
+</style>

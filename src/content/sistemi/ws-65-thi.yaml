@@ -1,0 +1,49 @@
+nome: "WS 65 THI"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 10
+taglioTermico: true
+urlOriginale: /prodotto/ws-65-thi/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  trasmittanza:
+    - uw: "0,96"
+      ug: "0,6"
+    - uw: "1,30"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1500"
+  vento: "C5"
+  acustica: "47 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto o sormonto"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90° arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio fisso: sez. 65 mm/79 mm. Telaio mobile sezione 71/77 mm. Fuga tra telaio fisso e telaio mobile: mm 5. Fuga sul nodo centrale mm 5. Aletta di battuta vetro mm 21/23. Aletta battuta a muro mm 22/70"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre, wasistas, antaribalta, monoblocchi, bilico, sporgere, portafinestra, portoncini a una o più ante"
+immagini:
+  - src: ../../assets/sistemi/ws-65-thi-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 65 THI con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ws-65-thi-sezione-classic.gif
+    alt: "Sezione quotata del profilo Ponzio WS 65 THI, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-65-thi-sezione-design.gif
+    alt: "Sezione quotata del profilo Ponzio WS 65 THI, linea Design"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-65-thi-sezione-piana.gif
+    alt: "Sezione quotata del profilo Ponzio WS 65 THI, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-65-thi-sezione-standard.gif
+    alt: "Sezione quotata del profilo Ponzio WS 65 THI, linea Standard"
+    tipo: sezione

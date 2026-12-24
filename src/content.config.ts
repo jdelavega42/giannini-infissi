@@ -85,4 +85,33 @@ const notizie = defineCollection({
     }),
 });
 
-export const collections = { famiglie, prodotti, realizzazioni, guide, notizie };
+// Sistemi (serie di profili) dei produttori, mostrati nella scheda tecnica di un prodotto.
+const sistemi = defineCollection({
+  loader: glob({ base: './src/content/sistemi', pattern: '**/*.yaml' }),
+  schema: ({ image }) =>
+    z.object({
+      nome: z.string(),
+      produttore: z.string(),
+      serie: z.string(),
+      /** Id del prodotto nella cui pagina compare. */
+      prodotto: z.string(),
+      ordine: z.number(),
+      taglioTermico: z.boolean(),
+      /** Indirizzo della scheda sul vecchio sito, per i reindirizzamenti. */
+      urlOriginale: z.string().optional(),
+      descrizione: z.string().optional(),
+      prestazioni: z
+        .object({
+          trasmittanza: z.array(z.object({ uw: z.string(), ug: z.string() })).optional(),
+          aria: z.string().optional(),
+          acqua: z.string().optional(),
+          vento: z.string().optional(),
+          acustica: z.string().optional(),
+        })
+        .default({}),
+      tecnica: z.array(z.object({ voce: z.string(), valore: z.string() })).default([]),
+      immagini: z.array(z.object({ src: image(), alt: z.string(), tipo: z.enum(['spaccato', 'sezione']) })).default([]),
+    }),
+});
+
+export const collections = { famiglie, prodotti, realizzazioni, guide, notizie, sistemi };

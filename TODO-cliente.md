@@ -56,3 +56,14 @@ Tutti i dati aziendali si cambiano in un solo file, `src/config/azienda.ts`.
 - [ ] Quale proprietà Google Analytics 4 conservare (`G-9MQ44XPMVF` o `G-JF3Y092VPN`), se si vogliono statistiche. Comporta banner di consenso e informativa.
 - [ ] Informativa privacy e cookie policy definitive, scritte da un consulente. La pagina `/privacy/` attuale vale solo per l'anteprima.
 - [ ] Chi aggiornerà il sito dopo il lancio.
+
+## Sistemi Ponzio nella scheda tecnica (prototipo)
+
+Pagina `/infissi/finestre-alluminio/`, sezione «Sistemi disponibili». Dati e immagini vengono dalle schede del vecchio sito (2018).
+
+- **Diritti sulle immagini**: spaccati e sezioni sono materiale di catalogo Ponzio. Serve la conferma che il rivenditore può pubblicarli; meglio ancora, chiedere a Ponzio il kit per i rivenditori con originali ad alta risoluzione.
+- **Serie ancora a catalogo**: verificare che le 14 serie (NT 50, NT 52 TT, NT 60 F, NT 60 TT, NT 65 TT, NT 75 TT HI, WS 45, WS 45 TT, WS 55 TT, WS 65 THI, WS 65 THI AS, WS 73 TT, WS 73 TT AS, WS 75 THI) siano tutte ancora in produzione e che le prestazioni siano quelle attuali.
+- **NT 60 F**: sul vecchio sito non ha né scheda tecnica né prestazioni. Compare con i soli disegni.
+- **NT 65 TT**: il vecchio sito riporta per il vetro lo stesso valore dell'infisso («Uw = 1,07 con vetro Ug = 1,07»), quasi certamente un refuso. Il valore del vetro non viene mostrato finché non è confermato.
+- **WS 45 TT e WS 55 TT**: la trasmittanza con vetro 0,7 (1,90) risulta peggiore di quella con vetro 1,0 (1,80). Probabile inversione nei dati originali, riportati così come sono.
+- **WS 73 TT AS**: isolamento acustico non dichiarato sul vecchio sito.

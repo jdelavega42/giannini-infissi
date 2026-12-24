@@ -1,0 +1,35 @@
+nome: "WS 65 THI AS"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 11
+taglioTermico: true
+urlOriginale: /prodotto/ws-65-thi-as/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  trasmittanza:
+    - uw: "1,4"
+      ug: "0,7"
+    - uw: "1,6"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "9A"
+  vento: "C3"
+  acustica: "44 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto. TAGLIO TERMICO (solo telaio): realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45°"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo le guarnizioni usate (min. 26 max. 29mm)"
+  - voce: "Dimensioni di base"
+    valore: "Telaio: sez. 65 mm/73 mm. Anta: sezione 66,5 mm. Fuga sul nodo centrale mm 5. Aletta di battuta vetro (anta) mm 18,5. Aletta battuta a muro mm 22"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre, vasistas, antaribalta e portafinestra a una o più ante"
+immagini:
+  - src: ../../assets/sistemi/ws-65-thi-as-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 65 THI AS con vetrocamera"
+    tipo: spaccato

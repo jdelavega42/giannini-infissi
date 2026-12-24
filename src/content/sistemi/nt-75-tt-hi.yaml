@@ -1,0 +1,48 @@
+nome: "NT 75 TT HI"
+produttore: Ponzio
+serie: NT
+prodotto: finestre-alluminio
+ordine: 6
+taglioTermico: true
+urlOriginale: /prodotto/nt-75-tt-hi/
+descrizione: "Newtec è il sistema per serramenti in alluminio Ponzio a camera R; consente la realizzazione di porte e finestre a battente di diverse tipologie."
+prestazioni:
+  trasmittanza:
+    - uw: "1,07"
+      ug: "0,7"
+    - uw: "1,31"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1200"
+  vento: "C4"
+  acustica: "42-44 dB"
+tecnica:
+  - voce: "Serie"
+    valore: "NEWTEC 75tt Hi PROFILATI estrusi lega: 6060 (UNI 9006/1)"
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto o sormonto"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro. Nei profili maggiorati può essere inserito anche un setto in alluminio nell’interno tra le due astine per migliorare la trasmittanza termica"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90° arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio : sezione 75/90,5 mm . Anta : sezione 75/84 mm . Fuga tra telaio e anta : 5 mm . Fuga sul nodo centrale : 5 mm . Aletta di battuta vetro : 22 mm . Aletta battuta a muro : 22 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre,vasistas,antaribalta,monoblocchi, portafinestra e portoncini ad una o più ante"
+immagini:
+  - src: ../../assets/sistemi/nt-75-tt-hi-spaccato.png
+    alt: "Spaccato del profilo Ponzio NT 75 TT HI con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/nt-75-tt-hi-sezione-classic.png
+    alt: "Sezione quotata del profilo Ponzio NT 75 TT HI, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/nt-75-tt-hi-sezione-piana.png
+    alt: "Sezione quotata del profilo Ponzio NT 75 TT HI, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/nt-75-tt-hi-sezione-standard.png
+    alt: "Sezione quotata del profilo Ponzio NT 75 TT HI, linea Standard"
+    tipo: sezione

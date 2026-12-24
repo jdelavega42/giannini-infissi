@@ -1,0 +1,48 @@
+nome: "NT 65 TT"
+produttore: Ponzio
+serie: NT
+prodotto: finestre-alluminio
+ordine: 5
+taglioTermico: true
+urlOriginale: /prodotto/nt-65-tt/
+descrizione: "Newtec è il sistema per serramenti in alluminio Ponzio a camera R; consente la realizzazione di porte e finestre a battente di diverse tipologie."
+prestazioni:
+  trasmittanza:
+    - uw: "1,07"
+      ug: "1,07"
+    - uw: "1,31"
+      ug: "1,31"
+  aria: "Classe 4"
+  acqua: "E1200"
+  vento: "C4"
+  acustica: "42-44 dB"
+tecnica:
+  - voce: "Serie"
+    valore: "NEWTEC 65tt PROFILATI estrusi lega: 6060 (UNI 9006/1)"
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto o sormonto"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90° arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio : sezione 65/80,5 mm . Anta : sezione 65/74 mm . Fuga tra telaio e anta : 5 mm . Fuga sul nodo centrale : 5 mm . Aletta di battuta vetro : 22 mm . Aletta battuta a muro : 22 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre,vasistas,antaribalta,monoblocchi, portafinestra e portoncini ad una o più ante"
+immagini:
+  - src: ../../assets/sistemi/nt-65-tt-spaccato.png
+    alt: "Spaccato del profilo Ponzio NT 65 TT con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/nt-65-tt-sezione-classic.jpg
+    alt: "Sezione quotata del profilo Ponzio NT 65 TT, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/nt-65-tt-sezione-piana.jpg
+    alt: "Sezione quotata del profilo Ponzio NT 65 TT, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/nt-65-tt-sezione-standard.jpg
+    alt: "Sezione quotata del profilo Ponzio NT 65 TT, linea Standard"
+    tipo: sezione

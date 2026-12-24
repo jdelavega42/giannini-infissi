@@ -1,0 +1,51 @@
+nome: "WS 75 THI"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 14
+taglioTermico: true
+urlOriginale: /prodotto/ws-75-thi/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  trasmittanza:
+    - uw: "0,86"
+      ug: "0,6"
+    - uw: "1,20"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1500"
+  vento: "C5"
+  acustica: "Fino a 41-46 dB"
+tecnica:
+  - voce: "Serie"
+    valore: "WS 75THI PROFILATI estrusi lega: 6060 (UNI 9006/1)"
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto o sormonto"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90° arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio fisso: sez. 75 mm/89 mm. Telaio mobile: sez. 81 mm/82,5 mm. Fuga tra telaio e anta: 5 mm. Fuga sul nodo centrale: 5 mm. Aletta di battuta vetro: 21 mm/23 mm. Aletta battuta a muro: 22 mm/70 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre, wasistas, antaribalta e monoblocchi, bilico, sporgere, portafinestra e portoncini a una o più ante"
+immagini:
+  - src: ../../assets/sistemi/ws-75-thi-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 75 THI con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ws-75-thi-sezione-classic.jpg
+    alt: "Sezione quotata del profilo Ponzio WS 75 THI, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-75-thi-sezione-design.jpg
+    alt: "Sezione quotata del profilo Ponzio WS 75 THI, linea Design"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-75-thi-sezione-piana.jpg
+    alt: "Sezione quotata del profilo Ponzio WS 75 THI, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-75-thi-sezione-standard.jpg
+    alt: "Sezione quotata del profilo Ponzio WS 75 THI, linea Standard"
+    tipo: sezione

@@ -1,0 +1,36 @@
+nome: "WS 73 TT AS / AS Plus"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 13
+taglioTermico: true
+urlOriginale: /prodotto/ws-73-tt-as/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  trasmittanza:
+    - uw: "1,15"
+      ug: "0,7"
+    - uw: "1,39"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1200"
+  vento: "C4"
+tecnica:
+  - voce: "Serie"
+    valore: "WINDSTOP 73tt “anta a scomparsa”/ W73tt a.s. plus (anta a scomparsa con setto) PROFILATI estrusi lega: 6060 (UNI 9006/1)"
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto. TAGLIO TERMICO(solo telaio): realizzato con due astine continue di poliammide rinforzata con fibra di vetro e da un setto in alluminio inserito all’interno (WS73TT a.s. plus)"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro in pvc rigido a taglio 45°"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo le guarnizioni usate (min. 36 max. 43mm.)"
+  - voce: "Dimensioni di base"
+    valore: "Telaio : sezione 73/81 mmv. Anta : sezione 75 mmv. Fuga sul nodo centrale : 5 mm. Aletta di battuta vetro (anta) : 16 mmv. Aletta battuta a muro : 22mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre, antaribalta, vasistas e portafinestra a una o più ante"
+immagini:
+  - src: ../../assets/sistemi/ws-73-tt-as-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 73 TT AS / AS Plus con vetrocamera"
+    tipo: spaccato

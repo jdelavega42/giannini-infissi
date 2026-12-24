@@ -1,0 +1,39 @@
+nome: "WS 45"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 7
+taglioTermico: false
+urlOriginale: /prodotto/ws45/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  aria: "Classe 4"
+  acqua: "E1050"
+  vento: "C4"
+  acustica: "38 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto o sormonto"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90°arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio fisso: sez. mm. 52/60. Telaio mobile sez. mm. 52/61. Fuga tra telaio fisso e telaio mobile: mm. 5. Fuga sul nodo centrale mm. 3. Aletta di battuta vetro mm. 22. Aletta battuta a muro mm. 22"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre, portafinestra, wasistas, bilico, sporgere, antaribalta e monoblocchi, portoncini a una o più ante"
+immagini:
+  - src: ../../assets/sistemi/ws45-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 45 con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ws45-sezione-piana.jpg
+    alt: "Sezione quotata del profilo Ponzio WS 45, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws45-sezione-standard.png
+    alt: "Sezione quotata del profilo Ponzio WS 45, linea Standard"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws45-sezione-3.jpg
+    alt: "Sezione quotata del profilo Ponzio WS 45"
+    tipo: sezione

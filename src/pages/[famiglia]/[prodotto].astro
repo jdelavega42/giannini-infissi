@@ -6,10 +6,11 @@ import Icona from '../../components/Icona.astro';
 import LinkContatto from '../../components/LinkContatto.astro';
 import Galleria from '../../components/Galleria.astro';
 import Faq from '../../components/Faq.astro';
+import SistemiDisponibili from '../../components/SistemiDisponibili.astro';
 import SchedaRealizzazione from '../../components/SchedaRealizzazione.astro';
 import Invito from '../../components/Invito.astro';
 import { azienda } from '../../config/azienda';
-import { getProdotti, getRealizzazioniDelProdotto, urlFamiglia, urlProdotto, type Prodotto } from '../../lib/contenuti';
+import { getProdotti, getRealizzazioniDelProdotto, getSistemi, urlFamiglia, urlProdotto, type Prodotto } from '../../lib/contenuti';
 import { SIZES, larghezze } from '../../lib/immagini';
 import { telHref } from '../../lib/contatto';
 import { u } from '../../lib/url';
@@ -29,6 +30,7 @@ const famiglia = (await getEntry('famiglie', d.famiglia))!;
 const { Content } = await render(prodotto);
 const lavori = await getRealizzazioniDelProdotto(prodotto, 8);
 const tipo = lavori[0]?.data.categoria;
+const sistemi = await getSistemi(prodotto.id);
 ---
 
 <Base
@@ -123,8 +125,24 @@ const tipo = lavori[0]?.data.categoria;
   </section>
 
   {
+    sistemi.length > 0 && (
+      <section id="sistemi" class="sezione sezione--grigia" aria-labelledby="sistemi-titolo">
+        <div class="contenitore">
+          <div class="sezione__testa">
+            <div>
+              <h2 id="sistemi-titolo">Sistemi disponibili</h2>
+              <p>Le serie di profili con cui costruiamo: confrontatele, poi aprite quella che vi interessa.</p>
+            </div>
+          </div>
+          <SistemiDisponibili sistemi={sistemi} />
+        </div>
+      </section>
+    )
+  }
+
+  {
     d.galleria.length > 0 && (
-      <section class="sezione sezione--grigia" aria-labelledby="galleria-titolo">
+      <section class:list={['sezione', { 'sezione--grigia': sistemi.length === 0 }]} aria-labelledby="galleria-titolo">
         <div class="contenitore">
           <div class="sezione__testa">
             <h2 id="galleria-titolo">Da vicino</h2>

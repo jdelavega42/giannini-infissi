@@ -1,0 +1,51 @@
+nome: "WS 73 TT"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 12
+taglioTermico: true
+urlOriginale: /prodotto/ws-73-tt/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  trasmittanza:
+    - uw: "1,16"
+      ug: "0,7"
+    - uw: "1,40"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1500"
+  vento: "C5"
+  acustica: "39-46 dB"
+tecnica:
+  - voce: "Serie"
+    valore: "WINDSTOP 73tt PROFILATI estrusi lega: 6060 (UNI 9006/1)"
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto o sormonto"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro e da un setto in alluminio inserito nell’interno (Windstop 73tt plus)"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45°squadrato o a taglio 90° arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio : sezione 73 mm/87 mm . Anta : sezione 79 mm/80,5 mm . Fuga tra telaio e anta : 5 mm . Fuga sul nodo centrale : 5 mm . Aletta di battuta vetro : 21/23 mm . Aletta battuta a muro : 22 mm"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre,vasistas,antaribalta,monoblocchi,bilico, sporgere, portafinestra e portoncini a una o più ante"
+immagini:
+  - src: ../../assets/sistemi/ws-73-tt-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 73 TT con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ws-73-tt-sezione-classic.gif
+    alt: "Sezione quotata del profilo Ponzio WS 73 TT, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-73-tt-sezione-design.gif
+    alt: "Sezione quotata del profilo Ponzio WS 73 TT, linea Design"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-73-tt-sezione-piana.gif
+    alt: "Sezione quotata del profilo Ponzio WS 73 TT, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-73-tt-sezione-standard.gif
+    alt: "Sezione quotata del profilo Ponzio WS 73 TT, linea Standard"
+    tipo: sezione

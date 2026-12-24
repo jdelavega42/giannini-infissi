@@ -1,0 +1,17 @@
+nome: "NT 60 F"
+produttore: Ponzio
+serie: NT
+prodotto: finestre-alluminio
+ordine: 3
+taglioTermico: false
+urlOriginale: /prodotto/nt-60-f/
+descrizione: "Newtec è il sistema per serramenti in alluminio Ponzio a camera R; consente la realizzazione di porte e finestre a battente di diverse tipologie."
+prestazioni: {}
+tecnica: []
+immagini:
+  - src: ../../assets/sistemi/nt-60-f-spaccato.png
+    alt: "Spaccato del profilo Ponzio NT 60 F con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/nt-60-f-sezione-standard.jpg
+    alt: "Sezione quotata del profilo Ponzio NT 60 F, linea Standard"
+    tipo: sezione

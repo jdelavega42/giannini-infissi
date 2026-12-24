@@ -1,0 +1,52 @@
+nome: "WS 55 TT"
+produttore: Ponzio
+serie: WS
+prodotto: finestre-alluminio
+ordine: 9
+taglioTermico: true
+urlOriginale: /prodotto/ws-55-tt/
+descrizione: "Ponzio WS è il sistema per serramenti in alluminio Ponzio a camera europea; consente la realizzazione di porte e finestre a battente."
+prestazioni:
+  trasmittanza:
+    - uw: "1,90"
+      ug: "0,7"
+    - uw: "1,80"
+      ug: "1,0"
+  aria: "Classe 4"
+  acqua: "E1500"
+  vento: "C4"
+  acustica: "37-42 dB"
+tecnica:
+  - voce: "Tolleranze dimensionali e spessori"
+    valore: "UNI EN 12020-02"
+  - voce: "Tenuta aria e acqua"
+    valore: "Giunto aperto"
+  - voce: "Taglio termico"
+    valore: "Realizzato con due astine continue di poliammide rinforzata con fibra di vetro"
+  - voce: "Applicazione del vetro"
+    valore: "Con fermavetro a taglio 45° squadrato o a taglio 90° arrotondato"
+  - voce: "Camera per il vetro"
+    valore: "Variabile secondo i fermavetri usati"
+  - voce: "Dimensioni di base"
+    valore: "Telaio fisso: sez. 52 mm/60 mm. Telaio mobile sezione 52 mm. Fuga tra telaio fisso e telaio mobile: mm 5. Fuga sul nodo centrale mm 5. Aletta di battuta vetro mm 21. Aletta battuta a muro mm 22"
+  - voce: "Impiego"
+    valore: "Il sistema permette la realizzazione di: finestre, wasistas,antaribalta e monoblocchi, portafinestra"
+immagini:
+  - src: ../../assets/sistemi/ws-55-tt-spaccato.png
+    alt: "Spaccato del profilo Ponzio WS 55 TT con vetrocamera"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ws-55-tt-sezione-classic.gif
+    alt: "Sezione quotata del profilo Ponzio WS 55 TT, linea Classic"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-55-tt-sezione-design.gif
+    alt: "Sezione quotata del profilo Ponzio WS 55 TT, linea Design"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-55-tt-sezione-piana.gif
+    alt: "Sezione quotata del profilo Ponzio WS 55 TT, linea Piana"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-55-tt-sezione-standard.gif
+    alt: "Sezione quotata del profilo Ponzio WS 55 TT, linea Standard"
+    tipo: sezione
+  - src: ../../assets/sistemi/ws-55-tt-sezione-5.gif
+    alt: "Sezione quotata del profilo Ponzio WS 55 TT"
+    tipo: sezione

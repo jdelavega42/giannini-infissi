@@ -7,6 +7,7 @@ export type Prodotto = CollectionEntry<'prodotti'>;
 export type Realizzazione = CollectionEntry<'realizzazioni'>;
 export type Guida = CollectionEntry<'guide'>;
 export type Notizia = CollectionEntry<'notizie'>;
+export type Sistema = CollectionEntry<'sistemi'>;
 
 const perOrdine = <T extends { data: { ordine: number } }>(a: T, b: T) => a.data.ordine - b.data.ordine;
 
@@ -88,4 +89,9 @@ export async function getGuide(): Promise<Guida[]> {
 /** Notizie, dalla più recente. */
 export async function getNotizie(limite?: number): Promise<Notizia[]> {
   return (await getCollection('notizie')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, limite);
+}
+
+/** Sistemi dei produttori da mostrare nella scheda tecnica di un prodotto, in ordine di catalogo. */
+export async function getSistemi(prodottoId: string): Promise<Sistema[]> {
+  return (await getCollection('sistemi', (s) => s.data.prodotto === prodottoId)).sort(perOrdine);
 }
