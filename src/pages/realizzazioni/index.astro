@@ -41,9 +41,9 @@ const filtri = idCategorie
   <div class="contenitore elenco">
     <ul class="portfolio" role="list" data-portfolio>
       {
-        lavori.map((l) => (
+        lavori.map((l, i) => (
           <li data-categoria={l.data.categoria}>
-            <SchedaRealizzazione lavoro={l} livello="h2" naturale />
+            <SchedaRealizzazione lavoro={l} livello="h2" naturale priorita={i === 0} />
           </li>
         ))
       }
@@ -142,10 +142,16 @@ const filtri = idCategorie
   .elenco {
     padding-block: var(--s-4) var(--s-5);
   }
-  /* Mosaico: colonne in cui ogni foto tiene le sue proporzioni. */
+  /* Mosaico: colonne in cui ogni foto tiene le sue proporzioni.
+     Su mobile una colonna sola, per dare più spazio a ogni foto. */
   .portfolio {
-    columns: 2;
+    columns: 1;
     column-gap: var(--s-2);
+  }
+  @media (min-width: 40rem) {
+    .portfolio {
+      columns: 2;
+    }
   }
   .portfolio li {
     break-inside: avoid;

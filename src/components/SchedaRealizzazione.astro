@@ -12,8 +12,10 @@ interface Props {
   livello?: 'h2' | 'h3';
   /** Foto nelle sue proporzioni (per la griglia a mosaico) invece che ritagliata in verticale. */
   naturale?: boolean;
+  /** Da usare solo per la prima foto visibile della pagina: viene caricata subito. */
+  priorita?: boolean;
 }
-const { lavoro, livello: Titolo = 'h3', naturale = false } = Astro.props;
+const { lavoro, livello: Titolo = 'h3', naturale = false, priorita = false } = Astro.props;
 const d = lavoro.data;
 const foto = d.galleria[0].src;
 ---
@@ -22,7 +24,7 @@ const foto = d.galleria[0].src;
   <a href={u(urlRealizzazione(lavoro))}>
     {
       naturale ? (
-        <Image src={foto} alt="" widths={larghezze(foto, [240, 360, 480, 640])} sizes={SIZES.mosaico} quality={60} />
+        <Image src={foto} alt="" widths={larghezze(foto, [240, 360, 480, 640])} sizes={SIZES.mosaico} quality={60} priority={priorita} />
       ) : (
         <Image src={foto} alt="" widths={[320, 480, 640]} sizes={SIZES.lavoro} width={640} height={800} fit="cover" quality={70} />
       )
@@ -75,16 +77,13 @@ const foto = d.galleria[0].src;
     line-height: 1.25;
     letter-spacing: 0;
   }
+  /* Schede strette (griglie a due colonne su mobile): testo più compatto.
+     Nel mosaico, su mobile a una colonna, resta quello normale. */
   @media (max-width: 39.99rem) {
-    /* Nel mosaico a due colonne le foto orizzontali sarebbero troppo basse per il testo:
-       hanno un'altezza minima e vengono ritagliate. */
-    .lavoro--naturale img {
-      min-height: 13.5rem;
-    }
-    .lavoro__testo {
+    .lavoro:not(.lavoro--naturale) .lavoro__testo {
       padding: 2.25rem 0.75rem 0.7rem;
     }
-    .lavoro__titolo {
+    .lavoro:not(.lavoro--naturale) .lavoro__titolo {
       font-size: 0.9375rem;
     }
   }
