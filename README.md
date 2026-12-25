@@ -112,7 +112,7 @@ Sito attuale: WordPress 4.9, WooCommerce, tema Kalium, WPBakery, Slider Revoluti
 
 ### Lighthouse, da mobile
 
-Misure con Lighthouse 12 (`npm run misura`). «Prima»: sito attuale, misura singola del 23 dicembre 2026, report in `docs/prima/`. «Dopo»: anteprima pubblicata su GitHub Pages, 24 dicembre 2026, mediana di tre esecuzioni per pagina, report in `docs/dopo/`. Lo script ripete ogni misura tre volte perché una misura singola oscilla con il carico del computer; il numero di esecuzioni si cambia con `ESECUZIONI=5`.
+Misure con Lighthouse 12 (`npm run misura`). «Prima»: sito attuale, misura singola del 23 dicembre 2026, report in `docs/prima/`. «Dopo»: anteprima pubblicata su GitHub Pages, 25 dicembre 2026, mediana di tre esecuzioni per pagina, report in `docs/dopo/`. Lo script ripete ogni misura tre volte perché una misura singola oscilla con il carico del computer; il numero di esecuzioni si cambia con `ESECUZIONI=5`.
 
 | Pagina | Metrica | Prima | Dopo |
 | --- | --- | --- | --- |
@@ -123,17 +123,17 @@ Misure con Lighthouse 12 (`npm run misura`). «Prima»: sito attuale, misura sin
 | Home | Contenuto principale (LCP) | 9,6 s | 1,4 s |
 | Home | Peso trasferito | 2.491 KB | 419 KB |
 | Home | Richieste | 72 | 17 |
-| Home | Altezza della pagina (412 px) | 7.765 px | 7.794 px |
+| Home | Altezza della pagina (412 px) | 7.765 px | 7.953 px |
 | Porte blindate | Prestazioni | 70 | 100 |
 | Porte blindate | Accessibilità | 84 | 100 |
 | Porte blindate | LCP | 5,2 s | 1,2 s |
-| Porte blindate | Peso trasferito | 2.024 KB | 116 KB |
+| Porte blindate | Peso trasferito | 2.024 KB | 117 KB |
 | Contatti | Prestazioni | 58 | 100 |
 | Contatti | Accessibilità | 84 | 100 |
 | Contatti | LCP | 15,3 s | 1,1 s |
 | Contatti | Richieste | 112 | 8 |
 
-L'altezza della home su mobile è tornata vicina a quella di partenza: il design ora mette in pagina il mosaico dei lavori e la sezione Area Ponzio. La differenza è nel contenuto: prima erano 16 loghi impilati e un lungo testo, ora sono fotografie di lavori.
+L'altezza della home su mobile è di poco superiore a quella di partenza (circa 190 px in più): il design mette in pagina il mosaico dei lavori e la sezione Area Ponzio. La differenza è nel contenuto: prima erano 16 loghi impilati e un lungo testo, ora sono fotografie di lavori.
 
 Il punteggio SEO dell'anteprima (63) è penalizzato dal `noindex`: è previsto, e sparisce con `PUBLIC_ANTEPRIMA=false`.
 
