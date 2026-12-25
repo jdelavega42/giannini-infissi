@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:link": "node scripts/verifica-build.mjs",
-    "misura": "node scripts/misura.mjs"
+    "misura": "node scripts/misura.mjs",
+    "verifica": "astro build && node scripts/verifica-build.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

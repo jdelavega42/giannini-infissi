@@ -36,6 +36,28 @@ Per provare la build come su GitHub Pages:
 npm run build && npm run check:link && npm run preview
 ```
 
+### Con Docker
+
+In alternativa, senza Node installato. Il sito non pubblica porte: passa da un proxy comune (Traefik, rete Docker `proxy`, porta 80) che va avviato una volta sola e serve tutti i progetti in locale.
+
+```bash
+docker compose up -d
+```
+
+Costruisce il sito, controlla i link e lo serve su `http://giannini-infissi.localhost/giannini-infissi/`.
+
+```bash
+docker compose exec sito npm run verifica
+```
+
+Ricostruisce e ricontrolla dopo una modifica; l'anteprima serve subito la nuova build.
+
+```bash
+docker compose run --rm misura
+```
+
+Esegue Lighthouse (Chromium nel container) su home, porte blindate e contatti; i report vanno in `docs/locale/`, che non è nel repository.
+
 `check:link` controlla su `dist/` link interni, immagini, font, richieste a terzi, testi segnaposto, title e description, e stampa tutti i link `tel:` e `mailto:` decodificati.
 
 ## Variabili d'ambiente

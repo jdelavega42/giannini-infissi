@@ -1,0 +1,61 @@
+# Ambiente locale in Docker. Non pubblica porte: il sito si raggiunge dal proxy comune
+# (cartella ../_proxy, rete «proxy») su http://giannini-infissi.localhost/giannini-infissi/
+#
+#   docker compose up -d                 costruisce, verifica i link e serve il sito
+#   docker compose exec sito npm run verifica     ricostruisce e ricontrolla dopo una modifica
+#   docker compose run --rm misura       Lighthouse sulle pagine principali
+name: giannini-infissi
+
+x-node: &node
+  image: node:24-slim
+  working_dir: /app
+  volumes:
+    - .:/app
+    # Dipendenze compilate per Linux, separate da quelle del Mac.
+    - node_modules:/app/node_modules
+  environment:
+    SITE_URL: https://jdelavega42.github.io
+    BASE_PATH: /giannini-infissi
+
+services:
+  sito:
+    <<: *node
+    command: sh docker/avvia.sh
+    restart: unless-stopped
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4321/giannini-infissi/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.giannini-infissi.rule=Host(`giannini-infissi.localhost`)
+      - traefik.http.routers.giannini-infissi.entrypoints=web
+      - traefik.http.services.giannini-infissi.loadbalancer.server.port=4321
+
+  # Lighthouse con Chromium, dentro la rete Docker: misura il sito servito da «sito».
+  misura:
+    build:
+      context: docker
+      dockerfile: misura.Dockerfile
+    profiles: ["misura"]
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    networks:
+      - proxy
+    depends_on:
+      sito:
+        condition: service_healthy
+    command: sh docker/misura.sh
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  node_modules:
