@@ -1,0 +1,24 @@
+nome: "SA 15"
+produttore: "Secco Sistemi"
+serie: "SA"
+prodotto: serramenti-acciaio
+ordine: 9
+sintesi: "Profili snelli, senza taglio termico"
+urlOriginale: /prodotto/sa-15/
+descrizione: "Profili snelli che reggono vetrate grandi e pesanti. Non è a taglio termico: l’isolamento dipende dal vetro e dalla poca superficie di metallo esposta. Adatto al restauro come alle grandi vetrate."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte"
+  - voce: "Taglio termico"
+    valore: "No"
+  - voce: "Materiali"
+    valore: "Acciaio zincato verniciato, acciaio inox 304 e 316, corten, ottone"
+  - voce: "Versioni"
+    valore: "A sormonto o complanare"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-sa-15.jpg
+    alt: "Particolare di un serramento Secco Sistemi SA 15"
+    tipo: spaccato

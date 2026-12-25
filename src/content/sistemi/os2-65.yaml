@@ -1,0 +1,26 @@
+nome: "OS2 65"
+produttore: "Secco Sistemi"
+serie: "OS2"
+prodotto: serramenti-acciaio
+ordine: 1
+sintesi: "Ferrofinestra a taglio termico · 65 mm"
+urlOriginale: /prodotto/os2-65/
+descrizione: "Ferrofinestra a taglio termico dai profili molto sottili. Nasce per sostituire i serramenti in ferro dell’Ottocento e del primo Novecento senza cambiarne il disegno; si usa anche nel nuovo, dove si cerca trasparenza."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte"
+  - voce: "Taglio termico"
+    valore: "Sì"
+  - voce: "Profondità"
+    valore: "65 mm"
+  - voce: "Sezione in vista"
+    valore: "Nodo laterale da 27 a 47 mm; nodo centrale 62 mm"
+  - voce: "Vetro"
+    valore: "Isolante, fino a 40 mm"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-os2-65.jpg
+    alt: "Particolare di un serramento Secco Sistemi OS2 65"
+    tipo: spaccato

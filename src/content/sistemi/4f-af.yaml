@@ -1,0 +1,18 @@
+nome: "4F AF"
+produttore: "Secco Sistemi"
+serie: "Tagliafuoco"
+prodotto: serramenti-acciaio
+ordine: 16
+sintesi: "Facciata resistente al fuoco"
+urlOriginale: /prodotto/4f-af/
+descrizione: "Facciata resistente al fuoco con profili di sezione e profondità ridotte, come partizione interna o rivestimento esterno."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Facciata resistente al fuoco"
+  - voce: "Durata"
+    valore: "Fino a 90 minuti"
+immagini:
+  - src: ../../assets/sistemi/secco-4f-af.jpg
+    alt: "Particolare di un serramento Secco Sistemi 4F AF"
+    tipo: spaccato

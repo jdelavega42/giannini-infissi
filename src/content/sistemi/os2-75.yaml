@@ -1,0 +1,28 @@
+nome: "OS2 75"
+produttore: "Secco Sistemi"
+serie: "OS2"
+prodotto: serramenti-acciaio
+ordine: 2
+sintesi: "Ferrofinestra a taglio termico · 77 mm"
+urlOriginale: /prodotto/os2-75/
+descrizione: "Il ferrofinestra per chi vuole disegnare l’infisso nei dettagli: oltre quaranta profili e molte aperture combinabili, anche in vetrate continue. Cerniere e binari restano nascosti a serramento chiuso."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte, anche a bilico e a libro"
+  - voce: "Taglio termico"
+    valore: "Sì"
+  - voce: "Profondità"
+    valore: "77 mm"
+  - voce: "Sezione in vista"
+    valore: "Nodo laterale da 27 a 62 mm; nodo centrale 62 mm"
+  - voce: "Vetro"
+    valore: "Isolante, fino a 50 mm"
+  - voce: "Dimensioni massime"
+    valore: "Anta a ribalta fino a 130 × 290 cm; ante a bilico e a libro fino a 100 × 290 cm"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-os2-75.jpg
+    alt: "Particolare di un serramento Secco Sistemi OS2 75"
+    tipo: spaccato

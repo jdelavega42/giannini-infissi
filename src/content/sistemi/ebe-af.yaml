@@ -1,0 +1,20 @@
+nome: "EBE AF"
+produttore: "Secco Sistemi"
+serie: "Tagliafuoco"
+prodotto: serramenti-acciaio
+ordine: 14
+sintesi: "Tagliafuoco EI 30"
+urlOriginale: /prodotto/ebe-af/
+descrizione: "Porte e vetrate tagliafuoco con lo stesso aspetto degli altri serramenti EBE, così non si distinguono dal resto dell’edificio. Per interno ed esterno."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Porte e partizioni vetrate tagliafuoco"
+  - voce: "Classe"
+    valore: "EI 30"
+  - voce: "Norma di prova"
+    valore: "EN 1634-1"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-af.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE AF"
+    tipo: spaccato

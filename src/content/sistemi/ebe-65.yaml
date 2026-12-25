@@ -1,0 +1,28 @@
+nome: "EBE 65"
+produttore: "Secco Sistemi"
+serie: "EBE"
+prodotto: serramenti-acciaio
+ordine: 3
+sintesi: "Taglio termico · 65 mm"
+urlOriginale: /prodotto/ebe-65/
+descrizione: "Profili strutturali robusti ma di sezione contenuta, con giunzione a taglio termico. Anta e telaio sono a sormonto all’interno e complanari all’esterno."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte"
+  - voce: "Taglio termico"
+    valore: "Sì, in poliammide e poliuretano"
+  - voce: "Profondità"
+    valore: "65 mm"
+  - voce: "Vetro"
+    valore: "Isolante, fino a 48 mm"
+  - voce: "Anta e telaio"
+    valore: "A sormonto all’interno, complanari all’esterno"
+  - voce: "Tenuta"
+    valore: "Doppia guarnizione per le porte; giunto aperto a tre livelli per le finestre"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-65.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE 65"
+    tipo: spaccato

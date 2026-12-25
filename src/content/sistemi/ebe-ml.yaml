@@ -1,0 +1,24 @@
+nome: "EBE ML"
+produttore: "Secco Sistemi"
+serie: "EBE"
+prodotto: serramenti-acciaio
+ordine: 8
+sintesi: "Metallo fuori, legno massello dentro"
+urlOriginale: /prodotto/ebe-ml/
+descrizione: "Serramento misto: profilo in metallo all’esterno, che chiede poca manutenzione, e legno massello all’interno. La rigidezza dell’acciaio permette finestre grandi con sezioni più strette di quelle del legno."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte"
+  - voce: "Taglio termico"
+    valore: "Sì"
+  - voce: "Sezione"
+    valore: "85 mm"
+  - voce: "Versioni"
+    valore: "Acciaio-legno, acciaio inox-legno, corten-legno, ottone-legno"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-ml.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE ML"
+    tipo: spaccato

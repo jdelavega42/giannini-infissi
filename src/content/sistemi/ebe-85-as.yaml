@@ -1,0 +1,20 @@
+nome: "EBE 85 AS"
+produttore: "Secco Sistemi"
+serie: "EBE"
+prodotto: serramenti-acciaio
+ordine: 6
+sintesi: "Alzante scorrevole a taglio termico"
+urlOriginale: /prodotto/ebe-85-as/
+descrizione: "L’alzante scorrevole in acciaio: grandi pareti vetrate in cui ante pesanti e di grande formato si alternano a specchiature fisse."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Alzante scorrevole"
+  - voce: "Taglio termico"
+    valore: "Sì"
+  - voce: "Sezione in vista"
+    valore: "94 mm su tutti i lati, oppure 69 mm su nodo centrale, montanti laterali e traverso superiore"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-85-as.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE 85 AS"
+    tipo: spaccato

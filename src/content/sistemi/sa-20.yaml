@@ -1,0 +1,24 @@
+nome: "SA 20"
+produttore: "Secco Sistemi"
+serie: "SA"
+prodotto: serramenti-acciaio
+ordine: 10
+sintesi: "Robusto, in lamiera da 2 mm saldata"
+urlOriginale: /prodotto/sa-20/
+descrizione: "Per i luoghi che chiedono robustezza e sicurezza anche su grandi superfici: banche, negozi, uffici giudiziari, musei. I telai sono saldati in un pezzo unico."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte, ad apertura interna ed esterna"
+  - voce: "Materiale"
+    valore: "Lamiera di acciaio zincato, spessore 2 mm"
+  - voce: "Assemblaggio"
+    valore: "Per saldatura"
+  - voce: "Accessori"
+    valore: "Profili con camera europea"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-sa-20.jpg
+    alt: "Particolare di un serramento Secco Sistemi SA 20"
+    tipo: spaccato

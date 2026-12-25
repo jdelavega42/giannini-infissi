@@ -1,0 +1,22 @@
+nome: "4F 1"
+produttore: "Secco Sistemi"
+serie: "4F"
+prodotto: serramenti-acciaio
+ordine: 11
+sintesi: "Facciata a montanti e traversi"
+urlOriginale: /prodotto/4f1/
+descrizione: "Facciata vetrata con montanti strutturali stretti ma molto rigidi, per grandi campiture di vetro. Integra finestre e porte."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Facciata continua"
+  - voce: "Montanti"
+    valore: "Sezione 50 mm"
+  - voce: "Materiali"
+    valore: "Acciaio, acciaio inox, corten"
+  - voce: "Norma di prova"
+    valore: "EN 13830"
+immagini:
+  - src: ../../assets/sistemi/secco-4f1.jpg
+    alt: "Particolare di un serramento Secco Sistemi 4F 1"
+    tipo: spaccato

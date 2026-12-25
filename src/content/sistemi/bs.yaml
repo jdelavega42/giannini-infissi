@@ -1,0 +1,40 @@
+nome: "BS"
+produttore: "Ponzio"
+serie: "Ponzio 100"
+prodotto: porte-ingresso-alluminio
+ordine: 1
+sintesi: "Anta cieca coibentata · fino a 1,0 W/m²K"
+urlOriginale: /prodotto/bs/
+descrizione: "Porta d’ingresso ad anta cieca: un pannello in alluminio con isolante in poliuretano, su telaio a Z e soglia termica. Si monta a muro oppure dentro una facciata continua."
+prestazioni: {}
+tecnica:
+  - voce: "Anta"
+    valore: "Cieca, con pannello in alluminio e isolante in poliuretano"
+  - voce: "Rivestimento esterno"
+    valore: "Pannello Bugnato o Plana"
+  - voce: "Telaio"
+    valore: "A Z"
+  - voce: "Soglia"
+    valore: "Termica"
+  - voce: "Trasmittanza termica"
+    valore: "Fino a 1,0 W/m²K"
+  - voce: "Composizioni"
+    valore: "Una anta, anche con sopraluce"
+  - voce: "Su facciata"
+    valore: "Inseribile nella facciata continua Ponzio WS 50 RG"
+immagini:
+  - src: ../../assets/sistemi/ponzio100-bs-spaccato.png
+    alt: "Spaccato della porta d’ingresso Ponzio 100 BS"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ponzio100-bs-assonometria.jpg
+    alt: "Tavola Ponzio 100 BS, assonometria: anta BS, telaio a Z, soglia termica, pannello in alluminio con isolante in poliuretano, rivestimento esterno bugnato; fino a 1,0 W/m²K"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-bs-su-facciata.jpg
+    alt: "Tavola Ponzio 100 BS su una facciata: facciata continua WS 50 RG, telaio, soglia termica, anta BS, pannello isolato, rivestimento esterno Plana; fino a 1,0 W/m²K"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-bs-gl-sezione-orizzontale.jpg
+    alt: "Tavola Ponzio 100 BS e GL, sezioni orizzontali: BS a una anta, GL a una anta in vetro, GL in vetro con due fianchi luce fissi"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-bs-gl-sezione-verticale.jpg
+    alt: "Tavola Ponzio 100 BS e GL, sezioni verticali: BS a una anta, BS con sopraluce, GL a una anta in vetro"
+    tipo: tavola

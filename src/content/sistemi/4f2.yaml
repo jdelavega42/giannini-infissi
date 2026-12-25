@@ -1,0 +1,20 @@
+nome: "4F 2"
+produttore: "Secco Sistemi"
+serie: "4F"
+prodotto: serramenti-acciaio
+ordine: 12
+sintesi: "Facciata riportata, materiali combinabili"
+urlOriginale: /prodotto/4f2/
+descrizione: "Facciata riportata per grandi superfici vetrate, con materiali diversi dentro e fuori. Le copertine in vista sono larghe solo 50 mm."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Facciata continua riportata"
+  - voce: "Copertine"
+    valore: "Ingombro in vista 50 mm"
+  - voce: "Materiali"
+    valore: "Acciaio, acciaio inox, corten, ottone brunito; all’interno anche legno"
+immagini:
+  - src: ../../assets/sistemi/secco-4f2.jpg
+    alt: "Particolare di un serramento Secco Sistemi 4F 2"
+    tipo: spaccato

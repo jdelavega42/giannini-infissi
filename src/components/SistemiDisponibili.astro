@@ -35,7 +35,7 @@ const sintesi = (s: Sistema) =>
     {
       conConfronto
         ? `Dati dei cataloghi ${produttore}. Le prestazioni cambiano con dimensioni, vetro e posa: quelle valide per il vostro infisso le indichiamo nel preventivo.`
-        : `Disegni dei cataloghi ${produttore}. Linee e finiture disponibili le vediamo insieme al sopralluogo.`
+        : `Immagini e dati dei cataloghi ${produttore}. Misure, finiture e fattibilità le definiamo insieme al sopralluogo.`
     }
   </p>
 
@@ -79,6 +79,7 @@ const sintesi = (s: Sistema) =>
         const d = s.data;
         const spaccato = d.immagini.find((i) => i.tipo === 'spaccato');
         const sezioni = d.immagini.filter((i) => i.tipo === 'sezione');
+        const tavole = d.immagini.filter((i) => i.tipo === 'tavola');
         const p = d.prestazioni;
         const prestazioni = [
           ...(p.trasmittanza ?? []).map((t) => ({
@@ -101,7 +102,7 @@ const sintesi = (s: Sistema) =>
             </summary>
             <div class="schede__corpo">
               {d.descrizione && <p class="schede__descrizione">{d.descrizione}</p>}
-              {d.immagini.length > 0 && (
+              {(spaccato || sezioni.length > 0) && (
                 <ul class="figure" role="list">
                   {spaccato && (
                     <li>
@@ -111,6 +112,16 @@ const sintesi = (s: Sistema) =>
                   {sezioni.map((i) => (
                     <li>
                       {/* Disegni quotati: alla dimensione originale, mai ingranditi. */}
+                      <Image src={i.src} alt={i.alt} width={i.src.width} height={i.src.height} densities={[1]} quality={80} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {tavole.length > 0 && (
+                <ul class="figure figure--tavole" role="list">
+                  {tavole.map((i) => (
+                    <li>
+                      {/* Tavole di catalogo con testo: grandi abbastanza da leggersi, mai oltre l'originale. */}
                       <Image src={i.src} alt={i.alt} width={i.src.width} height={i.src.height} densities={[1]} quality={80} />
                     </li>
                   ))}
@@ -312,6 +323,13 @@ const sintesi = (s: Sistema) =>
   .figure img {
     max-width: 100%;
     height: auto;
+  }
+  .figure--tavole {
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    align-items: start;
+  }
+  .figure--tavole img {
+    border: 1px solid var(--grigio-bordo);
   }
   .schede__tabelle {
     display: grid;

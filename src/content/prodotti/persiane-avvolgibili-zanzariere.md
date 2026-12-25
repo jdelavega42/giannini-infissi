@@ -38,6 +38,8 @@ galleria:
     alt: "Portico con portefinestre bianche protette da una zanzariera a scorrimento laterale"
   - src: ../../assets/img/avvolgibile-profilo.png
     alt: "Sezione di una stecca di avvolgibile bianca"
+titoloSistemi: "Tipi di persiana"
+introSistemi: "Le persiane in alluminio che realizziamo: aprite un tipo per vederne i disegni."
 categorie: [zanzariere]
 faq:
   - domanda: "Meglio persiane o avvolgibili?"

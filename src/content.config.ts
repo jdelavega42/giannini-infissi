@@ -36,6 +36,9 @@ const prodotti = defineCollection({
       titoloSpecifiche: z.string().optional(),
       specifiche: z.array(z.object({ voce: z.string(), valore: z.string() })).default([]),
       notaSpecifiche: z.string().optional(),
+      /** Titolo e introduzione della sezione con i sistemi dei produttori, se il prodotto ne ha. */
+      titoloSistemi: z.string().optional(),
+      introSistemi: z.string().optional(),
       galleria: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       categorie: z.array(z.enum(idCategorie)).default([]),
       faq: z.array(z.object({ domanda: z.string(), risposta: z.string() })).default([]),
@@ -114,7 +117,7 @@ const sistemi = defineCollection({
         })
         .default({}),
       tecnica: z.array(z.object({ voce: z.string(), valore: z.string() })).default([]),
-      immagini: z.array(z.object({ src: image(), alt: z.string(), tipo: z.enum(['spaccato', 'sezione']) })).default([]),
+      immagini: z.array(z.object({ src: image(), alt: z.string(), tipo: z.enum(['spaccato', 'sezione', 'tavola']) })).default([]),
     }),
 });
 

@@ -72,3 +72,16 @@ Pagine `/infissi/finestre-alluminio/`, `/infissi/scorrevoli/` (sezione «Sistemi
 - **Scorrevoli, immagini**: una sola per serie (lo spaccato); nessuna sezione quotata sul vecchio sito.
 - **Persiane**: nove tipi, con testi riscritti. Solo la Persiana Scudo ha scheda tecnica e classe antieffrazione (RC3/RC4, da confermare con il certificato). Verificare che tutti i tipi siano ancora realizzati.
 - **Persiana rustica con telaio**: i due disegni di fissaggio sono descritti come «con cardini» e «con staffa» in base all'ordine sul vecchio sito (fig. 1 e fig. 2); da confermare.
+
+## Porte d'ingresso Ponzio 100 e serramenti in acciaio
+
+Pagine nuove `/infissi/porte-ingresso-alluminio/` e `/ferro/serramenti-acciaio/`, ricavate dalle schede «Ponzio 100» e «Ferro» del vecchio sito.
+
+- **Offerta attuale**: confermare che l'azienda propone ancora le porte Ponzio 100 (BS, GL, LX) e tutti i 16 sistemi Secco Sistemi elencati, comprese facciate (4F 1, 4F 2, HT Infinities) e tagliafuoco (EBE AF, SA AF, 4F AF). Togliere quelli che non tratta.
+- **Diritti sulle immagini**: le tavole Ponzio 100 e le 16 foto di dettaglio Secco Sistemi sono materiale di catalogo dei produttori. Per Secco Sistemi serve un'autorizzazione a parte.
+- **Foto di copertina**: nessuna delle due pagine ha una foto di un lavoro proprio. La pagina porte usa la vetrata d'ingresso, la pagina acciaio la parete vetrata con telaio nero, entrambe già nel portfolio. Servono foto di una porta d'ingresso in alluminio e di un serramento in acciaio realizzati dall'azienda.
+- **Lavori collegati**: le due pagine non mostrano «Lavori già fatti» perché non sappiamo quali realizzazioni usano questi sistemi. Indicare quali collegare.
+- **Ponzio 100, dati**: trasmittanze (1,0 e 0,49 W/m²K) e classe RC3 sono trascritte dalle tavole di catalogo del 2018, da verificare. Per la serie GL il catalogo non dichiara una trasmittanza.
+- **Ponzio 100, accessori e maniglioni**: sul vecchio sito le due sezioni erano vuote; non riportate.
+- **4F 2, norma**: il vecchio sito cita «EN 1383», probabile refuso per EN 13830. Norma non riportata.
+- **Testi**: descrizioni riscritte a partire dai dati del catalogo; le voci tecniche (misure, classi, norme) sono quelle del produttore.

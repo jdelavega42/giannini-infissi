@@ -1,0 +1,18 @@
+nome: "SA AF"
+produttore: "Secco Sistemi"
+serie: "Tagliafuoco"
+prodotto: serramenti-acciaio
+ordine: 15
+sintesi: "Tagliafuoco EW 30/60/90"
+urlOriginale: /prodotto/sa-af/
+descrizione: "Porte e vetrate tagliafuoco con materiali, forme e accessori dei serramenti SA. Per interno ed esterno."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Porte e partizioni vetrate tagliafuoco"
+  - voce: "Classi"
+    valore: "EW 30, EW 60, EW 90"
+immagini:
+  - src: ../../assets/sistemi/secco-sa-af.jpg
+    alt: "Particolare di un serramento Secco Sistemi SA AF"
+    tipo: spaccato

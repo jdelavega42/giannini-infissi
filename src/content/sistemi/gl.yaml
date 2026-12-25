@@ -1,0 +1,36 @@
+nome: "GL"
+produttore: "Ponzio"
+serie: "Ponzio 100"
+prodotto: porte-ingresso-alluminio
+ordine: 2
+sintesi: "Anta vetrata con triplo vetro"
+urlOriginale: /prodotto/gl/
+descrizione: "La versione vetrata: anta con triplo vetro isolante, su telaio a Z e soglia termica. Si completa con fianchi luce fissi, anche ad angolo."
+prestazioni: {}
+tecnica:
+  - voce: "Anta"
+    valore: "Vetrata, con triplo vetro isolante"
+  - voce: "Telaio"
+    valore: "A Z"
+  - voce: "Soglia"
+    valore: "Termica"
+  - voce: "Composizioni"
+    valore: "Una anta; con uno o due fianchi luce fissi; con fianco luce ad angolo"
+  - voce: "In abbinamento"
+    valore: "Seconda anta di una porta LX a due ante asimmetriche"
+immagini:
+  - src: ../../assets/sistemi/ponzio100-gl-spaccato.png
+    alt: "Spaccato della porta d’ingresso vetrata Ponzio 100 GL"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ponzio100-gl-fianchi-luce.jpg
+    alt: "Tavola Ponzio 100 GL con due fianchi luce: telaio a Z, fianchi luce fissi, soglia termica, anta GL, triplo vetro isolante"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-gl-fianco-luce-angolo.jpg
+    alt: "Tavola Ponzio 100 GL con fianco luce ad angolo: telaio a Z, fianco luce fisso ad angolo, soglia termica, triplo vetro isolante"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-bs-gl-sezione-orizzontale.jpg
+    alt: "Tavola Ponzio 100 BS e GL, sezioni orizzontali: BS a una anta, GL a una anta in vetro, GL in vetro con due fianchi luce fissi"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-bs-gl-sezione-verticale.jpg
+    alt: "Tavola Ponzio 100 BS e GL, sezioni verticali: BS a una anta, BS con sopraluce, GL a una anta in vetro"
+    tipo: tavola

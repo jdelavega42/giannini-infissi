@@ -1,0 +1,20 @@
+nome: "HT Infinities"
+produttore: "Secco Sistemi"
+serie: "HT"
+prodotto: serramenti-acciaio
+ordine: 13
+sintesi: "Facciata ventilata"
+urlOriginale: /prodotto/ht-infinities/
+descrizione: "Rivestimento a facciata ventilata, per edifici nuovi e per la riqualificazione energetica di quelli esistenti. Può integrare pannelli fotovoltaici."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Facciata ventilata"
+  - voce: "Finiture"
+    valore: "In quattro materiali"
+  - voce: "Fotovoltaico"
+    valore: "Pannelli integrabili nella facciata"
+immagini:
+  - src: ../../assets/sistemi/secco-ht-infinities.jpg
+    alt: "Particolare di un serramento Secco Sistemi HT Infinities"
+    tipo: spaccato

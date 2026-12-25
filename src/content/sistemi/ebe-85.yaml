@@ -1,0 +1,28 @@
+nome: "EBE 85"
+produttore: "Secco Sistemi"
+serie: "EBE"
+prodotto: serramenti-acciaio
+ordine: 5
+sintesi: "Taglio termico · 85 mm · vetri fino a 68 mm"
+urlOriginale: /prodotto/ebe-85/
+descrizione: "Il profilo più profondo della famiglia EBE, per chi chiede di più su isolamento termico e acustico: accoglie vetri isolanti di grande spessore."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte"
+  - voce: "Taglio termico"
+    valore: "Sì, in poliammide e poliuretano"
+  - voce: "Profondità"
+    valore: "85 mm"
+  - voce: "Vetro"
+    valore: "Isolante, fino a 68 mm"
+  - voce: "Anta e telaio"
+    valore: "A sormonto all’interno, complanari all’esterno"
+  - voce: "Tenuta"
+    valore: "Doppia guarnizione per le porte; giunto aperto a tre livelli per le finestre"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-85.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE 85"
+    tipo: spaccato

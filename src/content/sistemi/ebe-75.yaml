@@ -1,0 +1,28 @@
+nome: "EBE 75"
+produttore: "Secco Sistemi"
+serie: "EBE"
+prodotto: serramenti-acciaio
+ordine: 4
+sintesi: "Taglio termico · 75 mm · complanare"
+urlOriginale: /prodotto/ebe-75/
+descrizione: "Come EBE 65, ma con anta e telaio complanari su entrambi i lati: una superficie continua, dentro e fuori."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Finestre e porte"
+  - voce: "Taglio termico"
+    valore: "Sì, in poliammide e poliuretano"
+  - voce: "Profondità"
+    valore: "75 mm"
+  - voce: "Vetro"
+    valore: "Isolante, fino a 48 mm"
+  - voce: "Anta e telaio"
+    valore: "Complanari all’interno e all’esterno"
+  - voce: "Tenuta"
+    valore: "Doppia guarnizione per le porte; giunto aperto a tre livelli per le finestre"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-75.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE 75"
+    tipo: spaccato

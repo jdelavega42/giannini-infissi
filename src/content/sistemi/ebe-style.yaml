@@ -1,0 +1,24 @@
+nome: "EBE Style"
+produttore: "Secco Sistemi"
+serie: "EBE"
+prodotto: serramenti-acciaio
+ordine: 7
+sintesi: "In ottone brunito, con modanature"
+urlOriginale: /prodotto/ebe-style/
+descrizione: "Variante di EBE 65 ed EBE 85 con modanature simmetriche su anta e fermavetro. È in ottone, che una volta brunito prende i toni caldi del bronzo."
+prestazioni: {}
+tecnica:
+  - voce: "Tipo"
+    valore: "Porte ad apertura interna ed esterna; finestre a battente e a bilico"
+  - voce: "Taglio termico"
+    valore: "Sì"
+  - voce: "Profondità"
+    valore: "65 o 85 mm"
+  - voce: "Materiale"
+    valore: "Ottone OT67, anche brunito"
+  - voce: "Norma di prova"
+    valore: "EN 14351-1"
+immagini:
+  - src: ../../assets/sistemi/secco-ebe-style.jpg
+    alt: "Particolare di un serramento Secco Sistemi EBE Style"
+    tipo: spaccato

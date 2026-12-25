@@ -1,0 +1,47 @@
+nome: "LX"
+produttore: "Ponzio"
+serie: "Ponzio 100"
+prodotto: porte-ingresso-alluminio
+ordine: 3
+sintesi: "La più isolata · fino a 0,49 W/m²K · anche RC3"
+urlOriginale: /prodotto/lx/
+descrizione: "La porta più isolata delle tre: pannello liscio dentro e fuori, con isolante in poliuretano stabilizzato. Esiste anche in versione antieffrazione."
+prestazioni:
+  antieffrazione: "RC3, nella versione antieffrazione"
+tecnica:
+  - voce: "Anta"
+    valore: "Cieca: pannello interno in alluminio liscio, isolante in poliuretano stabilizzato con lastra in alluminio, pannello esterno Plana"
+  - voce: "Telaio"
+    valore: "A Z"
+  - voce: "Soglia"
+    valore: "Termica"
+  - voce: "Cerniere"
+    valore: "Registrabili, a tre ali"
+  - voce: "Trasmittanza termica"
+    valore: "Fino a 0,49 W/m²K"
+  - voce: "Versione antieffrazione"
+    valore: "Isolante con lastra in acciaio zincato da 1 mm, serratura automatica a triplice chiusura autobloccante, rostri di sicurezza tra telaio e anta, terminali anti sollevamento"
+  - voce: "Composizioni"
+    valore: "Una anta; con fianchi luce; a due ante asimmetriche con anta GL"
+immagini:
+  - src: ../../assets/sistemi/ponzio100-lx-spaccato.png
+    alt: "Spaccato della porta d’ingresso Ponzio 100 LX con soglia termica"
+    tipo: spaccato
+  - src: ../../assets/sistemi/ponzio100-lx-esterna.jpg
+    alt: "Tavola Ponzio 100 LX, vista esterna: anta LX, telaio a Z, soglia termica, pannello interno liscio, isolante in poliuretano, pannello esterno Plana; versione antieffrazione RC3; fino a 0,49 W/m²K"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-lx-interna.jpg
+    alt: "Tavola Ponzio 100 LX, vista interna: anta LX, telaio a Z, bordo ferma pannello, cerniera registrabile a tre ali; versione antieffrazione RC3; fino a 0,49 W/m²K"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-lx-fianchi-luce.jpg
+    alt: "Tavola Ponzio 100 LX con fianchi luce fissi e triplo vetro isolante; fino a 0,49 W/m²K"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-lx-con-gl.jpg
+    alt: "Tavola Ponzio 100 LX con anta GL: porta a due ante con nodo centrale, anta vetrata e anta cieca; fino a 0,49 W/m²K"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-lx-sezione-orizzontale.jpg
+    alt: "Tavola Ponzio 100 LX, sezioni orizzontali: una anta, due ante asimmetriche LX e GL, una anta con due fianchi luce"
+    tipo: tavola
+  - src: ../../assets/sistemi/ponzio100-lx-sezione-verticale.jpg
+    alt: "Tavola Ponzio 100 LX, sezioni verticali: LX a una anta, GL a una anta in vetro, fianco luce"
+    tipo: tavola
