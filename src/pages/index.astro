@@ -126,6 +126,41 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     </div>
   </section>
 
+  <section class="sezione" aria-labelledby="recensioni-titolo">
+    <div class="contenitore recensioni">
+      <h2 id="recensioni-titolo">La parola ai clienti</h2>
+      {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
+      <img src={logoGoogle.src} alt={`Google: ${azienda.recensioni.voto} stelle su 5`} width="185" height="90" loading="lazy" decoding="async" />
+      <div class="recensioni__azioni">
+        <a class="bottone bottone--secondario" href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
+          Leggi le recensioni<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
+        </a>
+        <a class="bottone bottone--secondario" href={linkRecensioni.scrivi} target="_blank" rel="noopener noreferrer">
+          Lascia una recensione<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--grigia" aria-labelledby="azienda-titolo">
+    <div class="contenitore azienda">
+      <div>
+        <h2 id="azienda-titolo">Un’officina di famiglia, dal {azienda.annoFondazione}</h2>
+        <p class="sommario">
+          Vittorio Giannini apre l’attività nel {azienda.annoFondazione}, lavorando il ferro e costruendo porte blindate
+          artigianali. Oggi produciamo anche infissi in alluminio, con macchinari di precisione e uno showroom dove
+          aprire, chiudere e provare i serramenti.
+        </p>
+        <dl class="numeri">
+          <div><dt>{anni} anni</dt><dd>di attività a Roma</dd></div>
+          <div><dt>{azienda.sede.superficieMq} m²</dt><dd>circa, tra officina e showroom</dd></div>
+          <div><dt>{squadra}</dt><dd>le stesse dal rilievo alla posa</dd></div>
+        </dl>
+        <a class="freccia" href={u('/azienda/')}>La nostra storia</a>
+      </div>
+    </div>
+  </section>
+
   <section class="sezione" aria-labelledby="ponzio-titolo">
     <div class="contenitore ponzio">
       <div class="ponzio__testo">
@@ -152,41 +187,6 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
         <div>
           {notizie.map((n) => <SchedaNotizia notizia={n} />)}
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione sezione--grigia" aria-labelledby="azienda-titolo">
-    <div class="contenitore azienda">
-      <div>
-        <h2 id="azienda-titolo">Un’officina di famiglia, dal {azienda.annoFondazione}</h2>
-        <p class="sommario">
-          Vittorio Giannini apre l’attività nel {azienda.annoFondazione}, lavorando il ferro e costruendo porte blindate
-          artigianali. Oggi produciamo anche infissi in alluminio, con macchinari di precisione e uno showroom dove
-          aprire, chiudere e provare i serramenti.
-        </p>
-        <dl class="numeri">
-          <div><dt>{anni} anni</dt><dd>di attività a Roma</dd></div>
-          <div><dt>{azienda.sede.superficieMq} m²</dt><dd>circa, tra officina e showroom</dd></div>
-          <div><dt>{squadra}</dt><dd>le stesse dal rilievo alla posa</dd></div>
-        </dl>
-        <a class="freccia" href={u('/azienda/')}>La nostra storia</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione" aria-labelledby="recensioni-titolo">
-    <div class="contenitore recensioni">
-      <h2 id="recensioni-titolo">La parola ai clienti</h2>
-      {/* L'immagine mostra cinque stelle piene: va sostituita se la valutazione scende. */}
-      <img src={logoGoogle.src} alt={`Google: ${azienda.recensioni.voto} stelle su 5`} width="185" height="90" loading="lazy" decoding="async" />
-      <div class="recensioni__azioni">
-        <a class="bottone bottone--secondario" href={linkRecensioni.leggi} target="_blank" rel="noopener noreferrer">
-          Leggi le recensioni<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
-        </a>
-        <a class="bottone bottone--secondario" href={linkRecensioni.scrivi} target="_blank" rel="noopener noreferrer">
-          Lascia una recensione<span class="solo-lettori"> su Google (si apre in una nuova scheda)</span>
-        </a>
       </div>
     </div>
   </section>

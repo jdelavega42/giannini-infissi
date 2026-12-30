@@ -279,36 +279,39 @@ ol[role='list'] {
   clip-path: none;
 }
 .bottone:hover {
-  background: var(--accento-scuro);
+  background-color: var(--accento-scuro);
   border-color: var(--accento-scuro);
   color: var(--bianco);
 }
 .bottone--secondario,
 .bottone--chiaro {
-  /* Il bordo prosegue lungo il taglio. */
-  background-image: linear-gradient(315deg, currentColor calc(var(--smusso) * 0.7071 + 1.5px), transparent 0);
+  /* Il bordo prosegue lungo il taglio. Il colore è fisso e resta anche al passaggio del mouse:
+     legato al colore del testo, cambiava a metà transizione e l'angolo sfarfallava. */
+  background-image: linear-gradient(315deg, var(--taglio) calc(var(--smusso) * 0.7071 + 1.5px), transparent 0);
 }
 .bottone--secondario:focus-visible,
 .bottone--chiaro:focus-visible {
   background-image: none;
 }
 .bottone--secondario {
+  --taglio: var(--nero);
   background-color: transparent;
   border-color: var(--nero);
   color: var(--nero);
 }
 .bottone--secondario:hover {
-  background: var(--nero);
+  background-color: var(--nero);
   border-color: var(--nero);
   color: var(--bianco);
 }
 .bottone--chiaro {
+  --taglio: var(--bianco);
   background-color: transparent;
   border-color: var(--bianco);
   color: var(--bianco);
 }
 .bottone--chiaro:hover {
-  background: var(--bianco);
+  background-color: var(--bianco);
   border-color: var(--bianco);
   color: var(--nero);
 }
