@@ -291,6 +291,8 @@ ol[role='list'] {
   /* Il bordo prosegue lungo il taglio. Il colore è fisso e resta anche al passaggio del mouse:
      legato al colore del testo, cambiava a metà transizione e l'angolo sfarfallava. */
   background-image: linear-gradient(315deg, var(--taglio) calc(var(--smusso) * 0.7071 + 1.5px), transparent 0);
+  /* Il disegno parte dal bordo esterno: partendo dall'interno la riga risultava più spessa del bordo. */
+  background-origin: border-box;
 }
 .bottone--secondario:focus-visible,
 .bottone--chiaro:focus-visible {
@@ -483,13 +485,20 @@ ol[role='list'] {
     transform: translateY(2.5rem);
   }
 }
-/* Anta che si apre: la scheda si scopre da sinistra a destra, come un battente sul cardine. */
+/* Anta che si apre: la scheda si scopre da sinistra a destra, come un battente sul cardine.
+   Le due classi le mette lo script in layouts/Base.astro: chiusa in attesa, poi si apre una volta sola. */
+/* Il ritaglio sta sul link interno, non sulla scheda: una scheda ritagliata del tutto
+   non verrebbe mai vista dall'osservatore. Stesso numero di vertici dell'angolo tagliato,
+   così il passaggio da chiusa ad aperta è continuo. */
+.lavoro.anta-chiusa > a {
+  clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%);
+}
+.lavoro.anta-apre > a {
+  animation: anta 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--ritardo, 0s) both;
+}
 @keyframes anta {
   from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
+    clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%);
   }
 }
 

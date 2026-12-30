@@ -47,16 +47,6 @@ const { title, description, immagine, briciole, prodotto, noindex } = Astro.prop
             animation-timeline: view();
             animation-range: entry 0% entry 16rem;
           }
-          /* Anta che si apre: la foto di ogni lavoro si scopre dal lato del cardine. */
-          .lavoro {
-            animation: anta linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 20rem;
-          }
-          /* Le schede pari partono un attimo dopo, così le ante non si aprono tutte insieme. */
-          .lavoro:nth-child(even) {
-            animation-range: entry 4rem entry 24rem;
-          }
         }
       }
     </style>
@@ -79,5 +69,32 @@ const { title, description, immagine, briciole, prodotto, noindex } = Astro.prop
     </main>
     <Footer />
     <BarraMobile prodotto={prodotto} />
+    <!-- Anta che si apre: la foto di ogni lavoro si scopre una volta sola, quando entra nello schermo.
+         Le foto già visibili al caricamento non vengono toccate. Senza script, o per chi ha chiesto
+         meno movimento, le foto sono intere fin da subito. -->
+    <script is:inline>
+      (() => {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const osservatore = new IntersectionObserver(
+          (voci) => {
+            let ordine = 0;
+            for (const voce of voci) {
+              if (!voce.isIntersecting) continue;
+              const scheda = voce.target;
+              osservatore.unobserve(scheda);
+              // Le schede che entrano insieme si aprono una dopo l'altra.
+              scheda.style.setProperty('--ritardo', `${ordine++ * 90}ms`);
+              scheda.classList.replace('anta-chiusa', 'anta-apre');
+            }
+          },
+          { threshold: 0.15 },
+        );
+        for (const scheda of document.querySelectorAll('.lavoro')) {
+          if (scheda.getBoundingClientRect().top < innerHeight) continue;
+          scheda.classList.add('anta-chiusa');
+          osservatore.observe(scheda);
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -56,14 +56,35 @@ const sistemi = await getSistemi(prodotto.id);
         )}
       </div>
     </div>
-    <Image
-      src={d.copertina}
-      alt={d.altCopertina}
-      widths={larghezze(d.copertina, [400, 640, 800, 1200])}
-      sizes={SIZES.copertina}
-      quality={68}
-      priority
-    />
+    {/* Solo per le porte blindate la foto si scopre attraverso il buco di una serratura. */}
+    <div class:list={['testata-prodotto__foto', { serratura: prodotto.id === 'porte-blindate' }]}>
+      <Image
+        src={d.copertina}
+        alt={d.altCopertina}
+        widths={larghezze(d.copertina, [400, 640, 800, 1200])}
+        sizes={SIZES.copertina}
+        quality={68}
+        priority
+      />
+    </div>
+    {
+      prodotto.id === 'porte-blindate' && (
+        /* La serratura parte quando il bordo alto della foto supera il terzo inferiore dello schermo. Senza script, o per chi ha
+           chiesto meno movimento, la foto resta intera fin da subito. */
+        <script is:inline>
+          (() => {
+            const foto = document.currentScript.previousElementSibling;
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            foto.classList.add('serratura--attesa');
+            new IntersectionObserver((voci, osservatore) => {
+              if (!voci[0].isIntersecting) return;
+              foto.classList.replace('serratura--attesa', 'serratura--apri');
+              osservatore.disconnect();
+            }, { rootMargin: '0px 0px -35% 0px' }).observe(foto);
+          })();
+        </script>
+      )
+    }
   </header>
 
   {
@@ -190,6 +211,32 @@ const sistemi = await getSistemi(prodotto.id);
     max-height: 34rem;
     object-fit: cover;
     background: var(--grigio-chiaro);
+  }
+  /* Serratura: la foto compare dentro la sagoma di un buco della serratura, che si allarga
+     fino a scoprirla tutta. Intorno resta il nero della porta. A fine corsa la sagoma è così
+     grande che la foto è intera. */
+  .serratura {
+    background: var(--nero);
+  }
+  .serratura img {
+    background: none;
+  }
+  /* In attesa: si vede solo il buco. Lo script mette questa classe e poi la sostituisce. */
+  .serratura--attesa img {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='22'/%3E%3Cpath d='M40 45h20l8 45H32z'/%3E%3C/svg%3E") center / 16% auto no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='22'/%3E%3Cpath d='M40 45h20l8 45H32z'/%3E%3C/svg%3E") center / 16% auto no-repeat;
+  }
+  .serratura--apri img {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='22'/%3E%3Cpath d='M40 45h20l8 45H32z'/%3E%3C/svg%3E") center / 800% auto no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='22'/%3E%3Cpath d='M40 45h20l8 45H32z'/%3E%3C/svg%3E") center / 800% auto no-repeat;
+    animation: serratura 1.3s cubic-bezier(0.7, 0, 0.3, 1) both;
+  }
+  @keyframes serratura {
+    0%,
+    25% {
+      -webkit-mask-size: 16% auto;
+      mask-size: 16% auto;
+    }
   }
   @media (min-width: 64rem) {
     .testata-prodotto {
