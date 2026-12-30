@@ -115,7 +115,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
                   prodotti
                     .filter((p) => p.data.famiglia === f.id)
                     .map((p) => (
-                      <li><a href={u(urlProdotto(p))}>{p.data.nome}</a></li>
+                      <li><a class="squadra" href={u(urlProdotto(p))}>{p.data.nome}</a></li>
                     ))
                 }
               </ul>
@@ -375,7 +375,6 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     text-decoration: none;
   }
   .famiglia li a::after {
-    content: '→';
     color: var(--accento);
   }
   .famiglia li a:hover {

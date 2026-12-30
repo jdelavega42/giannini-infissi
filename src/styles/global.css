@@ -327,12 +327,20 @@ ol[role='list'] {
   min-height: 2.75rem;
   font-weight: 500;
 }
-.freccia::after {
-  content: '→';
+/* Al posto della freccia, una squadra da officina: due lati ad angolo retto. */
+.freccia::after,
+.squadra::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
   transition: transform 0.15s;
 }
-.freccia:hover::after {
-  transform: translateX(3px);
+.freccia:hover::after,
+.squadra:hover::after {
+  transform: translate(2px, -2px);
 }
 
 /* Pillola: link per tipo di lavoro, con il numero accanto. */
