@@ -48,6 +48,8 @@ const foto = d.galleria[0].src;
     background: var(--grafite);
     color: var(--bianco);
     text-decoration: none;
+    /* Angolo tagliato, come sui bottoni: la foto è una piastra. */
+    clip-path: polygon(0 0, calc(100% - var(--smusso) * 1.6) 0, 100% calc(var(--smusso) * 1.6), 100% 100%, 0 100%);
   }
   img {
     width: 100%;
@@ -84,14 +86,15 @@ const foto = d.galleria[0].src;
     inset: auto 0 0 0;
     display: block;
     padding: 3rem 1rem 0.9rem;
-    background: linear-gradient(to top, rgb(17 17 17 / 0.92), rgb(17 17 17 / 0.7) 50%, transparent);
+    background: linear-gradient(to top, rgb(18 21 23 / 0.92), rgb(18 21 23 / 0.7) 50%, transparent);
   }
   .lavoro__categoria {
     display: block;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #e4e4e1;
+    color: #e3e6e8;
   }
   .lavoro__titolo {
     margin-top: 0.2rem;

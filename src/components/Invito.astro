@@ -52,8 +52,18 @@ const {
 <style>
   .invito {
     background: var(--grafite);
-    color: #e4e4e1;
+    color: #e3e6e8;
     padding-block: var(--s-5);
+    position: relative;
+  }
+  /* Fascia a tratteggio: nei disegni tecnici indica il metallo in sezione. */
+  .invito::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 0.625rem;
+    color: rgb(255 255 255 / 0.28);
+    background: var(--tratteggio);
   }
   .invito__riga {
     display: grid;
@@ -75,8 +85,9 @@ const {
   }
   .invito__nota {
     margin-top: var(--s-2);
-    font-size: var(--testo-s);
-    color: #c9c9c6;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: #c8ccd0;
   }
   .invito__lavori {
     color: var(--bianco);

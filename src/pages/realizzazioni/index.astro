@@ -140,8 +140,7 @@ const filtri = idCategorie
     gap: 0.5em;
     min-height: 2.75rem;
     padding: 0.4rem 1.1rem;
-    border: 1px solid var(--grigio-bordo);
-    border-radius: 999px;
+    border: 1px solid var(--grigio-controllo);
     background: var(--bianco);
     color: var(--nero);
     font: inherit;
@@ -164,7 +163,7 @@ const filtri = idCategorie
     color: var(--bianco);
   }
   .filtro button[aria-pressed='true'] span {
-    color: #c9c9c6;
+    color: #c8ccd0;
   }
 
   .instagram {
@@ -188,13 +187,12 @@ const filtri = idCategorie
     gap: 0.5em;
     min-height: 2.75rem;
     padding: 0.5rem 1.1rem;
-    border-radius: 999px;
     background: var(--nero);
     color: var(--bianco);
     font-size: var(--testo-s);
     font-weight: 500;
     text-decoration: none;
-    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.25);
+    border: 1px solid rgb(255 255 255 / 0.5);
     /* Nascosta finché i filtri sono visibili. */
     visibility: hidden;
     opacity: 0;

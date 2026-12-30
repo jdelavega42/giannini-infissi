@@ -51,6 +51,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
       priority
     />
     <div class="contenitore apertura__testo">
+      <p class="apertura__targa">Officina <span aria-hidden="true">/</span> {azienda.indirizzo.citta} <span aria-hidden="true">/</span> dal {azienda.annoFondazione}</p>
       <h1>Infissi, porte blindate e grate su misura a Roma</h1>
       <p class="sommario">
         Prima di parlarne, guardate cosa esce dalla nostra officina di {azienda.indirizzo.via}: finestre, grate, cancelli e
@@ -221,7 +222,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(17 17 17 / 0.94), rgb(17 17 17 / 0.72) 45%, rgb(17 17 17 / 0.2));
+    background: linear-gradient(to top, rgb(18 21 23 / 0.94), rgb(18 21 23 / 0.72) 45%, rgb(18 21 23 / 0.2));
   }
   .apertura__testo {
     position: relative;
@@ -230,19 +231,34 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     gap: var(--s-3);
     padding-block: var(--s-5) var(--s-4);
   }
+  /* Targhetta sopra il titolo, come quella punzonata sui manufatti. */
+  .apertura__targa {
+    justify-self: start;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.55);
+    color: var(--bianco);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .apertura__targa span {
+    margin-inline: 0.35em;
+    opacity: 0.6;
+  }
   .apertura h1 {
     max-width: 16ch;
     color: var(--bianco);
   }
   .apertura .sommario {
-    color: #f4f4f2;
+    color: #f4f5f6;
   }
   .apertura__nota a {
     display: inline-flex;
     align-items: center;
     gap: 0.6em;
     min-height: 2.75rem;
-    color: #e4e4e1;
+    color: #e3e6e8;
     font-size: var(--testo-s);
   }
   .apertura__nota a:hover {
@@ -347,7 +363,7 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
   }
   .famiglia ul {
     margin-top: var(--s-2);
-    border-top: 1px solid var(--grigio-bordo);
+    border-top: var(--piatto) solid var(--nero);
   }
   .famiglia li a {
     display: flex;
@@ -377,13 +393,34 @@ const anni = new Date().getFullYear() - azienda.annoFondazione;
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: var(--s-3);
     margin: var(--s-4) 0 var(--s-3);
-    padding-top: var(--s-3);
-    border-top: 1px solid var(--grigio-bordo);
+  }
+  /* Ogni numero sta sotto una linea di quota, con le due tacche di estremità. */
+  .numeri div {
+    position: relative;
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--nero);
+  }
+  .numeri div::before,
+  .numeri div::after {
+    content: '';
+    position: absolute;
+    top: -0.3125rem;
+    width: 1px;
+    height: 0.625rem;
+    background: var(--nero);
+  }
+  .numeri div::before {
+    left: 0;
+  }
+  .numeri div::after {
+    right: 0;
   }
   .numeri dt {
     color: var(--nero);
+    font-family: var(--mono);
     font-size: var(--titolo-2);
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: -0.04em;
     line-height: 1.1;
   }
   .numeri dd {

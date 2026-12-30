@@ -99,7 +99,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
     top: 0;
     z-index: 50;
     background: var(--bianco);
-    border-bottom: 1px solid var(--grigio-bordo);
+    border-bottom: var(--piatto) solid var(--nero);
   }
   .testata__riga {
     display: flex;
@@ -134,7 +134,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
   }
   .testata__nav a:hover,
   .testata__nav a[aria-current] {
@@ -242,8 +242,7 @@ const attiva = (href: string) => corrente === href || corrente.startsWith(href);
       margin: 0;
       padding: var(--s-1) var(--margine) var(--s-3);
       background: var(--bianco);
-      border-bottom: 1px solid var(--grigio-bordo);
-      box-shadow: 0 1.5rem 2rem -1.5rem rgb(0 0 0 / 0.25);
+      border-bottom: var(--piatto) solid var(--nero);
     }
     .testata__nav.aperto {
       visibility: visible;

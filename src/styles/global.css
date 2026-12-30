@@ -30,17 +30,22 @@
 }
 
 :root {
-  --nero: #111111;
-  --grafite: #2b2b2b;
-  --grigio-testo: #555555;
-  --grigio-bordo: #d9d9d6;
-  --grigio-chiaro: #f4f4f2;
+  /* Grigi freddi, da acciaio, tutti sulla stessa tinta (207°): di fronte al minio sulla ruota dei colori. */
+  --nero: #121517;
+  --grafite: #25292d;
+  --grigio-testo: #51575d;
+  --grigio-bordo: #d0d4d7;
+  /* Bordo di pillole e filtri: 4,0:1 sul bianco, perché il controllo si riconosca dal contorno. */
+  --grigio-controllo: #75818a;
+  --grigio-chiaro: #ebedef;
   --bianco: #ffffff;
   /* Unico colore d'accento: rosso minio, il colore dell'antiruggine. 6,7:1 sul bianco. */
   --accento: #a8321c;
   --accento-scuro: #86260f;
 
   --font: 'Heebo', 'Heebo riserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Monospaziato di sistema per etichette, numeri e misure: nessun file da scaricare. */
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --testo-xs: 0.875rem;
   --testo-s: 0.9375rem;
   --testo: 1.0625rem;
@@ -59,6 +64,10 @@
   --margine: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
   --altezza-testata: 4.25rem;
   --altezza-barra: 0px;
+  /* Spessore del «piatto» (i filetti pesanti) e lato dello smusso sugli angoli tagliati. */
+  --piatto: 2px;
+  --smusso: 0.625rem;
+  --tratteggio: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 7px);
 }
 
 *,
@@ -84,6 +93,7 @@ body {
   line-height: 1.65;
   color: var(--grafite);
   background: var(--bianco);
+  counter-reset: sezione;
 }
 @media (max-width: 47.99rem) {
   :root {
@@ -140,7 +150,6 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--accento);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 main:focus {
   outline: none;
@@ -181,8 +190,27 @@ ol[role='list'] {
   margin-inline: auto;
   padding-inline: var(--margine);
 }
+/* Ogni sezione si apre con un «piatto»: un filetto pesante con la testa passata a minio
+   e il numero d'ordine, come sulle tavole d'officina. */
 .sezione {
-  padding-block: var(--s-5);
+  padding-block: 0 var(--s-5);
+  counter-increment: sezione;
+}
+.sezione > .contenitore::before {
+  content: counter(sezione, decimal-leading-zero);
+  content: counter(sezione, decimal-leading-zero) / '';
+  display: block;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  margin-bottom: calc(var(--s-5) - 2.75rem);
+  padding-top: 0.5rem;
+  border-top: var(--piatto) solid var(--nero);
+  border-image: linear-gradient(to right, var(--accento) 3rem, var(--nero) 3rem) 1;
+  color: var(--grigio-testo);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: right;
 }
 .sezione--grigia {
   background: var(--grigio-chiaro);
@@ -203,9 +231,10 @@ ol[role='list'] {
 .occhiello {
   display: block;
   margin-bottom: var(--s-2);
-  font-size: var(--testo-xs);
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--grigio-testo);
 }
@@ -242,14 +271,29 @@ ol[role='list'] {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  /* Angolo tagliato a 45°, come una piastra di lamiera. */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--smusso)), calc(100% - var(--smusso)) 100%, 0 100%);
+}
+/* Il contorno del fuoco non va tagliato insieme all'angolo. */
+.bottone:focus-visible {
+  clip-path: none;
 }
 .bottone:hover {
   background: var(--accento-scuro);
   border-color: var(--accento-scuro);
   color: var(--bianco);
 }
+.bottone--secondario,
+.bottone--chiaro {
+  /* Il bordo prosegue lungo il taglio. */
+  background-image: linear-gradient(315deg, currentColor calc(var(--smusso) * 0.7071 + 1.5px), transparent 0);
+}
+.bottone--secondario:focus-visible,
+.bottone--chiaro:focus-visible {
+  background-image: none;
+}
 .bottone--secondario {
-  background: transparent;
+  background-color: transparent;
   border-color: var(--nero);
   color: var(--nero);
 }
@@ -259,7 +303,7 @@ ol[role='list'] {
   color: var(--bianco);
 }
 .bottone--chiaro {
-  background: transparent;
+  background-color: transparent;
   border-color: var(--bianco);
   color: var(--bianco);
 }
@@ -298,8 +342,7 @@ ol[role='list'] {
   gap: 0.5em;
   min-height: 2.75rem;
   padding: 0.4rem 1.1rem;
-  border: 1px solid var(--grigio-bordo);
-  border-radius: 999px;
+  border: 1px solid var(--grigio-controllo);
   background: var(--bianco);
   color: var(--nero);
   font-size: var(--testo-s);
@@ -309,11 +352,13 @@ ol[role='list'] {
 }
 .pillola span {
   color: var(--grigio-testo);
-  font-size: var(--testo-xs);
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 400;
 }
 .pillola:hover {
   border-color: var(--nero);
+  box-shadow: inset 0 calc(var(--piatto) * -1) var(--nero);
   color: var(--nero);
 }
 
@@ -373,7 +418,11 @@ ol[role='list'] {
 .prosa thead th {
   background: var(--nero);
   color: var(--bianco);
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   border-bottom: 0;
 }
 .prosa tbody td:first-child {
