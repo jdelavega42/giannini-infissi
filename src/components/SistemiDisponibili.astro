@@ -272,16 +272,19 @@ const sintesi = (s: Sistema) =>
   summary::-webkit-details-marker {
     display: none;
   }
+  /* Il «+» del logo: a scheda aperta ruota e diventa una «×». */
   summary::after {
-    content: '+';
+    content: '';
     grid-row: 1 / span 2;
     grid-column: 3;
+    width: 1rem;
+    height: 1rem;
     color: var(--accento);
-    font-size: 1.5rem;
-    line-height: 1;
+    background: var(--piu);
+    transition: transform 0.2s ease;
   }
   details[open] > summary::after {
-    content: '–';
+    transform: rotate(45deg);
   }
   summary img {
     grid-row: 1 / span 2;

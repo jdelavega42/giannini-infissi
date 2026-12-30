@@ -67,6 +67,9 @@
   /* Spessore del «piatto» (i filetti pesanti) e lato dello smusso sugli angoli tagliati. */
   --piatto: 2px;
   --smusso: 0.625rem;
+  /* Il «+» del logo, disegnato con due tratti nel colore del testo. */
+  --piu: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
   --tratteggio: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 7px);
 }
 
