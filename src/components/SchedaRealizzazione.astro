@@ -114,9 +114,22 @@ const foto = d.galleria[0].src;
       font-size: 0.9375rem;
     }
   }
+  /* Telaio: al passaggio del mouse un bordo interno incornicia la foto come un infisso,
+     e la foto si avvicina appena. Solo ombra e transform, quindi nessun ricalcolo del layout. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 0 var(--nero);
+    transition: box-shadow 0.25s ease-out;
+  }
   @media (hover: hover) {
     a:hover img {
-      transform: scale(1.03);
+      transform: scale(1.06);
+    }
+    a:hover::after {
+      box-shadow: inset 0 0 0 0.5rem var(--nero);
     }
   }
   a:focus-visible {

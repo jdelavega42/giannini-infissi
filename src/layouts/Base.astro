@@ -47,6 +47,16 @@ const { title, description, immagine, briciole, prodotto, noindex } = Astro.prop
             animation-timeline: view();
             animation-range: entry 0% entry 16rem;
           }
+          /* Anta che si apre: la foto di ogni lavoro si scopre dal lato del cardine. */
+          .lavoro {
+            animation: anta linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 20rem;
+          }
+          /* Le schede pari partono un attimo dopo, così le ante non si aprono tutte insieme. */
+          .lavoro:nth-child(even) {
+            animation-range: entry 4rem entry 24rem;
+          }
         }
       }
     </style>

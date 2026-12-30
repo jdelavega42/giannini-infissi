@@ -483,6 +483,15 @@ ol[role='list'] {
     transform: translateY(2.5rem);
   }
 }
+/* Anta che si apre: la scheda si scopre da sinistra a destra, come un battente sul cardine. */
+@keyframes anta {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
